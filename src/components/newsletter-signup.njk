@@ -1,0 +1,23 @@
+{% macro newsletterSignup(id) %}
+  <form
+    class="newsletter-signup"
+    action="https://mainmatter.us13.list-manage.com/subscribe?u=50bd3378ab1da4988aa174d0b&amp;id=be6246b386"
+    method="post"
+    target="_blank"
+  >
+    <label class="screenreader" for="{{ id }}-email">Your email address (Required)</label>
+    <input
+      class="newsletter-signup__input"
+      id="{{ id }}-email"
+      type="email"
+      name="EMAIL"
+      autocomplete="email"
+      placeholder="Your email address"
+      required
+    />
+    <button class="btn-primary btn-primary--white" type="submit">
+      <span>Subscribe</span>
+      {% include 'svg/arrow.njk' %}
+    </button>
+  </form>
+{% endmacro %}

@@ -1,4 +1,5 @@
 {% from "social-list.njk" import socialList %}
+{% from "newsletter-signup.njk" import newsletterSignup %}
 
 <footer class="footer {% if minimalFooter %}footer--minimal{% endif %}">
   <div class="footer__container container container--xl">
@@ -8,6 +9,11 @@
           {% include 'svg/logo.njk' %}
           <span class="screenreader">Mainmatter</span>
         </a>
+        <div class="footer__newsletter">
+          <h2 class="footer-menu__heading">Stay up to date!</h2>
+          <p class="footer__newsletter-text">Subscribe for the latest events, workshops, and news from Mainmatter.</p>
+          {{ newsletterSignup('footer-newsletter') }}
+        </div>
       </div>
       <nav class="footer__nav" aria-label="Footer">
         {% for menu in footerNavigation.menus %}
