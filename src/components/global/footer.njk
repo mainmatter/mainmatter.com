@@ -9,11 +9,6 @@
           {% include 'svg/logo.njk' %}
           <span class="screenreader">Mainmatter</span>
         </a>
-        <div class="footer__newsletter">
-          <h2 class="footer-menu__heading">Stay up to date!</h2>
-          <p class="footer__newsletter-text">Subscribe for the latest events, workshops, and news from Mainmatter.</p>
-          {{ newsletterSignup('footer-newsletter') }}
-        </div>
       </div>
       <nav class="footer__nav" aria-label="Footer">
         {% for menu in footerNavigation.menus %}
@@ -26,6 +21,13 @@
                 </li>
               {% endfor %}
             </ul>
+            {% if menu.heading == 'Connect' %}
+              <div class="footer__newsletter">
+                <h2 class="footer-menu__heading">Stay up to date!</h2>
+                <p class="footer__newsletter-text">Subscribe for the latest events, workshops, and news from Mainmatter.</p>
+                {{ newsletterSignup('footer-newsletter') }}
+              </div>
+            {% endif %}
           </div>
         {% endfor %}
       </nav>

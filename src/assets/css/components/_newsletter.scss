@@ -1,11 +1,11 @@
 @use "../base/breakpoints" as *;
 
-.newsletter-banner {
+.newsletter-banner__inner {
   display: grid;
 }
 
 .newsletter-banner__content {
-  padding: 1.5rem 2rem;
+  padding: 1.5rem 0;
   align-self: center;
 
   p {
@@ -76,6 +76,8 @@
   }
 
   .btn-primary {
+    background-color: var(--color-aqua);
+    color: var(--color-black);
     flex: 0 0 auto;
     width: auto;
     font-size: inherit;
@@ -86,23 +88,24 @@
 }
 
 @media (min-width: $breakpoint-s) {
-  .newsletter-banner {
+  .newsletter-banner__inner {
     position: relative;
     grid-template-columns: 2fr 1fr;
+    gap: 2rem;
   }
 
   .newsletter-banner__image {
     position: absolute;
     top: 0;
     right: 0;
-    width: calc(100% / 3);
+    width: calc((100% - 2rem) / 3);
     height: 100%;
   }
 }
 
 @media (min-width: $breakpoint-l) {
   .newsletter-banner__content {
-    padding: 2rem 3rem;
+    padding: 2rem 0;
   }
 
   .footer:not(.footer--minimal) .footer__logo {
