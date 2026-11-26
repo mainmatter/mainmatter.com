@@ -8,7 +8,7 @@
   {% set ctaColor = 'aqua' %}
 {% endif %}
 
-<nav class="nav" id="nav">
+<nav class="nav{% if page.url == '/training/rust/' %} nav--rust-workshops{% endif %}" id="nav">
   <div class="nav__wrapper container container--xl">
     <a href="/" class="nav__logo">
       {% include 'svg/logo.njk' %}

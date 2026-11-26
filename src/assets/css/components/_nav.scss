@@ -61,6 +61,23 @@
     padding 0.4s ease;
 }
 
+.nav--rust-workshops .nav__cta {
+  background-color: transparent;
+  border: 2px solid currentColor;
+  color: var(--color-white);
+  --icon-arrow-color: currentColor;
+}
+
+.nav--rust-workshops.nav__scrolled .nav__cta {
+  color: var(--color-purple);
+}
+
+@media (max-width: calc($breakpoint-m - 1px)) {
+  .nav--rust-workshops .nav__cta {
+    color: var(--color-purple);
+  }
+}
+
 .nav__item a,
 .nav__item button {
   display: flex;

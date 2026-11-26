@@ -162,3 +162,34 @@
     {% endif %}
   </article>
 {%- endmacro -%}
+
+{%- macro workshopGridCard(workshop, summary) -%}
+  {% set data = workshop.data %}
+  {% set duration = data.duration or data.format %}
+  {% set dates = data.upcomingDates %}
+  <article class="workshop-grid-card">
+    {% if dates and dates.length %}
+      <span class="workshop-grid-card__badge">Individual tickets available</span>
+    {% endif %}
+    <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
+    {% if summary or data.description %}
+      <p>{{ (summary or data.description) | stripHTML }}</p>
+    {% endif %}
+    <div class="workshop-grid-card__footer">
+      {% if duration %}
+        <span class="workshop-grid-card__duration">
+          <span class="workshop-grid-card__clock" aria-hidden="true"></span>
+          {{ duration }}
+        </span>
+      {% endif %}
+      <a
+        class="btn-primary btn-primary--purple workshop-grid-card__link"
+        href="/training/{{ workshop.fileSlug }}/"
+        aria-label="See details for {{ data.title | escape }}"
+      >
+        <span>See details</span>
+        {% include 'svg/arrow.njk' %}
+      </a>
+    </div>
+  </article>
+{%- endmacro -%}
