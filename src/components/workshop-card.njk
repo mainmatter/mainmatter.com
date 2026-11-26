@@ -1,3 +1,11 @@
+{%- macro workshopCardImage(imagePath, sizes, widths) -%}
+  {% if imagePath %}
+    <div class="workshop-card__media">
+      {% image imagePath, '', sizes, 'lazy', 'workshop-card__image', widths %}
+    </div>
+  {% endif %}
+{%- endmacro -%}
+
 {%- macro workshopCard(workshop) -%}
   {% set data = workshop.data %}
   {% set duration = data.duration or data.format %}
@@ -18,7 +26,11 @@
       tabindex="-1"
     ></a>
 
+    {{ workshopCardImage(data.hero.image, '(min-width: 96em) 86rem, 90vw', [400, 760, 1440, 1920]) }}
+
     <div class="workshop-card__main">
+      <h4 class="workshop-card__title h4">{{ data.title }}</h4>
+
       {% if duration or ticketPrice or hasUpcomingDates %}
         <p class="workshop-card__meta">
           {% if duration %}
@@ -45,8 +57,6 @@
           {% endif %}
         </p>
       {% endif %}
-
-      <h4 class="workshop-card__title h4">{{ data.title }}</h4>
 
       {% if description %}
         <div class="workshop-card__description workshop-card__description--desktop">
@@ -168,28 +178,34 @@
   {% set duration = data.duration or data.format %}
   {% set dates = data.upcomingDates %}
   <article class="workshop-grid-card">
-    {% if dates and dates.length %}
-      <span class="workshop-grid-card__badge">Individual tickets available</span>
-    {% endif %}
-    <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
-    {% if summary or data.description %}
-      <p>{{ (summary or data.description) | stripHTML }}</p>
-    {% endif %}
-    <div class="workshop-grid-card__footer">
-      {% if duration %}
-        <span class="workshop-grid-card__duration">
-          <span class="workshop-grid-card__clock" aria-hidden="true"></span>
-          {{ duration }}
-        </span>
+    {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
+    <div class="workshop-grid-card__body">
+      {% if data.level %}
+        <p class="workshop-grid-card__level">{{ data.level }}</p>
       {% endif %}
-      <a
-        class="btn-primary btn-primary--purple workshop-grid-card__link"
-        href="/training/{{ workshop.fileSlug }}/"
-        aria-label="See details for {{ data.title | escape }}"
-      >
-        <span>See details</span>
-        {% include 'svg/arrow.njk' %}
-      </a>
+      <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
+      {% if summary or data.description %}
+        <p>{{ (summary or data.description) | stripHTML }}</p>
+      {% endif %}
+      {% if dates and dates.length %}
+        <p class="workshop-grid-card__badge" data-workshop-tickets-available>Individual tickets available</p>
+      {% endif %}
+      <div class="workshop-grid-card__footer">
+        {% if duration %}
+          <span class="workshop-grid-card__duration">
+            <span class="workshop-grid-card__clock" aria-hidden="true"></span>
+            {{ duration }}
+          </span>
+        {% endif %}
+        <a
+          class="workshop-grid-card__link"
+          href="/training/{{ workshop.fileSlug }}/"
+          aria-label="See details for {{ data.title | escape }}"
+        >
+          <span>See details</span>
+          {% include 'svg/arrow.njk' %}
+        </a>
+      </div>
     </div>
   </article>
 {%- endmacro -%}
