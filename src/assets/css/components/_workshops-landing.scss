@@ -1,21 +1,49 @@
 @use "../base/breakpoints" as *;
+@use "../mixins/checkbox" as *;
 @use "../mixins/stable-underline-hover" as *;
+
+body:has(> main > .rust-workshops-hero) {
+  --color-aqua: #00edc0;
+  --color-link-primary-hover: var(--color-aqua);
+  --rust-workshops-tint: color-mix(in srgb, var(--color-purple) 3%, transparent);
+  --rust-workshops-section-gap: clamp(3.25rem, 6.5vw, 5.5rem);
+}
 
 .workshops-page {
   --workshops-page-content-width: 64rem;
+}
+
+.rust-workshops-page {
+  --rust-workshops-content-gap: clamp(2rem, 4vw, 3rem);
+  --rust-workshops-banner-padding: 4rem 6rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rust-workshops-section-gap);
+
+  @media (max-width: $breakpoint-m) {
+    --rust-workshops-banner-padding: 3rem 4rem;
+  }
+
+  @media (max-width: $breakpoint-s) {
+    --rust-workshops-banner-padding: 2rem;
+  }
+
+  > .service-cta > .cta-banner {
+    margin-block: 0;
+  }
+
+  > .service-cta .cta-banner__wrapper,
+  .rust-workshops-team-banner .cta-banner__wrapper,
+  .rust-workshop-methodology {
+    padding: var(--rust-workshops-banner-padding);
+  }
 }
 
 .workshops-page__intro {
   display: grid;
   gap: 2rem;
   align-items: start;
-}
-
-.rust-workshops-intro,
-.rust-workshop-catalog,
-.rust-workshop-instructors,
-.rust-workshop-testimonials {
-  --rust-workshops-tint: color-mix(in srgb, var(--color-purple) 3%, transparent);
 }
 
 .rust-workshops-intro {
@@ -53,7 +81,6 @@
   .cta-banner__wrapper {
     width: 100%;
     max-width: none;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
   }
 
   .cta-banner__main {
@@ -108,17 +135,17 @@
 }
 
 .rust-workshops-intro__certificate {
-  width: clamp(3rem, 6vw, 4.5rem);
+  width: clamp(3.75rem, 7.5vw, 5.5rem);
 }
 
 .rust-workshop-catalog {
-  margin-top: 4rem;
   padding: 2rem 0;
   background-color: var(--rust-workshops-tint);
 }
 
-.rust-workshops-section-title {
-  font-size: 40px;
+.rust-workshops-section-title,
+.rust-workshops-page > .service-cta .cta-banner__title {
+  font-size: clamp(2rem, 1.75rem + 1vw, 2.5rem);
 }
 
 .rust-workshop-catalog__filters {
@@ -187,7 +214,29 @@
   cursor: pointer;
 
   input {
-    accent-color: var(--color-purple);
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    cursor: inherit;
+    @include checkbox(var(--color-purple));
+
+    &:checked::before {
+      width: 0.55em;
+      height: 0.32em;
+      border-bottom: 0.12em solid var(--color-white);
+      border-left: 0.12em solid var(--color-white);
+      opacity: 1;
+      transform: translateY(-0.06em) rotate(-45deg);
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+
+      &:checked::before {
+        content: none;
+      }
+    }
   }
 }
 
@@ -228,13 +277,39 @@
 }
 
 .workshop-card__media::after,
-.rust-workshops-hero .color-hero__overlay::after {
+.rust-workshops-hero .color-hero__overlay::after,
+.rust-workshops-footer-image::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
   opacity: 0.2;
   pointer-events: none;
+}
+
+.rust-workshops-footer-image {
+  position: relative;
+  isolation: isolate;
+
+  .image-aspect-ratio__image {
+    filter: grayscale(1);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: var(--color-purple);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  &::after {
+    z-index: 2;
+    mix-blend-mode: soft-light;
+    opacity: 1;
+  }
 }
 
 .workshop-card__image {
@@ -255,8 +330,11 @@
 
 .workshop-grid-card {
   overflow: hidden;
+  border-radius: 1rem;
   background: var(--color-white);
-  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 8%);
+  box-shadow:
+    0px 1px 3px 0px rgba(0, 0, 0, 0.12),
+    0px 4px 12px 0px rgba(0, 0, 0, 0.08);
 
   > .workshop-card__media {
     aspect-ratio: 18 / 1;
@@ -300,7 +378,7 @@
   align-items: baseline;
   gap: 0.375rem;
   margin: 0 0 0.25rem;
-  color: color-mix(in srgb, var(--color-aqua) 55%, var(--color-black));
+  color: color-mix(in srgb, var(--color-mid-gray) 78%, var(--color-black));
   font-size: 0.875rem;
 
   &::before {
@@ -309,6 +387,21 @@
     height: 0.5rem;
     border-radius: 50%;
     background-color: var(--color-aqua);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: workshop-ticket-pulse 1.5s ease-out infinite;
+    }
+  }
+}
+
+@keyframes workshop-ticket-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-aqua) 55%, transparent);
+  }
+
+  75%,
+  to {
+    box-shadow: 0 0 0 0.375rem transparent;
   }
 }
 
@@ -353,11 +446,15 @@
   .color-hero__eyebrow {
     font-size: 0.875rem;
     font-weight: 400;
-    text-transform: uppercase;
   }
 
   .color-hero__eyebrow .workshops-page-hero__eyebrow-link {
     font-weight: 400;
+  }
+
+  .workshops-page-hero__eyebrow-arrow {
+    --icon-arrow-size: 0.5rem;
+    --icon-arrow-margin: 0;
   }
 
   .color-hero__image-wrapper {
@@ -371,13 +468,16 @@
     inset: 0;
     background-color: var(--color-overlay);
     mix-blend-mode: multiply;
-    opacity: var(--overlay-opacity);
   }
 
   .color-hero__overlay {
     background: linear-gradient(to right, var(--color-purple) 25%, transparent 50%);
     mix-blend-mode: normal;
     opacity: 1;
+
+    &::after {
+      mix-blend-mode: soft-light;
+    }
   }
 
   .color-hero__container {
@@ -400,13 +500,17 @@
     &:hover,
     &:focus {
       color: var(--color-black);
+
+      @media (prefers-reduced-motion: no-preference) {
+        --icon-arrow-transform: translate3d(0.5rem, 0, 0);
+      }
     }
   }
 }
 
 .rust-workshops-hero + .logo-list {
   --logo-list-gap: 3rem;
-  padding: 2rem 0;
+  padding-block: 2rem var(--rust-workshops-section-gap);
 
   .logo-list__title {
     margin-bottom: 2rem;
@@ -494,62 +598,62 @@
   width: 5rem;
 }
 
-.rust-workshop-instructors__content,
-.rust-workshop-methodology {
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-}
-
-.rust-workshop-instructors__content {
-  background-color: var(--rust-workshops-tint);
-}
-
 .rust-workshop-instructors__intro {
-  margin-top: 0.5rem;
+  max-width: 45rem;
+  margin-top: 0.875rem;
   font-size: 1.125rem;
 }
 
-.rust-workshop-instructors__profiles,
-.rust-workshop-methodology {
-  display: grid;
-  column-gap: 2rem;
-
-  @media (min-width: $breakpoint-s) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (min-width: $breakpoint-l) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .rust-workshop-instructors__profiles {
-  row-gap: 2rem;
-  margin: 2rem 0 0;
+  display: grid;
+  gap: 2rem clamp(2rem, 3vw, 2.5rem);
+  margin: var(--rust-workshops-content-gap) 0 0;
   padding: 0;
   list-style: none;
+
+  @media (min-width: $breakpoint-m) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.5rem;
+  }
 }
 
 .rust-workshop-instructors__profile {
   display: grid;
   align-content: start;
-  gap: 1rem;
+  row-gap: 0.5rem;
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: 1.6;
 
   h3 {
-    font-size: 1.25rem;
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.75rem);
     line-height: 1.2;
+  }
+
+  @media ($breakpoint-s <= width < $breakpoint-m) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 2rem;
+
+    .rust-workshop-instructors__photo {
+      grid-row: span 3;
+      align-self: start;
+    }
+  }
+
+  @media (min-width: $breakpoint-m) {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
   }
 }
 
 .rust-workshop-instructors__role {
-  margin-top: 0.35rem;
-  color: color-mix(in srgb, var(--color-mid-gray) 70%, var(--color-black));
-  font-size: 0.875rem;
+  color: var(--color-purple);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.rust-workshop-instructors__bio {
-  margin-top: 0.875rem;
+.rust-workshop-instructors__role + .rust-workshop-instructors__bio {
+  margin-top: 0.625rem;
 }
 
 .rust-workshop-instructors__photo {
@@ -560,7 +664,7 @@
   }
 
   &--jonas {
-    --portrait-position: 5%;
+    --portrait-position: 4%;
     --portrait-brightness: 0.95;
     --portrait-contrast: 0.92;
   }
@@ -575,37 +679,51 @@
 .rust-workshop-instructors__portrait {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
   object-position: center var(--portrait-position, 0%);
-  filter: grayscale(1) contrast(var(--portrait-contrast, 1)) brightness(var(--portrait-brightness, 1));
+  filter: contrast(var(--portrait-contrast, 1)) brightness(var(--portrait-brightness, 1));
   transform: scale(var(--portrait-scale, 1));
   transform-origin: center top;
 }
 
 .rust-workshop-methodology {
+  display: grid;
   align-items: center;
-  row-gap: 1rem;
+  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  margin-top: var(--rust-workshops-section-gap);
   background-color: var(--color-purple);
   color: var(--color-white);
   font-size: 1.125rem;
+  line-height: 1.65;
 
   h3 {
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(2rem, 1.75rem + 0.9vw, 2.5rem);
+    line-height: 1.08;
+    text-wrap: balance;
+
+    span {
+      display: block;
+    }
+  }
+
+  @media (min-width: $breakpoint-m) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 }
 
 .rust-workshop-methodology__copy {
   max-width: 70ch;
 
-  @media (min-width: $breakpoint-s) {
-    grid-column: 2 / -1;
+  p + p {
+    margin-top: 1.125rem;
   }
 }
 
 .rust-workshop-testimonials {
   display: grid;
   gap: 1.5rem;
+  margin-top: var(--rust-workshops-content-gap);
 
   @media (min-width: $breakpoint-s) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -656,6 +774,100 @@
     font-weight: 500;
     text-align: left;
   }
+}
+
+.rust-training-materials {
+  display: grid;
+  gap: clamp(1.5rem, 2.5vw, 2rem);
+  margin-top: var(--rust-workshops-content-gap);
+  list-style: none;
+
+  @media (min-width: $breakpoint-s) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > li {
+    display: flex;
+    min-width: 0;
+  }
+}
+
+.rust-training-materials__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--rust-workshops-tint);
+  font-weight: 400;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 0.375rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible) {
+      --icon-arrow-transform: translateX(0.25rem);
+
+      .rust-training-materials__cover {
+        translate: 0 -5px;
+        filter: drop-shadow(0 0.375rem 0.5rem rgb(0 0 0 / 12%));
+      }
+    }
+  }
+}
+
+.rust-training-materials__artwork {
+  padding-block: max(1.25rem, 7%) max(1.75rem, 10%);
+  overflow: hidden;
+}
+
+.rust-training-materials__cover {
+  display: block;
+  width: 100%;
+  transform: scale(1.365);
+  filter: drop-shadow(0 0.125rem 0.25rem rgb(0 0 0 / 6%));
+  // Fade the baked-in shadow beyond the right and bottom edges of the covers.
+  mask-image:
+    linear-gradient(to right, #000 76%, rgb(0 0 0 / 40%) 81%, transparent 100%),
+    linear-gradient(to bottom, #000 88%, rgb(0 0 0 / 40%) 93%, transparent 100%);
+  mask-composite: intersect;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 180ms ease, filter 180ms ease;
+  }
+}
+
+.rust-training-materials__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.55;
+
+  h3 {
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+}
+
+.rust-training-materials__action {
+  --icon-arrow-size: 0.5rem;
+  --icon-arrow-margin: 0 0 0 0.5rem;
+
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--color-purple);
+  font-weight: 500;
 }
 
 .workshops-page__instructor-eyebrow {

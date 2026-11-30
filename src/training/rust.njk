@@ -13,8 +13,6 @@ eleventyImport:
 {% from "cta-banner.njk" import ctaBanner %}
 {% from "quote.njk" import quote %}
 {% from "logo-list.njk" import logoList %}
-{% from "contact-form-LP.njk" import contactFormLP %}
-{% from "tech-cards.njk" import techCards %}
 {% from "service-cta.njk" import serviceCta %}
 {% from "image-aspect-ratio.njk" import imageAspectRatio %}
 
@@ -96,8 +94,8 @@ eleventyImport:
   }
 %}
 
-<div class="workshops-page">
-  <section class="container container--xl my-4">
+<div class="workshops-page rust-workshops-page">
+  <section class="container container--xl">
     <div class="rust-workshops-intro">
       <div class="rust-workshops-intro__card">
         <h2>Built around your team</h2>
@@ -115,7 +113,7 @@ eleventyImport:
       </div>
       <div class="rust-workshops-intro__card rust-workshops-intro__card--accredited">
         <div>
-          <h2>Accredited Rust training</h2>
+          <h2>Accredited<br>Rust training</h2>
           <p>
             We are an officially accredited
             <a href="https://rustfoundation.org/rust-foundation-trusted-training/"
@@ -171,7 +169,7 @@ eleventyImport:
     </div>
   </section>
 
-  <div class="container container--xl my-4">
+  <div class="container container--xl">
     {%
       set teamCta = {
       "id": "custom-workshops",
@@ -185,49 +183,45 @@ eleventyImport:
     {{ ctaBanner('purple', 'medium', teamCta) }}
   </div>
 
-  <section class="rust-workshop-instructors container container--xl my-10" id="team" aria-labelledby="rust-instructors-title">
-    <div class="rust-workshop-instructors__content">
-      <h2 class="rust-workshops-section-title" id="rust-instructors-title">Our Rust experts</h2>
-      <p class="rust-workshop-instructors__intro">
-        Work with experienced Rust developers who are active in the community and build real-world Rust systems.
-      </p>
-      {% set instructors = [
-        {
-          "name": "Marco Otte-Witte",
-          "role": "Founder and Managing Director",
-          "bio": "Founded Mainmatter and hosts EuroRust.",
-          "image": "marco"
-        },
-        {
-          "name": "Jonas Kruckenberg",
-          "role": "Senior Engineering Consultant",
-          "bio": "Systems engineer and author of The C to Rust Migration Book.",
-          "image": "jonas"
-        },
-        {
-          "name": "Henk Oordt",
-          "role": "Senior Software Engineering Consultant",
-          "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
-          "image": "henk"
-        }
-      ] %}
-      <ul class="rust-workshop-instructors__profiles" role="list">
-        {% for instructor in instructors %}
-          <li class="rust-workshop-instructors__profile">
-            <div class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.image }}">
-              {% image "/assets/images/photos/" + instructor.image + "_vertical.webp", "", "(min-width: 96em) 26rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [250, 450] %}
-            </div>
-            <div>
-              <h3>{{ instructor.name }}</h3>
-              <p class="rust-workshop-instructors__role">{{ instructor.role }}</p>
-              <p class="rust-workshop-instructors__bio">{{ instructor.bio }}</p>
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
+  <section class="rust-workshop-instructors container container--xl" id="team" aria-labelledby="rust-instructors-title">
+    <h2 class="rust-workshops-section-title" id="rust-instructors-title">Our Rust experts</h2>
+    <p class="rust-workshop-instructors__intro">
+      Work with experienced Rust developers who are active in the community and build real-world Rust systems.
+    </p>
+    {% set instructors = [
+      {
+        "name": "Marco Otte-Witte",
+        "role": "Founder and Managing Director",
+        "bio": "Founded Mainmatter and hosts EuroRust.",
+        "image": "marco"
+      },
+      {
+        "name": "Jonas Kruckenberg",
+        "role": "Senior Software Engineering Consultant",
+        "bio": "Systems engineer and author of The C to Rust Migration Book.",
+        "image": "jonas"
+      },
+      {
+        "name": "Henk Oordt",
+        "role": "Senior Software Engineering Consultant",
+        "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
+        "image": "henk"
+      }
+    ] %}
+    <ul class="rust-workshop-instructors__profiles" role="list">
+      {% for instructor in instructors %}
+        <li class="rust-workshop-instructors__profile">
+          <div class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.image }}">
+            {% image "/assets/images/photos/" + instructor.image + "_vertical.webp", "", "(min-width: 96em) 26rem, (min-width: 48em) 32vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [250, 450] %}
+          </div>
+          <h3>{{ instructor.name }}</h3>
+          <p class="rust-workshop-instructors__role">{{ instructor.role }}</p>
+          <p class="rust-workshop-instructors__bio">{{ instructor.bio }}</p>
+        </li>
+      {% endfor %}
+    </ul>
     <section class="rust-workshop-methodology" aria-labelledby="rust-methodology-title">
-      <h3 id="rust-methodology-title">The best way to learn is by doing.</h3>
+      <h3 id="rust-methodology-title">The best way to learn <span>is by doing</span></h3>
       <div class="rust-workshop-methodology__copy">
         <p>
           All our workshops are hands-on. Workshop attendees spend most of their time writing code,
@@ -241,8 +235,8 @@ eleventyImport:
     </section>
   </section>
 
-  <section class="container container--xl my-10" id="attendees-say">
-    <h2 class="rust-workshops-section-title mb-4">Our attendees say</h2>
+  <section class="container container--xl" id="attendees-say">
+    <h2 class="rust-workshops-section-title">Our attendees say</h2>
     <div class="rust-workshop-testimonials">
       {%
         set quoteContent = {
@@ -267,34 +261,60 @@ eleventyImport:
     </div>
   </section>
 
-  {%
-    set trainingMaterials = [
-
+  {% set trainingMaterials = [
     {
       "title": "C to Rust Migration Book",
-      "titleHtml": "C to Rust<br>Migration Book",
-      "link": "/c-to-rust-migration-book/",
-      "logo": "rust"
+      "image": "/assets/images/rust/c_to_rust_migration_cover.png",
+      "description": "Learn how to migrate production C codebases to safe, idiomatic Rust one module at a time.",
+      "url": "/c-to-rust-migration-book/",
+      "label": "Read the migration book"
     },
     {
       "title": "100 Exercises to Learn Rust",
-      "titleHtml": "100 Exercises<br>to Learn Rust",
-      "link": "https://rust-exercises.com/",
-      "logo": "rust"
+      "image": "/assets/images/rust/100_exercise_to_learn_rust_cover.png",
+      "description": "Build your Rust skills at your own pace with 100 hands-on exercises.",
+      "url": "https://rust-exercises.com/",
+      "label": "Start the exercises"
     },
-     {
+    {
       "title": "Rust Adoption Handbook",
-      "link": "/rust-adoption-handbook/",
-      "logo": "rust"
+      "image": "/assets/images/rust/rust_adoption_handbook_cover.png",
+      "description": "A practical guide to why, where, and how to adopt Rust for cloud-native systems.",
+      "url": "/rust-adoption-handbook/",
+      "label": "Get the handbook"
     }
-    ]
-  %}
+  ] %}
 
-  {{ techCards('more-training-material', 'Explore our other training materials', '', trainingMaterials, 'rust-workshops-section-title') }}
+  <section class="container container--xl" id="more-training-material" aria-labelledby="rust-training-materials-title">
+    <h2 class="rust-workshops-section-title" id="rust-training-materials-title">Explore our other training materials</h2>
+    <ul class="rust-training-materials" role="list">
+      {% for material in trainingMaterials %}
+        <li>
+          <a
+            class="rust-training-materials__card"
+            href="{{ material.url }}"
+            aria-labelledby="rust-material-{{ loop.index }}-title rust-material-{{ loop.index }}-action"
+          >
+            <div class="rust-training-materials__artwork">
+              {% image material.image, '', '(min-width: 96em) 38rem, (min-width: 48em) 42vw, 124vw', 'lazy', 'rust-training-materials__cover', [400, 800, 1200] %}
+            </div>
+            <div class="rust-training-materials__copy">
+              <h3 id="rust-material-{{ loop.index }}-title">{{ material.title }}</h3>
+              <p>{{ material.description }}</p>
+              <span class="rust-training-materials__action">
+                <span id="rust-material-{{ loop.index }}-action">{{ material.label }}</span>
+                {% include 'svg/arrow.njk' %}
+              </span>
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
 
   {{ serviceCta(["rust"]) }}
 
-  <section>
+  <section class="rust-workshops-footer-image">
     {%
       set imageData = {
       "imgPath": "/assets/images/photos/rust-workshops-footer.jpg",

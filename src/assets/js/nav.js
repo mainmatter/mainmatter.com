@@ -16,9 +16,12 @@ const handleScroll = () => {
 };
 
 const dropdowns = nav.querySelectorAll(".nav-popover");
+const opensOnHover = nav.classList.contains("nav--rust-workshops");
+
+const getDropdownTrigger = dropdown => nav.querySelector(`[popovertarget="${dropdown.id}"]`);
 
 const positionDropdown = dropdown => {
-  const trigger = nav.querySelector(`[popovertarget="${dropdown.id}"]`);
+  const trigger = getDropdownTrigger(dropdown);
   const left = Math.max(
     16,
     Math.min(trigger.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 16)
@@ -34,6 +37,39 @@ dropdowns.forEach(dropdown => {
     }
 
     dropdown.querySelectorAll(".nav__nested[open]").forEach(resetDetails);
+  });
+
+  if (!opensOnHover) return;
+
+  const trigger = getDropdownTrigger(dropdown);
+  const item = trigger.parentElement;
+  let openedOnHover = false;
+  let closeTimeout;
+
+  trigger.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse" || dropdown.matches(":popover-open")) return;
+
+    dropdown.showPopover({ source: trigger });
+    openedOnHover = true;
+  });
+
+  item.addEventListener("pointerenter", () => window.clearTimeout(closeTimeout));
+  item.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse" || !openedOnHover) return;
+
+    // Give the pointer time to cross the gap between the trigger and panel.
+    closeTimeout = window.setTimeout(() => {
+      if (dropdown.matches(":popover-open") && !dropdown.contains(document.activeElement)) {
+        dropdown.hidePopover();
+      }
+    }, 220);
+  });
+
+  dropdown.addEventListener("beforetoggle", ({ newState }) => {
+    if (newState === "closed") {
+      window.clearTimeout(closeTimeout);
+      openedOnHover = false;
+    }
   });
 });
 
