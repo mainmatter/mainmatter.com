@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-48f61f1c.js";
+            window.path_to_searchindex_js = "../searchindex-d374cbb8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -287,13 +287,6 @@ different allocation system while still using standard owning types such as
 <code>Box</code> and <code>Vec</code>.</p>
 </li>
 </ol>
-<h2 id="spotting-allocator-mismatches"><a class="header" href="#spotting-allocator-mismatches">Spotting allocator mismatches</a></h2>
-<p>Tools like Valgrind give every allocation a birth certificate: run the test
-binary under <code>valgrind --leak-check=full</code> and it will tell you not just that a
-block leaked, but which call stack allocated it.</p>
-<p>Valgrind has no Apple Silicon support, so on an M-series Mac reach for <code>leaks</code>,
-for AddressSanitizer via <code>-Zsanitizer=address</code>, or, for the Rust side of the
-boundary, for Miri, which we cover in a later section.</p>
 <h2 id="head-to-the-exercise"><a class="header" href="#head-to-the-exercise">Head to the exercise</a></h2>
 <p>In <code>exercises/03_intermediate/02_allocators</code>, you’ll write a global allocator
 that wraps the system allocator and counts every allocation and deallocation.
