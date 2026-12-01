@@ -145,7 +145,8 @@ body:has(> main > .rust-workshops-hero) {
   select {
     appearance: none;
     padding-inline-end: 2rem;
-    background: var(--color-white) url("/assets/images/icons/arrow-down.svg") right 0.625rem center / 0.625rem no-repeat;
+    background: var(--color-white) url("/assets/images/icons/arrow-down.svg") right 0.625rem
+      center / 0.625rem no-repeat;
 
     @media (forced-colors: active) {
       appearance: auto;
@@ -843,13 +844,14 @@ body:has(> main > .rust-workshops-hero) {
   transform: scale(1.365);
   filter: drop-shadow(0 0.125rem 0.25rem rgb(0 0 0 / 6%));
   // Fade the baked-in shadow beyond the right and bottom edges of the covers.
-  mask-image:
-    linear-gradient(to right, #000 76%, rgb(0 0 0 / 40%) 81%, transparent 100%),
+  mask-image: linear-gradient(to right, #000 76%, rgb(0 0 0 / 40%) 81%, transparent 100%),
     linear-gradient(to bottom, #000 88%, rgb(0 0 0 / 40%) 93%, transparent 100%);
   mask-composite: intersect;
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: translate 180ms ease, filter 180ms ease;
+    transition:
+      translate 180ms ease,
+      filter 180ms ease;
   }
 }
 

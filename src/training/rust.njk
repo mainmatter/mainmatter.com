@@ -100,8 +100,8 @@ eleventyImport:
       <div class="rust-workshops-intro__card">
         <h2>Built around your team</h2>
         <p>
-          Combine workshops, choose individual modules or tailor the curriculum to your team's needs.
-          Available remotely or on-site.
+          Combine workshops, choose individual modules or tailor the curriculum to your team's
+          needs. Available remotely or on-site.
         </p>
       </div>
       <div class="rust-workshops-intro__card">
@@ -113,7 +113,7 @@ eleventyImport:
       </div>
       <div class="rust-workshops-intro__card rust-workshops-intro__card--accredited">
         <div>
-          <h2>Accredited<br>Rust training</h2>
+          <h2>Accredited<br />Rust training</h2>
           <p>
             We are an officially accredited
             <a href="https://rustfoundation.org/rust-foundation-trusted-training/"
@@ -131,16 +131,33 @@ eleventyImport:
     </div>
   </section>
 
-  <section class="rust-workshop-catalog" id="workshops" aria-labelledby="rust-workshop-catalog-title" data-workshop-catalog>
+  <section
+    class="rust-workshop-catalog"
+    id="workshops"
+    aria-labelledby="rust-workshop-catalog-title"
+    data-workshop-catalog
+  >
     <div class="container container--xl">
-      <h2 class="rust-workshops-section-title" id="rust-workshop-catalog-title">Our Rust workshops</h2>
+      <h2 class="rust-workshops-section-title" id="rust-workshop-catalog-title">
+        Our Rust workshops
+      </h2>
       <div class="rust-workshop-catalog__filters" data-workshop-filters hidden>
         <div class="rust-workshop-catalog__levels" role="group" aria-label="Workshop level">
-          <button type="button" data-workshop-level="" aria-pressed="true" aria-controls="rust-workshop-grid">
+          <button
+            type="button"
+            data-workshop-level=""
+            aria-pressed="true"
+            aria-controls="rust-workshop-grid"
+          >
             All workshops
           </button>
           {% for level in ["Beginner", "Intermediate", "Advanced"] %}
-            <button type="button" data-workshop-level="{{ level }}" aria-pressed="false" aria-controls="rust-workshop-grid">
+            <button
+              type="button"
+              data-workshop-level="{{ level }}"
+              aria-pressed="false"
+              aria-controls="rust-workshop-grid"
+            >
               {{ level }}
             </button>
           {% endfor %}
@@ -149,10 +166,18 @@ eleventyImport:
           <p role="status" data-workshop-count></p>
           <div class="rust-workshop-catalog__filter-options">
             <label class="rust-workshop-catalog__ticket-filter">
-              <input type="checkbox" aria-controls="rust-workshop-grid" data-workshop-tickets-only />
+              <input
+                type="checkbox"
+                aria-controls="rust-workshop-grid"
+                data-workshop-tickets-only
+              />
               Individual tickets available
             </label>
-            <select aria-label="Workshop duration" aria-controls="rust-workshop-grid" data-workshop-duration>
+            <select
+              aria-label="Workshop duration"
+              aria-controls="rust-workshop-grid"
+              data-workshop-duration
+            >
               <option value="">All durations</option>
             </select>
           </div>
@@ -160,7 +185,11 @@ eleventyImport:
       </div>
       <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
         {% for workshop in rustWorkshops %}
-          <li data-workshop-card data-level="{{ workshop.data.level }}" data-duration="{{ workshop.data.duration or workshop.data.format }}">
+          <li
+            data-workshop-card
+            data-level="{{ workshop.data.level }}"
+            data-duration="{{ workshop.data.duration or workshop.data.format }}"
+          >
             {{ workshopGridCard(workshop, workshopSummaries[workshop.fileSlug]) }}
           </li>
         {% endfor %}
@@ -181,31 +210,38 @@ eleventyImport:
   %}
   {{ ctaBanner('purple', 'full', teamCta) }}
 
-  <section class="rust-workshop-instructors container container--xl" id="team" aria-labelledby="rust-instructors-title">
-    {% set instructors = [
-      {
-        "name": "Marco Otte-Witte",
-        "role": "Founder and Managing Director",
-        "bio": "Founded Mainmatter and hosts EuroRust.",
-        "handle": "marcoow"
-      },
-      {
-        "name": "Jonas Kruckenberg",
-        "role": "Senior Software Engineering Consultant",
-        "bio": "Systems engineer and author of The C to Rust Migration Book.",
-        "handle": "JonasKruckenberg",
-        "linkedin": "jonas-kruckenberg-1343aa312"
-      },
-      {
-        "name": "Henk Oordt",
-        "role": "Senior Software Engineering Consultant",
-        "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
-        "handle": "hdoordt"
-      }
-    ] %}
+  <section
+    class="rust-workshop-instructors container container--xl"
+    id="team"
+    aria-labelledby="rust-instructors-title"
+  >
+    {%
+      set instructors = [
+        {
+          "name": "Marco Otte-Witte",
+          "role": "Founder and Managing Director",
+          "bio": "Founded Mainmatter and hosts EuroRust.",
+          "handle": "marcoow"
+        },
+        {
+          "name": "Jonas Kruckenberg",
+          "role": "Senior Software Engineering Consultant",
+          "bio": "Systems engineer and author of The C to Rust Migration Book.",
+          "handle": "JonasKruckenberg",
+          "linkedin": "jonas-kruckenberg-1343aa312"
+        },
+        {
+          "name": "Henk Oordt",
+          "role": "Senior Software Engineering Consultant",
+          "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
+          "handle": "hdoordt"
+        }
+      ]
+    %}
     <h2 class="rust-workshops-section-title" id="rust-instructors-title">Our Rust experts</h2>
     <p class="rust-workshop-instructors__intro">
-      Work with experienced Rust developers who are active in the community and build real-world Rust systems.
+      Work with experienced Rust developers who are active in the community and build real-world
+      Rust systems.
     </p>
     <ul class="rust-workshop-instructors__profiles" role="list">
       {% for instructor in instructors %}
@@ -213,7 +249,9 @@ eleventyImport:
         {% set github = author.data.github or author.data.gitHub %}
         {% set linkedin = author.data.linkedin or instructor.linkedin %}
         <li class="rust-workshop-instructors__profile">
-          <div class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.handle | lower }}">
+          <div
+            class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.handle | lower }}"
+          >
             {% image "/assets/images/authors/" + instructor.handle + ".jpg", "", "(min-width: 96em) 27rem, (min-width: 62em) 28vw, (min-width: 48em) 44vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [320, 400, 800] %}
           </div>
           <div class="rust-workshop-instructors__copy">
@@ -223,12 +261,18 @@ eleventyImport:
             {% if github or linkedin %}
               <div class="rust-workshop-instructors__community">
                 {% if github %}
-                  <a href="https://github.com/{{ github }}" aria-label="{{ instructor.name }} on GitHub">
+                  <a
+                    href="https://github.com/{{ github }}"
+                    aria-label="{{ instructor.name }} on GitHub"
+                  >
                     <span aria-hidden="true">{% include 'svg/social-github.njk' %}</span>
                   </a>
                 {% endif %}
                 {% if linkedin %}
-                  <a href="https://www.linkedin.com/in/{{ linkedin }}/" aria-label="{{ instructor.name }} on LinkedIn">
+                  <a
+                    href="https://www.linkedin.com/in/{{ linkedin }}/"
+                    aria-label="{{ instructor.name }} on LinkedIn"
+                  >
                     <span aria-hidden="true">{% include 'svg/social-linkedin.njk' %}</span>
                   </a>
                 {% endif %}
@@ -244,51 +288,61 @@ eleventyImport:
     <h2 class="rust-workshops-section-title" id="attendees-say-title">Our attendees say</h2>
     <div class="rust-workshop-testimonials">
       {% set beginnerWorkshop = rustWorkshops | findByCollectionSlug("learn-rust-starting-from-scratch") %}
-      {% set testimonials = [
-        {
-          "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
-          "source": "Remote attendee",
-          "styling": "redesigned"
-        },
-        {
-          "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
-          "source": "Onsite attendee",
-          "styling": "redesigned"
-        },
-        beginnerWorkshop.data.quotes[2]
-      ] %}
+      {%
+        set testimonials = [
+          {
+            "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
+            "source": "Remote attendee",
+            "styling": "redesigned"
+          },
+          {
+            "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
+            "source": "Onsite attendee",
+            "styling": "redesigned"
+          },
+          beginnerWorkshop.data.quotes[2]
+        ]
+      %}
       {% for testimonial in testimonials %}
         {{ quote(testimonial) }}
       {% endfor %}
     </div>
   </section>
 
-  {% set trainingMaterials = [
-    {
-      "title": "C to Rust Migration Book",
-      "image": "/assets/images/rust/c_to_rust_migration_cover.png",
-      "description": "Learn how to migrate production C codebases to safe, idiomatic Rust one module at a time.",
-      "url": "/c-to-rust-migration-book/",
-      "label": "Read the migration book"
-    },
-    {
-      "title": "100 Exercises to Learn Rust",
-      "image": "/assets/images/rust/100_exercise_to_learn_rust_cover.png",
-      "description": "Build your Rust skills at your own pace with 100 hands-on exercises.",
-      "url": "https://rust-exercises.com/",
-      "label": "Start the exercises"
-    },
-    {
-      "title": "Rust Adoption Handbook",
-      "image": "/assets/images/rust/rust_adoption_handbook_cover.png",
-      "description": "A practical guide to why, where, and how to adopt Rust for cloud-native systems.",
-      "url": "/rust-adoption-handbook/",
-      "label": "Get the handbook"
-    }
-  ] %}
+  {%
+    set trainingMaterials = [
+      {
+        "title": "C to Rust Migration Book",
+        "image": "/assets/images/rust/c_to_rust_migration_cover.png",
+        "description": "Learn how to migrate production C codebases to safe, idiomatic Rust one module at a time.",
+        "url": "/c-to-rust-migration-book/",
+        "label": "Read the migration book"
+      },
+      {
+        "title": "100 Exercises to Learn Rust",
+        "image": "/assets/images/rust/100_exercise_to_learn_rust_cover.png",
+        "description": "Build your Rust skills at your own pace with 100 hands-on exercises.",
+        "url": "https://rust-exercises.com/",
+        "label": "Start the exercises"
+      },
+      {
+        "title": "Rust Adoption Handbook",
+        "image": "/assets/images/rust/rust_adoption_handbook_cover.png",
+        "description": "A practical guide to why, where, and how to adopt Rust for cloud-native systems.",
+        "url": "/rust-adoption-handbook/",
+        "label": "Get the handbook"
+      }
+    ]
+  %}
 
-  <section class="container container--xl" id="more-training-material" aria-labelledby="rust-training-materials-title">
-    <h2 class="rust-workshops-section-title" id="rust-training-materials-title">Explore our other training materials</h2>
+  <section
+    class="container container--xl"
+    id="more-training-material"
+    aria-labelledby="rust-training-materials-title"
+  >
+    <h2 class="rust-workshops-section-title" id="rust-training-materials-title">
+      Explore our other training materials
+    </h2>
     <ul class="rust-training-materials" role="list">
       {% for material in trainingMaterials %}
         <li>

@@ -2,34 +2,40 @@
 {% set navPages = collections.all | eleventyNavigation %}
 {% set otherTechnologyUrls = ['/ember-consulting/', '/svelte-consulting/'] %}
 {% set isRustWorkshopsPage = page.url == '/training/rust/' %}
-{% set navItemIcons = {
-  '/rust-consulting/': 'engineering',
-  '/rust/c-to-rust-migrations/': 'swap_horiz',
-  '/training/rust/': 'school',
-  '/services/ai-accelerated-frontend-engineering/': 'auto_awesome',
-  '/work/': 'work',
-  '/services/strategic-advice/': 'lightbulb',
-  '/training/': 'school',
-  '/blog/': 'article',
-  '/events/': 'event',
-  '/about-us/': 'groups'
-} %}
-{% set navItemDescriptions = {
-  '/rust-consulting/': 'Bring experienced Rust engineers onto your team.',
-  '/rust/c-to-rust-migrations/': 'Move C and C++ to Rust in verified steps.',
-  '/training/rust/': 'Hands-on workshops for teams and individuals.',
-  '/services/strategic-advice/': 'Assess your systems and plan what to improve.',
-  '/training/': 'Hands-on workshops in Rust, Svelte, Ember, and AI.',
-  '/ember-consulting/': 'Upgrade Ember applications and migrate to Vite.',
-  '/svelte-consulting/': 'Upgrade to Svelte 5 with experienced engineers.',
-  '/blog/': 'Perspectives on engineering, design, and product.',
-  '/events/': 'Find upcoming events and watch past talks.',
-  '/about-us/': 'Meet our team and learn how we work.'
-} %}
+{%
+  set navItemIcons = {
+    '/rust-consulting/': 'engineering',
+    '/rust/c-to-rust-migrations/': 'swap_horiz',
+    '/training/rust/': 'school',
+    '/services/ai-accelerated-frontend-engineering/': 'auto_awesome',
+    '/work/': 'work',
+    '/services/strategic-advice/': 'lightbulb',
+    '/training/': 'school',
+    '/blog/': 'article',
+    '/events/': 'event',
+    '/about-us/': 'groups'
+  }
+%}
+{%
+  set navItemDescriptions = {
+    '/rust-consulting/': 'Bring experienced Rust engineers onto your team.',
+    '/rust/c-to-rust-migrations/': 'Move C and C++ to Rust in verified steps.',
+    '/training/rust/': 'Hands-on workshops for teams and individuals.',
+    '/services/strategic-advice/': 'Assess your systems and plan what to improve.',
+    '/training/': 'Hands-on workshops in Rust, Svelte, Ember, and AI.',
+    '/ember-consulting/': 'Upgrade Ember applications and migrate to Vite.',
+    '/svelte-consulting/': 'Upgrade to Svelte 5 with experienced engineers.',
+    '/blog/': 'Perspectives on engineering, design, and product.',
+    '/events/': 'Find upcoming events and watch past talks.',
+    '/about-us/': 'Meet our team and learn how we work.'
+  }
+%}
 
 {% macro navItemIcon(name) -%}
   {% if isRustWorkshopsPage %}
-    <span class="nav__menu-icon" aria-hidden="true">{% svg '/icons/nav-sharp/' + name + '.svg' %}</span>
+    <span class="nav__menu-icon" aria-hidden="true"
+      >{% svg '/icons/nav-sharp/' + name + '.svg' %}</span
+    >
   {% endif %}
 {%- endmacro %}
 
@@ -46,12 +52,18 @@
 
 {% macro navPopoverGroups(firstItems, rightColumn='') -%}
   {% if isRustWorkshopsPage %}
-    <div class="nav__popover-columns{% if rightColumn %} nav__popover-columns--split{% endif %}">
-      <ul class="nav__list nav__list--overflow nav__popover-group">{{ firstItems | safe }}</ul>
+    <div
+      class="{{ 'nav__popover-columns nav__popover-columns--split' if rightColumn else 'nav__popover-columns' }}"
+    >
+      <ul class="nav__list nav__list--overflow nav__popover-group">
+        {{ firstItems | safe }}
+      </ul>
       {{ rightColumn | safe }}
     </div>
   {% else %}
-    <ul class="nav__list nav__list--overflow">{{ firstItems | safe }}</ul>
+    <ul class="nav__list nav__list--overflow">
+      {{ firstItems | safe }}
+    </ul>
   {% endif %}
 {%- endmacro %}
 
@@ -61,7 +73,7 @@
   {% set ctaColor = 'aqua' %}
 {% endif %}
 
-<nav class="nav{% if isRustWorkshopsPage %} nav--rust-workshops{% endif %}" id="nav">
+<nav class="{{ 'nav nav--rust-workshops' if isRustWorkshopsPage else 'nav' }}" id="nav">
   <div class="nav__wrapper container container--xl">
     <a href="/" class="nav__logo">
       {% include 'svg/logo.njk' %}
@@ -104,7 +116,7 @@
       {%- endmacro %}
 
       {% macro learningMaterialsLinks(standalone=false) -%}
-        <li{% if standalone %} class="nav__item"{% endif %}>
+        <li class="{% if standalone %}nav__item{% endif %}">
           <a
             href="/c-to-rust-migration-book/"
             class="nav__link-text {% if page.url == '/c-to-rust-migration-book/' %}nav__link-text--active{% endif %}"
@@ -116,7 +128,7 @@
             {{ navItemText('C to Rust Migration Book', 'Learn to migrate C codebases to idiomatic Rust.') }}
           </a>
         </li>
-        <li{% if standalone %} class="nav__item"{% endif %}>
+        <li class="{% if standalone %}nav__item{% endif %}">
           <a href="https://rust-exercises.com/" class="nav__link-text">
             {{ navItemIcon('code_blocks') }}
             {{ navItemText('Rust exercises', 'Learn Rust through 100 hands-on exercises.') }}
@@ -196,7 +208,9 @@
                       <span>Other technologies</span>
                       {% include 'svg/caret.njk' %}
                     </summary>
-                    <ul class="nav__nested-list" data-accordion-content>{{ otherTechnologyLinks | safe }}</ul>
+                    <ul class="nav__nested-list" data-accordion-content>
+                      {{ otherTechnologyLinks | safe }}
+                    </ul>
                   </details>
                 </li>
                 {{ learningMaterialsNavItem() }}
@@ -211,13 +225,23 @@
             {% if isRustWorkshopsPage %}
               {% set moreRightColumn %}
                 <div class="nav__popover-sections">
-                  <section class="nav__popover-section" aria-labelledby="nav-training-material-title">
+                  <section
+                    class="nav__popover-section"
+                    aria-labelledby="nav-training-material-title"
+                  >
                     <h3 id="nav-training-material-title">Training material</h3>
-                    <ul class="nav__list nav__list--overflow nav__popover-group">{{ learningMaterialsLinks(true) }}</ul>
+                    <ul class="nav__list nav__list--overflow nav__popover-group">
+                      {{ learningMaterialsLinks(true) }}
+                    </ul>
                   </section>
-                  <section class="nav__popover-section" aria-labelledby="nav-other-technologies-title">
+                  <section
+                    class="nav__popover-section"
+                    aria-labelledby="nav-other-technologies-title"
+                  >
                     <h3 id="nav-other-technologies-title">Other technologies</h3>
-                    <ul class="nav__list nav__list--overflow nav__popover-group">{{ otherTechnologyLinks | safe }}</ul>
+                    <ul class="nav__list nav__list--overflow nav__popover-group">
+                      {{ otherTechnologyLinks | safe }}
+                    </ul>
                   </section>
                 </div>
               {% endset %}

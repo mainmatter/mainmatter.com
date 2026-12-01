@@ -23,7 +23,8 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
 
   function updateResults(animate = true) {
     const previousPositions = new Map();
-    const shouldAnimate = animate && !reducedMotion.matches && typeof catalog.animate === "function";
+    const shouldAnimate =
+      animate && !reducedMotion.matches && typeof catalog.animate === "function";
 
     if (shouldAnimate) {
       for (const card of cards) {
@@ -61,7 +62,10 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
       if (!previous) {
         cardAnimations.push(
           card.animate(
-            [{ opacity: 0, transform: "translateY(0.5rem)" }, { opacity: 1, transform: "none" }],
+            [
+              { opacity: 0, transform: "translateY(0.5rem)" },
+              { opacity: 1, transform: "none" },
+            ],
             timing
           )
         );

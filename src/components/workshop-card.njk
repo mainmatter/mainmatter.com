@@ -187,7 +187,10 @@
             <span class="workshop-grid-card__chip">{{ data.level }}</span>
           {% endif %}
           {% if hasTickets %}
-            <span class="workshop-grid-card__chip workshop-grid-card__chip--tickets" data-workshop-tickets-available>
+            <span
+              class="workshop-grid-card__chip workshop-grid-card__chip--tickets"
+              data-workshop-tickets-available
+            >
               Individual tickets available
             </span>
           {% endif %}
@@ -206,7 +209,11 @@
             {% set ticketPrice = date.price | euroCents %}
             <li>
               {% if date.url %}
-                <a href="{{ date.url }}" aria-label="Book {{ data.title | escape }}, {{ dateLabel }}">{{ dateLabel }}</a>
+                <a
+                  href="{{ date.url }}"
+                  aria-label="Book {{ data.title | escape }}, {{ dateLabel }}"
+                  >{{ dateLabel }}</a
+                >
               {% else %}
                 <span>{{ dateLabel }}</span>
               {% endif %}

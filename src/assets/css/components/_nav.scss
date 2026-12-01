@@ -240,7 +240,9 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: background-color 90ms ease-out, color 150ms ease;
+      transition:
+        background-color 90ms ease-out,
+        color 150ms ease;
 
       &:is(:hover, :focus) {
         transition-duration: 200ms, 150ms;
@@ -371,7 +373,9 @@
       .nav-popover,
       .nav-popover:popover-open {
         clip-path: none;
-        transition: width 0.24s ease, top 0.4s ease;
+        transition:
+          width 0.24s ease,
+          top 0.4s ease;
       }
 
       .nav-popover:popover-open {
