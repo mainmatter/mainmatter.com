@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d374cbb8.js";
+            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -350,35 +350,6 @@ functions that occupy the widest frames in the profile. Those are where the
 sampled CPU time accumulated. Then record a profile for the C implementation, or
 for the version before your change, and compare it with the new profile. This
 shows which functions now take more CPU time and explains the slower benchmark.</p>
-<p><a href="https://docs.rs/hotpath/latest/hotpath/">Hotpath</a> is useful when you want timing or allocation measurements for
-a small set of functions in an application. Its instrumentation is disabled
-unless you enable the corresponding Cargo features:</p>
-<pre><code class="language-toml"># Cargo.toml
-[dependencies]
-hotpath = "0.24"
-
-[features]
-hotpath = ["hotpath/hotpath"]
-hotpath-alloc = ["hotpath/hotpath-alloc"]
-</code></pre>
-<p>Mark the functions you want to measure and the application’s entry point:</p>
-<pre><code class="language-rust no_run">#[hotpath::measure] // time every call to this function
-fn normalize_url(raw: &amp;str) -&gt; String {
-    // ...
-}
-
-#[hotpath::main] // install the reporter, print the table on exit
-fn main() {
-    // ...
-}</code></pre>
-<pre><code class="language-bash">cargo run --release --features='hotpath,hotpath-alloc'
-</code></pre>
-<p>Hotpath can also write JSON reports for CI. Its <code>hotpath-utils</code> command compares
-reports from the pull request and the base branch, including per-function timing
-and allocation differences.<sup class="footnote-reference" id="fr-hotpath-ci-1"><a href="#footnote-hotpath-ci">3</a></sup> This is useful for watching a few
-representative application paths. Keep Divan for controlled microbenchmarks, and
-disable Hotpath while collecting the final Divan numbers because instrumentation
-changes the code being measured.</p>
 <h2 id="head-to-the-exercise"><a class="header" href="#head-to-the-exercise">Head to the exercise</a></h2>
 <p>The exercise is in <code>exercises/03_intermediate/11_benchmarking</code>. It ships with
 the C benchmark. Replace the <code>bm_normalize_url_rust</code> stub and add the matching
@@ -401,10 +372,6 @@ the current status of <code>#[bench]</code> and <code>test::Bencher</code>. <a h
 <p>The <code>cc</code> crate reads the optimization level from Cargo’s <code>OPT_LEVEL</code>
 environment variable. See the
 <a href="https://docs.rs/cc/latest/cc/struct.Build.html#method.opt_level"><code>cc::Build::opt_level</code> documentation</a>. <a href="#fr-cc-opt-1">↩</a></p>
-</li>
-<li id="footnote-hotpath-ci">
-<p>The <a href="https://hotpath.rs/ci_integration">Hotpath CI guide</a> shows how to produce the head
-and base JSON reports and compare them in GitHub Actions. <a href="#fr-hotpath-ci-1">↩</a></p>
 </li>
 </ol>
 
