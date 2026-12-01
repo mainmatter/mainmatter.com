@@ -254,7 +254,7 @@
     place-items: center;
     width: 2rem;
     height: 2rem;
-    background-color: color-mix(in srgb, var(--color-purple) 9%, var(--color-white));
+    background-color: var(--rust-workshops-tint);
     color: var(--color-purple);
 
     svg {
@@ -273,15 +273,17 @@
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
-    white-space: normal;
   }
 
   .nav__menu-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     color: color-mix(in srgb, var(--color-mid-gray) 78%, var(--color-black));
     font-size: 0.8125rem;
     font-weight: 400;
     line-height: 1.4;
-    white-space: normal;
   }
 
   @media (max-width: calc($breakpoint-m - 1px)) {

@@ -16,15 +16,15 @@
 } %}
 {% set navItemDescriptions = {
   '/rust-consulting/': 'Bring experienced Rust engineers onto your team.',
-  '/rust/c-to-rust-migrations/': 'Move existing C and C++ systems to Rust.',
+  '/rust/c-to-rust-migrations/': 'Move C and C++ to Rust in verified steps.',
   '/training/rust/': 'Hands-on workshops for teams and individuals.',
-  '/services/strategic-advice/': 'Get expert guidance on technical decisions.',
-  '/training/': 'Build practical skills with our engineers.',
-  '/ember-consulting/': 'Modernize and maintain Ember applications.',
-  '/svelte-consulting/': 'Build and improve Svelte applications.',
-  '/blog/': 'Read what our engineers are working on.',
-  '/events/': 'Find upcoming talks, workshops, and events.',
-  '/about-us/': 'Meet the people behind Mainmatter.'
+  '/services/strategic-advice/': 'Assess your systems and plan what to improve.',
+  '/training/': 'Hands-on workshops in Rust, Svelte, Ember, and AI.',
+  '/ember-consulting/': 'Upgrade Ember applications and migrate to Vite.',
+  '/svelte-consulting/': 'Upgrade to Svelte 5 with experienced engineers.',
+  '/blog/': 'Perspectives on engineering, design, and product.',
+  '/events/': 'Find upcoming events and watch past talks.',
+  '/about-us/': 'Meet our team and learn how we work.'
 } %}
 
 {% macro navItemIcon(name) -%}
@@ -113,7 +113,7 @@
             {% if page.url == '/c-to-rust-migration-book/' %}aria-current="page"{% endif %}
           >
             {{ navItemIcon('menu_book') }}
-            {{ navItemText('C to Rust Migration Book', 'Migrate production code one module at a time.') }}
+            {{ navItemText('C to Rust Migration Book', 'Learn to migrate C codebases to idiomatic Rust.') }}
           </a>
         </li>
         <li{% if standalone %} class="nav__item"{% endif %}>

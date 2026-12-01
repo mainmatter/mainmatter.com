@@ -28,7 +28,7 @@ eleventyImport:
   set heroContent = {
   "eyebrow": heroEyebrow,
   "title": "Rust training for<br> teams and individuals",
-  "text": "We teach teams and individuals how to adopt and succeed with Rust. Our hands-on workshops cover everything from language basics to async, proc macros, advanced testing, embedded Rust, and migrating C to Rust.",
+  "text": "Learn from experienced Rust engineers and build practical skills through hands-on workshops. From Rust fundamentals to async programming, advanced testing, embedded systems, and C-to-Rust migrations.",
   "image": "/assets/images/hero/rust-workshops.jpg",
   "alt": "Crabs climbing a rock on a beach",
   "loading": "eager",
@@ -86,11 +86,11 @@ eleventyImport:
     "async-rust": "Build an async service with Tokio and handle cancellation, backpressure, and shutdown.",
     "advanced-rust": "Use Rust's type system to make APIs harder to misuse.",
     "an-introduction-to-testing-in-rust": "Write your first Rust tests and learn how to organize a test suite.",
-    "advanced-testing-in-rust": "Go beyond Rust's built-in testing tools to test real-world applications.",
+    "advanced-testing-in-rust": "Go beyond Rust's built-in testing tools to test real-world applications. Rust basics assumed.",
     "rust-python-interoperability": "Build Python extensions in Rust with PyO3 and maturin.",
     "build-production-ready-apis-in-rust": "Put your Rust skills to work building backend APIs with Axum.",
     "telemetry-for-rust-apis": "Instrument Rust APIs and diagnose issues in production.",
-    "foundations-of-embedded-rust": "Apply your Rust skills to embedded systems and bare-metal software."
+    "foundations-of-embedded-rust": "Build bare-metal applications in Rust. For embedded developers with C or C++ experience."
   }
 %}
 
@@ -100,15 +100,15 @@ eleventyImport:
       <div class="rust-workshops-intro__card">
         <h2>Built around your team</h2>
         <p>
-          Combine workshops, choose individual modules or develop a custom curriculum that fits your
-          team's needs.
+          Combine workshops, choose individual modules or tailor the curriculum to your team's needs.
+          Available remotely or on-site.
         </p>
       </div>
       <div class="rust-workshops-intro__card">
-        <h2>Remote or on-site</h2>
+        <h2>Learn by doing</h2>
         <p>
-          Get hands-on Rust training from experienced engineers, whether your team works remotely or
-          together on-site.
+          Build practical Rust skills through hands-on coding exercises, with personalized feedback
+          and 1:1 guidance from experienced Rust engineers.
         </p>
       </div>
       <div class="rust-workshops-intro__card rust-workshops-intro__card--accredited">
@@ -169,95 +169,97 @@ eleventyImport:
     </div>
   </section>
 
-  <div class="container container--xl">
-    {%
-      set teamCta = {
-      "id": "custom-workshops",
-      "class": "rust-workshops-team-banner",
-      "title": "Can't find the right workshop for your team?",
-      "text": "We are happy to tailor the curriculum to your needs. We can combine multiple workshops, pick and choose modules, as well as develop new content if desired.",
-      "linkUrl": "/contact/?service=Training",
-      "linkText": "Get in touch"
-      }
-    %}
-    {{ ctaBanner('purple', 'medium', teamCta) }}
-  </div>
+  {%
+    set teamCta = {
+    "id": "custom-workshops",
+    "class": "service-cta--blog rust-workshops-team-banner",
+    "title": "Can't find the right workshop for your team?",
+    "text": "We are happy to tailor the curriculum to your needs. We can combine multiple workshops, pick and choose modules, as well as develop new content if desired.",
+    "linkUrl": "/contact/?service=Training",
+    "linkText": "Get in touch"
+    }
+  %}
+  {{ ctaBanner('purple', 'full', teamCta) }}
 
   <section class="rust-workshop-instructors container container--xl" id="team" aria-labelledby="rust-instructors-title">
-    <h2 class="rust-workshops-section-title" id="rust-instructors-title">Our Rust experts</h2>
-    <p class="rust-workshop-instructors__intro">
-      Work with experienced Rust developers who are active in the community and build real-world Rust systems.
-    </p>
     {% set instructors = [
       {
         "name": "Marco Otte-Witte",
         "role": "Founder and Managing Director",
         "bio": "Founded Mainmatter and hosts EuroRust.",
-        "image": "marco"
+        "handle": "marcoow"
       },
       {
         "name": "Jonas Kruckenberg",
         "role": "Senior Software Engineering Consultant",
         "bio": "Systems engineer and author of The C to Rust Migration Book.",
-        "image": "jonas"
+        "handle": "JonasKruckenberg",
+        "linkedin": "jonas-kruckenberg-1343aa312"
       },
       {
         "name": "Henk Oordt",
         "role": "Senior Software Engineering Consultant",
         "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
-        "image": "henk"
+        "handle": "hdoordt"
       }
     ] %}
+    <h2 class="rust-workshops-section-title" id="rust-instructors-title">Our Rust experts</h2>
+    <p class="rust-workshop-instructors__intro">
+      Work with experienced Rust developers who are active in the community and build real-world Rust systems.
+    </p>
     <ul class="rust-workshop-instructors__profiles" role="list">
       {% for instructor in instructors %}
+        {% set author = instructor.handle | findBySlug %}
+        {% set github = author.data.github or author.data.gitHub %}
+        {% set linkedin = author.data.linkedin or instructor.linkedin %}
         <li class="rust-workshop-instructors__profile">
-          <div class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.image }}">
-            {% image "/assets/images/photos/" + instructor.image + "_vertical.webp", "", "(min-width: 96em) 26rem, (min-width: 48em) 32vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [250, 450] %}
+          <div class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.handle | lower }}">
+            {% image "/assets/images/authors/" + instructor.handle + ".jpg", "", "(min-width: 96em) 27rem, (min-width: 62em) 28vw, (min-width: 48em) 44vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [320, 400, 800] %}
           </div>
-          <h3>{{ instructor.name }}</h3>
-          <p class="rust-workshop-instructors__role">{{ instructor.role }}</p>
-          <p class="rust-workshop-instructors__bio">{{ instructor.bio }}</p>
+          <div class="rust-workshop-instructors__copy">
+            <h3>{{ instructor.name }}</h3>
+            <p class="rust-workshop-instructors__role">{{ instructor.role }}</p>
+            <p class="rust-workshop-instructors__bio">{{ instructor.bio }}</p>
+            {% if github or linkedin %}
+              <div class="rust-workshop-instructors__community">
+                {% if github %}
+                  <a href="https://github.com/{{ github }}" aria-label="{{ instructor.name }} on GitHub">
+                    <span aria-hidden="true">{% include 'svg/social-github.njk' %}</span>
+                  </a>
+                {% endif %}
+                {% if linkedin %}
+                  <a href="https://www.linkedin.com/in/{{ linkedin }}/" aria-label="{{ instructor.name }} on LinkedIn">
+                    <span aria-hidden="true">{% include 'svg/social-linkedin.njk' %}</span>
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
         </li>
       {% endfor %}
     </ul>
-    <section class="rust-workshop-methodology" aria-labelledby="rust-methodology-title">
-      <h3 id="rust-methodology-title">The best way to learn <span>is by doing</span></h3>
-      <div class="rust-workshop-methodology__copy">
-        <p>
-          All our workshops are hands-on. Workshop attendees spend most of their time writing code,
-          working through exercises with automated solution-checking.
-        </p>
-        <p>
-          This structure allows our trainers to spend most of their time in 1:1 conversations with
-          attendees, providing tailored feedback and guidance.
-        </p>
-      </div>
-    </section>
   </section>
 
-  <section class="container container--xl" id="attendees-say">
-    <h2 class="rust-workshops-section-title">Our attendees say</h2>
+  <section class="container container--xl" id="attendees-say" aria-labelledby="attendees-say-title">
+    <h2 class="rust-workshops-section-title" id="attendees-say-title">Our attendees say</h2>
     <div class="rust-workshop-testimonials">
-      {%
-        set quoteContent = {
-        "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
-        "source": "Remote attendee",
-        "styling": "redesigned"
-        }
-      %}
-      {{ quote(quoteContent) }}
-
-      {%
-        set quoteContent = {
-        "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
-        "source": "Onsite attendee",
-        "styling": "redesigned"
-        }
-      %}
-      {{ quote(quoteContent) }}
-
       {% set beginnerWorkshop = rustWorkshops | findByCollectionSlug("learn-rust-starting-from-scratch") %}
-      {{ quote(beginnerWorkshop.data.quotes[2]) }}
+      {% set testimonials = [
+        {
+          "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
+          "source": "Remote attendee",
+          "styling": "redesigned"
+        },
+        {
+          "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
+          "source": "Onsite attendee",
+          "styling": "redesigned"
+        },
+        beginnerWorkshop.data.quotes[2]
+      ] %}
+      {% for testimonial in testimonials %}
+        {{ quote(testimonial) }}
+      {% endfor %}
     </div>
   </section>
 

@@ -177,18 +177,43 @@
   {% set data = workshop.data %}
   {% set duration = data.duration or data.format %}
   {% set dates = data.upcomingDates %}
+  {% set hasTickets = dates and dates.length %}
   <article class="workshop-grid-card">
     {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
     <div class="workshop-grid-card__body">
-      {% if data.level %}
-        <p class="workshop-grid-card__level">{{ data.level }}</p>
+      {% if data.level or hasTickets %}
+        <div class="workshop-grid-card__labels">
+          {% if data.level %}
+            <span class="workshop-grid-card__chip">{{ data.level }}</span>
+          {% endif %}
+          {% if hasTickets %}
+            <span class="workshop-grid-card__chip workshop-grid-card__chip--tickets" data-workshop-tickets-available>
+              Individual tickets available
+            </span>
+          {% endif %}
+        </div>
       {% endif %}
       <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
       {% if summary or data.description %}
         <p>{{ (summary or data.description) | stripHTML }}</p>
       {% endif %}
-      {% if dates and dates.length %}
-        <p class="workshop-grid-card__badge" data-workshop-tickets-available>Individual tickets available</p>
+      {% if hasTickets %}
+        <ul class="workshop-grid-card__ticket-dates" role="list">
+          {% for date in dates %}
+            {% set startDate = date.date or date.startDate or date.start or date %}
+            {% set endDate = date.endDate or date.end %}
+            {% set dateLabel = startDate | dateRange(endDate) %}
+            {% set ticketPrice = date.price | euroCents %}
+            <li>
+              {% if date.url %}
+                <a href="{{ date.url }}" aria-label="Book {{ data.title | escape }}, {{ dateLabel }}">{{ dateLabel }}</a>
+              {% else %}
+                <span>{{ dateLabel }}</span>
+              {% endif %}
+              {% if ticketPrice %}<span>{{ ticketPrice }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
       {% endif %}
       <div class="workshop-grid-card__footer">
         {% if duration %}
@@ -200,9 +225,9 @@
         <a
           class="workshop-grid-card__link"
           href="/training/{{ workshop.fileSlug }}/"
-          aria-label="See details for {{ data.title | escape }}"
+          aria-label="Learn more about {{ data.title | escape }}"
         >
-          <span>See details</span>
+          <span>Learn more</span>
           {% include 'svg/arrow.njk' %}
         </a>
       </div>
