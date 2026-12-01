@@ -229,7 +229,8 @@
     border-radius: 0.25rem;
     text-decoration: none;
 
-    > span {
+    > span,
+    .nav__menu-copy > span {
       white-space: normal;
     }
 
