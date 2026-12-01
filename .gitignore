@@ -13,6 +13,7 @@ test/tmp
 test/version_tmp
 tmp
 node_modules
+/.pnpm-store/
 dist
 .eslintcache
 package-lock.json
