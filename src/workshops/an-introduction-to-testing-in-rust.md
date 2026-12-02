@@ -1,6 +1,5 @@
 ---
 title: "Testing in Rust: an introduction"
-level: Beginner
 tags: "rust"
 format: "4 hours"
 subtext: "Bookable for teams – on-site or remote"

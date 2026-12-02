@@ -181,21 +181,17 @@
   <article class="workshop-grid-card">
     {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
     <div class="workshop-grid-card__body">
-      {% if data.level or hasTickets %}
-        <div class="workshop-grid-card__labels">
-          {% if data.level %}
-            <span class="workshop-grid-card__chip">{{ data.level }}</span>
-          {% endif %}
-          {% if hasTickets %}
-            <span
-              class="workshop-grid-card__chip workshop-grid-card__chip--tickets"
-              data-workshop-tickets-available
-            >
-              Individual tickets
-            </span>
-          {% endif %}
-        </div>
-      {% endif %}
+      <div class="workshop-grid-card__labels">
+        <span class="workshop-grid-card__chip">Teams</span>
+        {% if hasTickets %}
+          <span
+            class="workshop-grid-card__chip workshop-grid-card__chip--tickets"
+            data-workshop-tickets-available
+          >
+            Individual tickets available
+          </span>
+        {% endif %}
+      </div>
       <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
       {% if summary or data.description %}
         <p>{{ (summary or data.description) | stripHTML }}</p>

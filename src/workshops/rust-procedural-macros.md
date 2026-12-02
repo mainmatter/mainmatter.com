@@ -1,6 +1,5 @@
 ---
 title: "Procedural Macros: extend the compiler, one token at a time"
-level: Advanced
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"

@@ -29,8 +29,8 @@ eleventyImport:
   "eyebrow": heroEyebrow,
   "title": "Rust training for<br> teams and individuals",
   "text": "Learn from experienced Rust engineers and build practical skills through hands-on workshops. From Rust fundamentals to async programming, advanced testing, embedded systems, and C-to-Rust migrations.",
-  "image": "/assets/images/hero/rust-workshops.jpg",
-  "alt": "Crabs climbing a rock on a beach",
+  "image": "/assets/images/hero/rust-workshops-new-v2.jpg",
+  "alt": "A crab raising a claw on a sandy beach",
   "loading": "eager",
   "class": "workshops-page-hero rust-workshops-hero",
   "linkUrl": "#workshops",
@@ -123,7 +123,7 @@ eleventyImport:
         </div>
         <img
           class="rust-workshops-intro__certificate"
-          src="/assets/images/rust/rust-foundation-certificate_white.svg"
+          src="/assets/images/rust/rust-foundation-certificate.svg"
           alt=""
           loading="lazy"
         />
@@ -142,54 +142,29 @@ eleventyImport:
         Our Rust workshops
       </h2>
       <div class="rust-workshop-catalog__filters" data-workshop-filters hidden>
-        <div class="rust-workshop-catalog__levels" role="group" aria-label="Workshop level">
+        <div class="rust-workshop-catalog__audiences" role="group" aria-label="Workshop audience">
           <button
             type="button"
-            data-workshop-level=""
+            data-workshop-audience="teams"
             aria-pressed="true"
             aria-controls="rust-workshop-grid"
           >
-            All workshops
+            Teams
           </button>
-          {% for level in ["Beginner", "Intermediate", "Advanced"] %}
-            <button
-              type="button"
-              data-workshop-level="{{ level }}"
-              aria-pressed="false"
-              aria-controls="rust-workshop-grid"
-            >
-              {{ level }}
-            </button>
-          {% endfor %}
+          <button
+            type="button"
+            data-workshop-audience="individual"
+            aria-pressed="false"
+            aria-controls="rust-workshop-grid"
+          >
+            Individual tickets available
+          </button>
         </div>
-        <div class="rust-workshop-catalog__filter-summary">
-          <p role="status" data-workshop-count></p>
-          <div class="rust-workshop-catalog__filter-options">
-            <label class="rust-workshop-catalog__ticket-filter">
-              <input
-                type="checkbox"
-                aria-controls="rust-workshop-grid"
-                data-workshop-tickets-only
-              />
-              Individual tickets available
-            </label>
-            <select
-              aria-label="Workshop duration"
-              aria-controls="rust-workshop-grid"
-              data-workshop-duration
-            >
-              <option value="">All durations</option>
-            </select>
-          </div>
-        </div>
+        <p class="rust-workshop-catalog__filter-summary" role="status" data-workshop-count></p>
       </div>
       <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
         {% for workshop in rustWorkshops %}
-          <li
-            data-workshop-card
-            data-level="{{ workshop.data.level }}"
-            data-duration="{{ workshop.data.duration or workshop.data.format }}"
-          >
+          <li data-workshop-card>
             {{ workshopGridCard(workshop, workshopSummaries[workshop.fileSlug]) }}
           </li>
         {% endfor %}

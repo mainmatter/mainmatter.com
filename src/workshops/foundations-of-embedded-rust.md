@@ -1,6 +1,5 @@
 ---
 title: "Foundations of embedded Rust"
-level: Intermediate
 tags: "rust"
 format: "3 days"
 subtext: "Bookable for teams – on-site or remote"

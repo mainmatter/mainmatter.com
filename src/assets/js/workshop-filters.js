@@ -1,25 +1,13 @@
-function durationInHours(duration) {
-  const length = Number.parseFloat(duration);
-  return duration.includes("hour") ? length : length * 24;
-}
-
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const filters = catalog.querySelector("[data-workshop-filters]");
-  const levelButtons = [...filters.querySelectorAll("[data-workshop-level]")];
-  const durationSelect = filters.querySelector("[data-workshop-duration]");
-  const ticketsOnly = filters.querySelector("[data-workshop-tickets-only]");
+  const audienceButtons = [...filters.querySelectorAll("[data-workshop-audience]")];
   const count = filters.querySelector("[data-workshop-count]");
   const empty = catalog.querySelector("[data-workshop-empty]");
   const cards = [...catalog.querySelectorAll("[data-workshop-card]")];
-  const durations = new Set(cards.map(card => card.dataset.duration).filter(Boolean));
   const cardAnimations = [];
-  let level = "";
-
-  for (const duration of [...durations].sort((a, b) => durationInHours(a) - durationInHours(b))) {
-    durationSelect.add(new Option(duration, duration));
-  }
+  let audience = "teams";
 
   function updateResults(animate = true) {
     const previousPositions = new Map();
@@ -35,15 +23,11 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     for (const animation of cardAnimations) animation.cancel();
     cardAnimations.length = 0;
 
-    const duration = durationSelect.value;
     const visibleCards = [];
 
     for (const card of cards) {
-      const matchesLevel = !level || card.dataset.level === level;
-      const matchesDuration = !duration || card.dataset.duration === duration;
-      const matchesTickets =
-        !ticketsOnly.checked || card.querySelector("[data-workshop-tickets-available]") !== null;
-      card.hidden = !(matchesLevel && matchesDuration && matchesTickets);
+      card.hidden =
+        audience === "individual" && !card.querySelector("[data-workshop-tickets-available]");
       if (!card.hidden) visibleCards.push(card);
     }
 
@@ -82,18 +66,16 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     }
   }
 
-  for (const button of levelButtons) {
+  for (const button of audienceButtons) {
     button.addEventListener("click", () => {
-      level = button.dataset.workshopLevel;
-      for (const option of levelButtons) {
+      audience = button.dataset.workshopAudience;
+      for (const option of audienceButtons) {
         option.setAttribute("aria-pressed", String(option === button));
       }
       updateResults();
     });
   }
 
-  durationSelect.addEventListener("change", () => updateResults());
-  ticketsOnly.addEventListener("change", () => updateResults());
   updateResults(false);
   filters.hidden = false;
 }

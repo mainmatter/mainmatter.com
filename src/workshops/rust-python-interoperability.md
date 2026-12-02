@@ -1,6 +1,5 @@
 ---
 title: "Rust-Python interoperability"
-level: Intermediate
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"

@@ -1,6 +1,5 @@
 ---
 title: "Advanced Rust: designing APIs that are hard to misuse"
-level: Advanced
 tags: "rust"
 format: "2 days"
 subtext: "Bookable for teams – on-site or remote"
