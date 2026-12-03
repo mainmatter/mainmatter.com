@@ -7,7 +7,6 @@ description: >-
   This 4-days workshop helps you get started with Rust, assuming no prior knowledge of the language. The workshop starts from the absolute basics and gradually builds up to more advanced topics.
 
 
-ticket_tailor_event_series_id: es_2298521
 introduction: >
   <p>Rust is a general-purpose programming languages that's been growing in popularity over the past few years.
     It's known for its strong type system, its focus on safety and performance, and its modern tooling.</p>
@@ -81,12 +80,5 @@ quotes:
 
 
     source: Onsite attendee
-upcomingDates:
-  - date: "2026-12-07"
-    endDate: "2026-12-17"
-    url: >-
-      https://www.tickettailor.com/checkout/view-event/id/8648536/chk/487c899c40804b271575e58ac8b1129a/
-
-
-    price: 160000
+upcomingDates: []
 ---
