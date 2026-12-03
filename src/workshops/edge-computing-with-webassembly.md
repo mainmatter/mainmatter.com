@@ -1,5 +1,7 @@
 ---
 title: "Edge computing with WebAssembly"
+level: Advanced
+catalogTopic: WebAssembly
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"

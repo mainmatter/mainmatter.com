@@ -175,19 +175,40 @@
 
 {%- macro workshopGridCard(workshop, summary) -%}
   {% set data = workshop.data %}
+  {% set workshopUrl = "/training/" + workshop.fileSlug + "/" %}
   {% set duration = data.duration or data.format %}
   {% set dates = data.upcomingDates %}
   {% set hasTickets = dates and dates.length %}
   <article class="workshop-grid-card">
     {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
     <div class="workshop-grid-card__body">
-      <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
+      <div class="workshop-grid-card__meta">
+        {% if data.level %}
+          <span class="workshop-grid-card__level">{{ data.level }}</span>
+        {% endif %}
+        {% if duration %}
+          <span class="workshop-grid-card__duration">
+            <span class="workshop-grid-card__clock" aria-hidden="true"></span>
+            {{ duration }}
+          </span>
+        {% endif %}
+      </div>
+      <h3 class="workshop-grid-card__title">
+        <a class="workshop-grid-card__details-link" href="{{ workshopUrl }}">{{ data.title }}</a>
+      </h3>
       {% if summary or data.description %}
-        <p>{{ (summary or data.description) | stripHTML }}</p>
+        <p class="workshop-grid-card__description">
+          {{ (summary or data.description) | stripHTML }}
+        </p>
       {% endif %}
       {% if hasTickets %}
         <div class="workshop-grid-card__tickets" data-workshop-tickets-available>
-          <span class="workshop-grid-card__ticket-badge">Individual tickets available</span>
+          <h4 class="workshop-grid-card__availability-heading">
+            <span class="workshop-grid-card__availability-icon" aria-hidden="true">
+              {% svg '/icons/ticket.svg' %}
+            </span>
+            Individual tickets
+          </h4>
           <ul class="workshop-grid-card__ticket-dates" role="list">
             {% for date in dates %}
               {% set startDate = date.date or date.startDate or date.start or date %}
@@ -195,36 +216,45 @@
               {% set dateLabel = startDate | dateRange(endDate) %}
               {% set ticketPrice = date.price | euroCents %}
               <li>
-                {% if date.url %}
-                  <a
-                    href="{{ date.url }}"
-                    aria-label="Book {{ data.title | escape }}, {{ dateLabel }}"
-                    >{{ dateLabel }}</a
-                  >
-                {% else %}
-                  <span>{{ dateLabel }}</span>
+                <p class="workshop-grid-card__ticket-date">{{ dateLabel }}</p>
+                {% if ticketPrice or date.url %}
+                  <div class="workshop-grid-card__booking-row">
+                    {% if ticketPrice %}<span>{{ ticketPrice }}</span>{% endif %}
+                    {% if date.url %}
+                      <a
+                        class="workshop-grid-card__booking-link"
+                        href="{{ date.url }}"
+                        aria-label="Book ticket for {{ data.title | escape }}, {{ dateLabel }}"
+                      >
+                        <span>Book ticket</span>
+                        {% include 'svg/arrow.njk' %}
+                      </a>
+                    {% endif %}
+                  </div>
                 {% endif %}
-                {% if ticketPrice %}<span>{{ ticketPrice }}</span>{% endif %}
               </li>
             {% endfor %}
           </ul>
         </div>
       {% endif %}
-      <div class="workshop-grid-card__footer">
-        {% if duration %}
-          <span class="workshop-grid-card__duration">
-            <span class="workshop-grid-card__clock" aria-hidden="true"></span>
-            {{ duration }}
+      <div class="workshop-grid-card__team">
+        <h4 class="workshop-grid-card__availability-heading">
+          <span class="workshop-grid-card__availability-icon" aria-hidden="true">
+            {% svg '/icons/nav-sharp/groups.svg' %}
           </span>
-        {% endif %}
-        <a
-          class="workshop-grid-card__link"
-          href="/training/{{ workshop.fileSlug }}/"
-          aria-label="Learn more about {{ data.title | escape }}"
-        >
-          <span>Learn more</span>
-          {% include 'svg/arrow.njk' %}
-        </a>
+          Team training
+        </h4>
+        <div class="workshop-grid-card__booking-row">
+          <span>Remote or on-site</span>
+          <a
+            class="workshop-grid-card__booking-link"
+            href="{{ workshopUrl }}#book-workshop"
+            aria-label="Book workshop for your team: {{ data.title | escape }}"
+          >
+            <span>Book workshop</span>
+            {% include 'svg/arrow.njk' %}
+          </a>
+        </div>
       </div>
     </div>
   </article>

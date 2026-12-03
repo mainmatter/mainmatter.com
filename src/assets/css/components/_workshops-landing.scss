@@ -1,4 +1,5 @@
 @use "../base/breakpoints" as *;
+@use "../mixins/checkbox" as *;
 @use "../mixins/stable-underline-hover" as *;
 
 body:has(> main > .rust-workshops-hero) {
@@ -101,130 +102,137 @@ body:has(> main > .rust-workshops-hero) {
   font-size: 1rem;
 }
 
-.rust-workshop-catalog__intro strong,
-.rust-workshop-catalog__offering-copy strong {
+.rust-workshop-catalog__intro strong {
   font-weight: 500;
 }
 
-.rust-workshop-catalog__offerings {
-  display: grid;
-  gap: 1.5rem;
-  margin-block: 1.25rem 2rem;
+.rust-workshop-catalog__filters {
+  --workshop-filter-muted: color-mix(in srgb, var(--color-mid-gray) 78%, var(--color-black));
+  --workshop-filter-border: color-mix(in srgb, var(--color-purple) 20%, var(--color-white));
+  --workshop-filter-height: 2.25rem;
 
-  @media (min-width: $breakpoint-s) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+
+  :is(select, input):focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
   }
 }
 
-.rust-workshop-catalog__offering {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.75rem;
-  padding: clamp(2rem, 3vw, 2.25rem);
-  background-color: var(--color-purple);
-  color: var(--color-white);
-}
-
-.rust-workshop-catalog__offering-icon {
-  align-self: center;
-
-  svg {
-    display: block;
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-
-  path {
-    fill: currentColor;
-  }
-}
-
-.rust-workshop-catalog__offering-copy {
+.rust-workshop-catalog__filters:not([hidden]) {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
 
-  h3 {
-    font-size: 1.375rem;
-    line-height: 1.35;
+.rust-workshop-catalog__filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rust-workshop-catalog__select {
+  display: block;
+  appearance: none;
+  field-sizing: content;
+  min-height: var(--workshop-filter-height);
+  max-width: 100%;
+  padding: 0.375rem 1.625rem 0.375rem 0.625rem;
+  border: 1px solid var(--workshop-filter-border);
+  border-radius: 0;
+  background: transparent url("/assets/images/icons/arrow-down.svg") right 0.5rem center / 0.625rem
+    no-repeat;
+  color: var(--color-body-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:is(:hover, :active) {
+    color: var(--color-purple);
   }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-top: auto;
-    color: inherit;
-    font-weight: 500;
-    --icon-arrow-margin: 0;
+  &:focus-visible {
+    border-color: var(--color-purple);
+  }
 
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
+  @media (forced-colors: active) {
+    appearance: auto;
+    padding-inline-end: 0.625rem;
+    background-image: none;
+  }
+}
+
+.rust-workshop-catalog__ticket-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--workshop-filter-height);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-purple);
+  }
+
+  input {
+    @include checkbox(var(--color-purple));
+
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1px solid var(--workshop-filter-muted);
+    border-radius: 0;
+    cursor: inherit;
+
+    &::before {
+      width: 0.5625rem;
+      height: 0.3125rem;
+      border: solid var(--color-white);
+      border-width: 0 0 2px 2px;
+      transform: translateY(-1px) rotate(-45deg);
     }
 
-    &:hover,
-    &:focus {
-      text-decoration: none;
+    &:is(:hover, :active, :focus-visible, :checked) {
+      border-color: var(--color-purple);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      &:hover,
-      &:focus-visible {
-        --icon-arrow-transform: translateX(0.25rem);
+    &:checked::before {
+      opacity: 1;
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+
+      &::before {
+        display: none;
       }
     }
   }
 }
 
-.rust-workshop-catalog__filters {
-  font-size: 0.875rem;
-  line-height: 1.25;
-}
-
-.rust-workshop-catalog__audiences {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.rust-workshop-catalog__audiences button {
-  min-height: 2rem;
-  padding: 0.375rem 0.625rem;
-  border: 0;
-  border-radius: 0;
-  background-color: var(--color-white);
-  color: var(--color-body-text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.rust-workshop-catalog__audiences button:hover {
-  color: var(--color-purple);
-}
-
-.rust-workshop-catalog__audiences button[aria-pressed="true"] {
-  background-color: var(--color-purple);
-  color: var(--color-white);
-}
-
 .rust-workshop-catalog__filter-summary {
-  margin-top: 0.625rem;
+  margin-inline-start: auto;
+  color: var(--workshop-filter-muted);
+  font-size: 0.8125rem;
+}
+
+.rust-workshop-catalog__filters:not([hidden]) + .rust-workshop-catalog__grid {
+  margin-block-start: 1.5rem;
 }
 
 .rust-workshop-catalog__grid {
+  --workshop-grid-gap: 1.5rem;
+
   display: grid;
-  gap: 1.5rem;
+  gap: var(--workshop-grid-gap);
   margin: 2rem 0 0;
   padding: 0;
   list-style: none;
-  scroll-margin-top: 5rem;
 
   > li:not([hidden]) {
     display: flex;
@@ -343,39 +351,45 @@ body:has(> main > .rust-workshops-hero) {
     }
   }
 
-  &:is(:hover, :has(.workshop-grid-card__link:focus-visible)) > .workshop-card__media::before {
+  &:is(:hover, :has(.workshop-grid-card__details-link:focus-visible))
+    > .workshop-card__media::before {
     transform: scaleX(1);
   }
 
-  &:has(.workshop-grid-card__link:focus-visible) {
+  &:has(.workshop-grid-card__details-link:focus-visible) {
     outline: 2px solid var(--color-purple);
     outline-offset: 0.25rem;
   }
 }
 
 .workshop-grid-card__body {
-  gap: 0.75rem;
+  gap: 0.625rem;
   padding: clamp(1rem, 2vw, 1.25rem);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.workshop-grid-card__footer {
+.workshop-grid-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rust-workshops-tint);
-  font-size: 0.875rem;
+  gap: 0.25rem 0.625rem;
+}
+
+.workshop-grid-card__level {
+  padding: 0.125rem 0.375rem;
+  background-color: var(--rust-workshops-tint);
+  color: var(--color-purple);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 .workshop-grid-card__duration {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  margin-inline-start: auto;
 }
 
 .workshop-grid-card__clock {
@@ -385,49 +399,48 @@ body:has(> main > .rust-workshops-hero) {
   mask: url("/assets/images/icons/clock.svg") center / contain no-repeat;
 }
 
+.workshop-grid-card__team,
 .workshop-grid-card__tickets {
   display: grid;
-  justify-items: start;
   gap: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem;
+  background-color: var(--rust-workshops-tint);
 }
 
-.workshop-grid-card__ticket-badge {
-  position: relative;
-  padding: 0.125rem 0.375rem;
-  padding-inline-start: 1.25rem;
-  border-radius: 0.25rem;
+.workshop-grid-card__tickets {
+  --workshop-booking-accent: color-mix(in srgb, var(--color-aqua) 45%, var(--color-black));
   background-color: color-mix(in srgb, var(--color-aqua) 10%, var(--color-white));
-  color: color-mix(in srgb, var(--color-aqua) 45%, var(--color-black));
-  font-size: 0.6875rem;
-  font-weight: 500;
-  text-transform: uppercase;
+}
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 0.375rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    transform: translateY(-50%);
-    border-radius: 50%;
-    background-color: var(--color-aqua);
+.workshop-grid-card__availability-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
 
-    @media (prefers-reduced-motion: no-preference) {
-      animation: workshop-ticket-pulse 1.5s ease-out infinite;
-    }
+.workshop-grid-card__availability-icon {
+  flex: none;
+  color: var(--workshop-booking-accent, var(--color-purple));
+
+  svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  path {
+    fill: currentColor;
   }
 }
 
-@keyframes workshop-ticket-pulse {
-  from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-aqua) 55%, transparent);
-  }
-
-  75%,
-  to {
-    box-shadow: 0 0 0 0.375rem transparent;
-  }
+.workshop-grid-card__booking-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.625rem;
 }
 
 .workshop-grid-card__ticket-dates {
@@ -436,19 +449,10 @@ body:has(> main > .rust-workshops-hero) {
   margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.5rem;
-  }
-
-  a {
-    position: relative;
-    z-index: 2;
-    color: var(--color-purple);
-    font-weight: 500;
-  }
+.workshop-grid-card__ticket-date {
+  font-weight: 500;
 }
 
 .workshop-grid-card__title {
@@ -457,14 +461,8 @@ body:has(> main > .rust-workshops-hero) {
   line-height: 1.2;
 }
 
-.workshop-grid-card__link {
-  display: inline-flex;
-  align-items: center;
-  margin-inline-start: auto;
-  color: var(--color-purple);
-  font-weight: 500;
-  --icon-arrow-margin: 0 0 0 0.375rem;
-  --icon-arrow-size: 0.75rem;
+.workshop-grid-card__details-link {
+  font-weight: inherit;
 
   &::after {
     content: "";
@@ -472,11 +470,84 @@ body:has(> main > .rust-workshops-hero) {
     inset: 0;
     z-index: 1;
   }
+}
+
+.workshop-grid-card__booking-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--workshop-booking-accent, var(--color-purple));
+  font-weight: 500;
+  --icon-arrow-margin: 0 0 0 0.375rem;
+  --icon-arrow-size: 0.75rem;
 
   &:hover,
   &:focus {
-    text-decoration: none;
     --icon-arrow-transform: translateX(0.125rem);
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: $breakpoint-s) {
+    .rust-workshop-catalog__grid {
+      row-gap: 0;
+
+      &:has(> li:not([hidden])) {
+        margin-block-end: calc(-1 * var(--workshop-grid-gap));
+      }
+
+      > li:not([hidden]) {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 6;
+        // Keep the gutter between card rows outside the shared content tracks.
+        margin-block-end: var(--workshop-grid-gap);
+      }
+    }
+
+    .workshop-grid-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / -1;
+
+      > .workshop-card__media {
+        grid-row: 1;
+      }
+    }
+
+    .workshop-grid-card__body {
+      display: grid;
+      grid-template-rows: subgrid [meta] [title] [description] [tickets] [team];
+      grid-row: 2 / -1;
+      row-gap: 0;
+
+      > :not(.workshop-grid-card__meta) {
+        margin-block-start: 0.625rem;
+      }
+
+      .workshop-grid-card__title {
+        grid-row: title / span 1;
+      }
+
+      .workshop-grid-card__meta {
+        grid-row: meta / span 1;
+      }
+
+      .workshop-grid-card__description {
+        grid-row: description / span 1;
+      }
+
+      .workshop-grid-card__team {
+        grid-row: team / span 1;
+      }
+
+      .workshop-grid-card__tickets {
+        grid-row: tickets / span 1;
+        align-self: start;
+      }
+    }
   }
 }
 

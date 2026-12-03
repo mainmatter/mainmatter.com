@@ -1,5 +1,7 @@
 ---
 title: "Foundations of embedded Rust"
+level: Advanced
+catalogTopic: Embedded Rust
 tags: "rust"
 format: "3 days"
 subtext: "Bookable for teams – on-site or remote"

@@ -146,65 +146,46 @@ eleventyImport:
         <strong>remotely or on-site</strong>. For selected workshops, you can also book individual
         tickets.
       </p>
-      {%
-        set workshopOfferings = [
-          {
-            "audience": "all",
-            "icon": "/icons/nav-sharp/groups.svg",
-            "title": "Training for teams",
-            "description": "Private workshops tailored to your team, available <strong>remotely or on-site</strong>.",
-            "link": "Explore team workshops"
-          },
-          {
-            "audience": "individual",
-            "icon": "/icons/ticket.svg",
-            "title": "Individual tickets",
-            "description": "Join one of our scheduled public workshops.",
-            "link": "View upcoming workshops"
-          }
-        ]
-      %}
-      <div class="rust-workshop-catalog__offerings">
-        {% for offering in workshopOfferings %}
-          <div class="rust-workshop-catalog__offering">
-            <span class="rust-workshop-catalog__offering-icon" aria-hidden="true">
-              {% svg offering.icon %}
-            </span>
-            <div class="rust-workshop-catalog__offering-copy">
-              <h3>{{ offering.title }}</h3>
-              <p>{{ offering.description | safe }}</p>
-              <a href="#rust-workshop-grid" data-workshop-offering="{{ offering.audience }}">
-                <span>{{ offering.link }}</span>
-                {% include 'svg/arrow.njk' %}
-              </a>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-      <div class="rust-workshop-catalog__filters" data-workshop-filters hidden>
-        <div class="rust-workshop-catalog__audiences" role="group" aria-label="Workshop audience">
-          <button
-            type="button"
-            data-workshop-audience="all"
-            aria-pressed="true"
+      <div
+        class="rust-workshop-catalog__filters"
+        role="group"
+        aria-label="Workshop filters"
+        data-workshop-filters
+        hidden
+      >
+        <div class="rust-workshop-catalog__filter-controls">
+          <select
+            class="rust-workshop-catalog__select"
+            aria-label="Experience level"
             aria-controls="rust-workshop-grid"
+            data-workshop-level
           >
-            All workshops
-          </button>
-          <button
-            type="button"
-            data-workshop-audience="individual"
-            aria-pressed="false"
+            <option value="">All levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <select
+            class="rust-workshop-catalog__select"
+            aria-label="Topic"
             aria-controls="rust-workshop-grid"
+            data-workshop-topic
           >
+            <option value="">All topics</option>
+          </select>
+          <label class="rust-workshop-catalog__ticket-checkbox">
+            <input type="checkbox" aria-controls="rust-workshop-grid" data-workshop-tickets-only />
             Individual tickets available
-          </button>
+          </label>
         </div>
         <p class="rust-workshop-catalog__filter-summary" role="status" data-workshop-count></p>
       </div>
-      <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list" tabindex="-1">
+      <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
         {% for workshop in rustWorkshops %}
-          <li data-workshop-card>
+          <li
+            data-workshop-card
+            data-level="{{ workshop.data.level }}"
+            data-topic="{{ workshop.data.catalogTopic }}"
+          >
             {{ workshopGridCard(workshop, workshopSummaries[workshop.fileSlug]) }}
           </li>
         {% endfor %}

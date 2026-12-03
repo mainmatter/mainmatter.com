@@ -2,15 +2,18 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const filters = catalog.querySelector("[data-workshop-filters]");
-  const audienceButtons = [...filters.querySelectorAll("[data-workshop-audience]")];
-  const offeringLinks = catalog.querySelectorAll("[data-workshop-offering]");
-  const grid = catalog.querySelector("#rust-workshop-grid");
+  const levelSelect = filters.querySelector("[data-workshop-level]");
+  const topicSelect = filters.querySelector("[data-workshop-topic]");
+  const ticketsCheckbox = filters.querySelector("[data-workshop-tickets-only]");
   const count = filters.querySelector("[data-workshop-count]");
   const empty = catalog.querySelector("[data-workshop-empty]");
   const cards = [...catalog.querySelectorAll("[data-workshop-card]")];
   const cardAnimations = [];
-  let audience = audienceButtons.find(button => button.getAttribute("aria-pressed") === "true")
-    ?.dataset.workshopAudience;
+
+  const topics = new Set(cards.map(card => card.dataset.topic).filter(Boolean));
+  for (const topic of [...topics].sort()) {
+    topicSelect.add(new Option(topic, topic));
+  }
 
   function updateResults(animate = true) {
     const previousPositions = new Map();
@@ -26,11 +29,17 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     for (const animation of cardAnimations) animation.cancel();
     cardAnimations.length = 0;
 
+    const level = levelSelect.value;
+    const topic = topicSelect.value;
+    const individualsOnly = ticketsCheckbox.checked;
     const visibleCards = [];
 
     for (const card of cards) {
-      card.hidden =
-        audience === "individual" && !card.querySelector("[data-workshop-tickets-available]");
+      const matchesLevel = !level || card.dataset.level === level;
+      const matchesTopic = !topic || card.dataset.topic === topic;
+      const matchesBooking =
+        !individualsOnly || card.querySelector("[data-workshop-tickets-available]");
+      card.hidden = !(matchesLevel && matchesTopic && matchesBooking);
       if (!card.hidden) visibleCards.push(card);
     }
 
@@ -69,34 +78,7 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     }
   }
 
-  function selectAudience(nextAudience) {
-    if (audience === nextAudience) return;
-
-    audience = nextAudience;
-    for (const button of audienceButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.workshopAudience === audience));
-    }
-    updateResults();
-  }
-
-  for (const button of audienceButtons) {
-    button.addEventListener("click", () => selectAudience(button.dataset.workshopAudience));
-  }
-
-  for (const link of offeringLinks) {
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-      event.preventDefault();
-      selectAudience(link.dataset.workshopOffering);
-      grid.focus({ preventScroll: true });
-      grid.scrollIntoView({
-        block: "nearest",
-        behavior: reducedMotion.matches ? "instant" : "smooth",
-      });
-    });
-  }
-
+  filters.addEventListener("change", () => updateResults());
   updateResults(false);
   filters.hidden = false;
 }

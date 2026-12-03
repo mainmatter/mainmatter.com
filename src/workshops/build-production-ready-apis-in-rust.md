@@ -1,5 +1,7 @@
 ---
 title: "Build production-ready API services in Rust"
+level: Advanced
+catalogTopic: Backend development
 tags: "rust"
 format: "3 days"
 description: This 3-day workshop is designed for developers who know the basics of Rust and want to learn more about backend development using Rust. Having written Rust in a production environment is not a requirement.
