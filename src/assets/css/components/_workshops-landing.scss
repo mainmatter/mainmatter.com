@@ -95,8 +95,94 @@ body:has(> main > .rust-workshops-hero) {
   font-size: clamp(2rem, 1.75rem + 1vw, 2.5rem);
 }
 
+.rust-workshop-catalog__intro {
+  max-width: 65ch;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.rust-workshop-catalog__intro strong,
+.rust-workshop-catalog__offering-copy strong {
+  font-weight: 500;
+}
+
+.rust-workshop-catalog__offerings {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 1.25rem 2rem;
+
+  @media (min-width: $breakpoint-s) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rust-workshop-catalog__offering {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: clamp(2rem, 3vw, 2.25rem);
+  background-color: var(--color-purple);
+  color: var(--color-white);
+}
+
+.rust-workshop-catalog__offering-icon {
+  align-self: center;
+
+  svg {
+    display: block;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  path {
+    fill: currentColor;
+  }
+}
+
+.rust-workshop-catalog__offering-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 1rem;
+
+  h3 {
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: auto;
+    color: inherit;
+    font-weight: 500;
+    --icon-arrow-margin: 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover,
+      &:focus-visible {
+        --icon-arrow-transform: translateX(0.25rem);
+      }
+    }
+  }
+}
+
 .rust-workshop-catalog__filters {
-  margin-top: 1.25rem;
   font-size: 0.875rem;
   line-height: 1.25;
 }
@@ -138,6 +224,7 @@ body:has(> main > .rust-workshops-hero) {
   margin: 2rem 0 0;
   padding: 0;
   list-style: none;
+  scroll-margin-top: 5rem;
 
   > li:not([hidden]) {
     display: flex;
@@ -298,30 +385,22 @@ body:has(> main > .rust-workshops-hero) {
   mask: url("/assets/images/icons/clock.svg") center / contain no-repeat;
 }
 
-.workshop-grid-card__labels {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.25rem 0.5rem;
+.workshop-grid-card__tickets {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
 }
 
-.workshop-grid-card__chip {
+.workshop-grid-card__ticket-badge {
+  position: relative;
   padding: 0.125rem 0.375rem;
+  padding-inline-start: 1.25rem;
   border-radius: 0.25rem;
-  background-color: var(--rust-workshops-tint);
-  color: var(--color-purple);
+  background-color: color-mix(in srgb, var(--color-aqua) 10%, var(--color-white));
+  color: color-mix(in srgb, var(--color-aqua) 45%, var(--color-black));
   font-size: 0.6875rem;
   font-weight: 500;
   text-transform: uppercase;
-}
-
-.workshop-grid-card__chip--tickets {
-  position: relative;
-  margin-inline-start: auto;
-  padding-inline-start: 1.25rem;
-  white-space: nowrap;
-  background-color: color-mix(in srgb, var(--color-aqua) 10%, var(--color-white));
-  color: color-mix(in srgb, var(--color-aqua) 45%, var(--color-black));
 
   &::before {
     content: "";

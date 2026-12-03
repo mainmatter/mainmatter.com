@@ -141,15 +141,55 @@ eleventyImport:
       <h2 class="rust-workshops-section-title" id="rust-workshop-catalog-title">
         Our Rust workshops
       </h2>
+      <p class="rust-workshop-catalog__intro">
+        All our workshops are available as private team training,
+        <strong>remotely or on-site</strong>. For selected workshops, you can also book individual
+        tickets.
+      </p>
+      {%
+        set workshopOfferings = [
+          {
+            "audience": "all",
+            "icon": "/icons/nav-sharp/groups.svg",
+            "title": "Training for teams",
+            "description": "Private workshops tailored to your team, available <strong>remotely or on-site</strong>.",
+            "link": "Explore team workshops"
+          },
+          {
+            "audience": "individual",
+            "icon": "/icons/ticket.svg",
+            "title": "Individual tickets",
+            "description": "Join one of our scheduled public workshops.",
+            "link": "View upcoming workshops"
+          }
+        ]
+      %}
+      <div class="rust-workshop-catalog__offerings">
+        {% for offering in workshopOfferings %}
+          <div class="rust-workshop-catalog__offering">
+            <span class="rust-workshop-catalog__offering-icon" aria-hidden="true">
+              {% svg offering.icon %}
+            </span>
+            <div class="rust-workshop-catalog__offering-copy">
+              <h3>{{ offering.title }}</h3>
+              <p>{{ offering.description | safe }}</p>
+              <a href="#rust-workshop-grid" data-workshop-offering="{{ offering.audience }}">
+                <span>{{ offering.link }}</span>
+                {% include 'svg/arrow.njk' %}
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
       <div class="rust-workshop-catalog__filters" data-workshop-filters hidden>
         <div class="rust-workshop-catalog__audiences" role="group" aria-label="Workshop audience">
           <button
             type="button"
-            data-workshop-audience="teams"
+            data-workshop-audience="all"
             aria-pressed="true"
             aria-controls="rust-workshop-grid"
           >
-            Teams
+            All workshops
           </button>
           <button
             type="button"
@@ -162,7 +202,7 @@ eleventyImport:
         </div>
         <p class="rust-workshop-catalog__filter-summary" role="status" data-workshop-count></p>
       </div>
-      <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
+      <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list" tabindex="-1">
         {% for workshop in rustWorkshops %}
           <li data-workshop-card>
             {{ workshopGridCard(workshop, workshopSummaries[workshop.fileSlug]) }}
@@ -209,7 +249,8 @@ eleventyImport:
           "name": "Henk Oordt",
           "role": "Senior Software Engineering Consultant",
           "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
-          "handle": "hdoordt"
+          "handle": "hdoordt",
+          "portrait": "/assets/images/photos/henk_vertical.webp"
         }
       ]
     %}
@@ -223,11 +264,12 @@ eleventyImport:
         {% set author = instructor.handle | findBySlug %}
         {% set github = author.data.github or author.data.gitHub %}
         {% set linkedin = author.data.linkedin or instructor.linkedin %}
+        {% set portrait = instructor.portrait or ("/assets/images/authors/" + instructor.handle + ".jpg") %}
         <li class="rust-workshop-instructors__profile">
           <div
             class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.handle | lower }}"
           >
-            {% image "/assets/images/authors/" + instructor.handle + ".jpg", "", "(min-width: 96em) 27rem, (min-width: 62em) 28vw, (min-width: 48em) 44vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [320, 400, 800] %}
+            {% image portrait, "", "(min-width: 96em) 27rem, (min-width: 62em) 28vw, (min-width: 48em) 44vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [320, 400, 800] %}
           </div>
           <div class="rust-workshop-instructors__copy">
             <h3>{{ instructor.name }}</h3>

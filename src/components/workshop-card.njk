@@ -181,42 +181,34 @@
   <article class="workshop-grid-card">
     {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
     <div class="workshop-grid-card__body">
-      <div class="workshop-grid-card__labels">
-        <span class="workshop-grid-card__chip">Teams</span>
-        {% if hasTickets %}
-          <span
-            class="workshop-grid-card__chip workshop-grid-card__chip--tickets"
-            data-workshop-tickets-available
-          >
-            Individual tickets available
-          </span>
-        {% endif %}
-      </div>
       <h3 class="workshop-grid-card__title">{{ data.title }}</h3>
       {% if summary or data.description %}
         <p>{{ (summary or data.description) | stripHTML }}</p>
       {% endif %}
       {% if hasTickets %}
-        <ul class="workshop-grid-card__ticket-dates" role="list">
-          {% for date in dates %}
-            {% set startDate = date.date or date.startDate or date.start or date %}
-            {% set endDate = date.endDate or date.end %}
-            {% set dateLabel = startDate | dateRange(endDate) %}
-            {% set ticketPrice = date.price | euroCents %}
-            <li>
-              {% if date.url %}
-                <a
-                  href="{{ date.url }}"
-                  aria-label="Book {{ data.title | escape }}, {{ dateLabel }}"
-                  >{{ dateLabel }}</a
-                >
-              {% else %}
-                <span>{{ dateLabel }}</span>
-              {% endif %}
-              {% if ticketPrice %}<span>{{ ticketPrice }}</span>{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
+        <div class="workshop-grid-card__tickets" data-workshop-tickets-available>
+          <span class="workshop-grid-card__ticket-badge">Individual tickets available</span>
+          <ul class="workshop-grid-card__ticket-dates" role="list">
+            {% for date in dates %}
+              {% set startDate = date.date or date.startDate or date.start or date %}
+              {% set endDate = date.endDate or date.end %}
+              {% set dateLabel = startDate | dateRange(endDate) %}
+              {% set ticketPrice = date.price | euroCents %}
+              <li>
+                {% if date.url %}
+                  <a
+                    href="{{ date.url }}"
+                    aria-label="Book {{ data.title | escape }}, {{ dateLabel }}"
+                    >{{ dateLabel }}</a
+                  >
+                {% else %}
+                  <span>{{ dateLabel }}</span>
+                {% endif %}
+                {% if ticketPrice %}<span>{{ ticketPrice }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
       {% endif %}
       <div class="workshop-grid-card__footer">
         {% if duration %}

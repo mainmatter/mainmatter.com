@@ -3,11 +3,14 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const filters = catalog.querySelector("[data-workshop-filters]");
   const audienceButtons = [...filters.querySelectorAll("[data-workshop-audience]")];
+  const offeringLinks = catalog.querySelectorAll("[data-workshop-offering]");
+  const grid = catalog.querySelector("#rust-workshop-grid");
   const count = filters.querySelector("[data-workshop-count]");
   const empty = catalog.querySelector("[data-workshop-empty]");
   const cards = [...catalog.querySelectorAll("[data-workshop-card]")];
   const cardAnimations = [];
-  let audience = "teams";
+  let audience = audienceButtons.find(button => button.getAttribute("aria-pressed") === "true")
+    ?.dataset.workshopAudience;
 
   function updateResults(animate = true) {
     const previousPositions = new Map();
@@ -66,13 +69,31 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     }
   }
 
+  function selectAudience(nextAudience) {
+    if (audience === nextAudience) return;
+
+    audience = nextAudience;
+    for (const button of audienceButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.workshopAudience === audience));
+    }
+    updateResults();
+  }
+
   for (const button of audienceButtons) {
-    button.addEventListener("click", () => {
-      audience = button.dataset.workshopAudience;
-      for (const option of audienceButtons) {
-        option.setAttribute("aria-pressed", String(option === button));
-      }
-      updateResults();
+    button.addEventListener("click", () => selectAudience(button.dataset.workshopAudience));
+  }
+
+  for (const link of offeringLinks) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      selectAudience(link.dataset.workshopOffering);
+      grid.focus({ preventScroll: true });
+      grid.scrollIntoView({
+        block: "nearest",
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
     });
   }
 
