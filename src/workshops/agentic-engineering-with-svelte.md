@@ -84,14 +84,7 @@ topics:
       We'll end the workshop exploring every manager's dream: giving the agent full autonomy to own the complete development cycle from making a code change through merging the PR and deploying it. We'll set up the necessary tools and infrastructure and uncover where the limits are.
 
 
-upcomingDates:
-  - date: "2026-12-09"
-    endDate: "2026-12-15"
-    url: >-
-      https://www.tickettailor.com/checkout/view-event/id/8724991/chk/5bf0219224e4b2fd4487fe04624d0199/
-
-
-    price: 90000
+upcomingDates: []
 ---
 
 <!--break-->

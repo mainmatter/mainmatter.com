@@ -59,14 +59,7 @@ quotes:
 
 
     source: Onsite attendee
-upcomingDates:
-  - date: "2026-11-25"
-    endDate: "2026-12-02"
-    url: >-
-      https://www.tickettailor.com/checkout/view-event/id/8676047/chk/8e28bb209d88a876e8ab5dd6ae35aeb2/
-
-
-    price: 90000
+upcomingDates: []
 ---
 
 <!--break-->

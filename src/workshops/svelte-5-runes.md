@@ -62,14 +62,7 @@ topics:
       At least parts of the migration from Svelte 4 to 5 can be automated. We'll look into how that works, what to be aware of, and how to resolve situations where automatic migration fails.
 
 
-upcomingDates:
-  - date: "2026-11-23"
-    endDate: "2026-11-24"
-    url: >-
-      https://www.tickettailor.com/checkout/view-event/id/8676052/chk/1388fc9ca75b741df205dac6d41684cb/
-
-
-    price: 30000
+upcomingDates: []
 ---
 
 <!--break-->
