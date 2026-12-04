@@ -1,6 +1,71 @@
 {% from "btn-primary.njk" import btnPrimary %}
 {% set navPages = collections.all | eleventyNavigation %}
 {% set otherTechnologyUrls = ['/ember-consulting/', '/svelte-consulting/'] %}
+{% set isRustWorkshopsPage = page.url == '/training/rust/' %}
+{%
+  set navItemIcons = {
+    '/rust-consulting/': 'engineering',
+    '/rust/c-to-rust-migrations/': 'swap_horiz',
+    '/training/rust/': 'school',
+    '/services/ai-accelerated-frontend-engineering/': 'auto_awesome',
+    '/work/': 'work',
+    '/services/strategic-advice/': 'lightbulb',
+    '/training/': 'school',
+    '/blog/': 'article',
+    '/events/': 'event',
+    '/about-us/': 'groups'
+  }
+%}
+{%
+  set navItemDescriptions = {
+    '/rust-consulting/': 'Bring experienced Rust engineers onto your team.',
+    '/rust/c-to-rust-migrations/': 'Move C and C++ to Rust in verified steps.',
+    '/training/rust/': 'Hands-on workshops for teams and individuals.',
+    '/services/strategic-advice/': 'Assess your systems and plan what to improve.',
+    '/training/': 'Hands-on workshops in Rust, Svelte, Ember, and AI.',
+    '/ember-consulting/': 'Upgrade Ember applications and migrate to Vite.',
+    '/svelte-consulting/': 'Upgrade to Svelte 5 with experienced engineers.',
+    '/blog/': 'Perspectives on engineering, design, and product.',
+    '/events/': 'Find upcoming events and watch past talks.',
+    '/about-us/': 'Meet our team and learn how we work.'
+  }
+%}
+
+{% macro navItemIcon(name) -%}
+  {% if isRustWorkshopsPage %}
+    <span class="nav__menu-icon" aria-hidden="true"
+      >{% svg '/icons/nav-sharp/' + name + '.svg' %}</span
+    >
+  {% endif %}
+{%- endmacro %}
+
+{% macro navItemText(title, description) -%}
+  {% if isRustWorkshopsPage and description %}
+    <span class="nav__menu-copy">
+      <span class="nav__menu-title">{{ title }}</span>
+      <span class="nav__menu-description">{{ description }}</span>
+    </span>
+  {% else %}
+    <span>{{ title }}</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro navPopoverGroups(firstItems, rightColumn='') -%}
+  {% if isRustWorkshopsPage %}
+    <div
+      class="{{ 'nav__popover-columns nav__popover-columns--split' if rightColumn else 'nav__popover-columns' }}"
+    >
+      <ul class="nav__list nav__list--overflow nav__popover-group">
+        {{ firstItems | safe }}
+      </ul>
+      {{ rightColumn | safe }}
+    </div>
+  {% else %}
+    <ul class="nav__list nav__list--overflow">
+      {{ firstItems | safe }}
+    </ul>
+  {% endif %}
+{%- endmacro %}
 
 {% if page.url == '/playbook/' %}
   {% set ctaColor = 'purple' %}
@@ -8,7 +73,7 @@
   {% set ctaColor = 'aqua' %}
 {% endif %}
 
-<nav class="nav" id="nav">
+<nav class="{{ 'nav nav--rust-workshops' if isRustWorkshopsPage else 'nav' }}" id="nav">
   <div class="nav__wrapper container container--xl">
     <a href="/" class="nav__logo">
       {% include 'svg/logo.njk' %}
@@ -26,7 +91,7 @@
         <span class="screenreader">Close menu</span>
       </button>
 
-      {% macro navListItem(entry) -%}
+      {% macro navListItem(entry, isDropdown=true) -%}
         <li class="nav__item">
           {% if entry.url == '/work/' %}
             {% set parentChildCompare = '/cases/' %}
@@ -38,8 +103,35 @@
             class="nav__link-text {% if entry.url == page.url or (page.url and parentChildCompare in page.url) %}nav__link-text--active{% endif %}"
             {% if entry.url == page.url %}aria-current="page"{% endif %}
           >
-            {% if entry.icon %}{% include entry.icon %}{% endif %}
-            <span>{{ entry.title }}</span>
+            {% if isRustWorkshopsPage and entry.url in otherTechnologyUrls and entry.icon %}
+              <span class="nav__menu-icon" aria-hidden="true">{% include entry.icon %}</span>
+            {% elif isRustWorkshopsPage %}
+              {{ navItemIcon(navItemIcons[entry.url] or 'link') }}
+            {% elif entry.icon %}
+              {% include entry.icon %}
+            {% endif %}
+            {{ navItemText(entry.title, navItemDescriptions[entry.url] if isDropdown) }}
+          </a>
+        </li>
+      {%- endmacro %}
+
+      {% macro learningMaterialsLinks(standalone=false) -%}
+        <li class="{% if standalone %}nav__item{% endif %}">
+          <a
+            href="/c-to-rust-migration-book/"
+            class="nav__link-text {% if page.url == '/c-to-rust-migration-book/' %}nav__link-text--active{% endif %}"
+            target="_blank"
+            rel="noopener"
+            {% if page.url == '/c-to-rust-migration-book/' %}aria-current="page"{% endif %}
+          >
+            {{ navItemIcon('menu_book') }}
+            {{ navItemText('C to Rust Migration Book', 'Learn to migrate C codebases to idiomatic Rust.') }}
+          </a>
+        </li>
+        <li class="{% if standalone %}nav__item{% endif %}">
+          <a href="https://rust-exercises.com/" class="nav__link-text">
+            {{ navItemIcon('code_blocks') }}
+            {{ navItemText('Rust exercises', 'Learn Rust through 100 hands-on exercises.') }}
           </a>
         </li>
       {%- endmacro %}
@@ -52,22 +144,7 @@
               {% include 'svg/caret.njk' %}
             </summary>
             <ul class="nav__nested-list" data-accordion-content>
-              <li>
-                <a
-                  href="/c-to-rust-migration-book/"
-                  class="nav__link-text {% if page.url == '/c-to-rust-migration-book/' %}nav__link-text--active{% endif %}"
-                  target="_blank"
-                  rel="noopener"
-                  {% if page.url == '/c-to-rust-migration-book/' %}aria-current="page"{% endif %}
-                >
-                  <span>C to Rust Migration Book</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://rust-exercises.com/" class="nav__link-text">
-                  <span>Rust exercises</span>
-                </a>
-              </li>
+              {{ learningMaterialsLinks() }}
             </ul>
           </details>
         </li>
@@ -88,15 +165,16 @@
                 </button>
                 <div id="nav-rust" class="nav-popover" popover>
                   <h2>Rust</h2>
-                  <ul class="nav__list nav__list--overflow">
+                  {% set rustLinks %}
                     {{ navListItem({ url: '/rust-consulting/', title: 'Rust consulting' }) }}
                     {{ navListItem({ url: '/rust/c-to-rust-migrations/', title: 'C to Rust migrations' }) }}
                     {{ navListItem({ url: '/training/rust/', title: 'Rust training' }) }}
-                  </ul>
+                  {% endset %}
+                  {{ navPopoverGroups(rustLinks) }}
                 </div>
               </li>
             {% else %}
-              {{ navListItem(entry) }}
+              {{ navListItem(entry, false) }}
             {% endif %}
           {%- endif -%}
         {%- endfor -%}
@@ -109,37 +187,68 @@
           <div id="nav-overflow" class="nav-popover" popover>
             <h2>More</h2>
 
-            <ul class="nav__list nav__list--overflow">
+            {% set otherTechnologyLinks %}
+              {%- for entry in navPages -%}
+                {%- if entry.url in otherTechnologyUrls -%}
+                  {{ navListItem(entry) }}
+                {%- endif -%}
+              {%- endfor -%}
+            {% endset %}
+            {% set moreLinks %}
               {%- for entry in navPages -%}
                 {%- if not entry.pinned and entry.url not in otherTechnologyUrls and entry.order <= 7 -%}
                   {{ navListItem(entry) }}
                 {%- endif -%}
               {%- endfor -%}
 
-              <li class="nav__item nav__item--nested">
-                <details class="nav__nested" data-accordion>
-                  <summary class="nav__nested-summary">
-                    <span>Other technologies</span>
-                    {% include 'svg/caret.njk' %}
-                  </summary>
-                  <ul class="nav__nested-list" data-accordion-content>
-                    {%- for entry in navPages -%}
-                      {%- if entry.url in otherTechnologyUrls -%}
-                        {{ navListItem(entry) }}
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </ul>
-                </details>
-              </li>
-
-              {{ learningMaterialsNavItem() }}
+              {% if not isRustWorkshopsPage %}
+                <li class="nav__item nav__item--nested">
+                  <details class="nav__nested" data-accordion>
+                    <summary class="nav__nested-summary">
+                      <span>Other technologies</span>
+                      {% include 'svg/caret.njk' %}
+                    </summary>
+                    <ul class="nav__nested-list" data-accordion-content>
+                      {{ otherTechnologyLinks | safe }}
+                    </ul>
+                  </details>
+                </li>
+                {{ learningMaterialsNavItem() }}
+              {% endif %}
 
               {%- for entry in navPages -%}
                 {%- if not entry.pinned and entry.url not in otherTechnologyUrls and entry.order > 7 -%}
                   {{ navListItem(entry) }}
                 {%- endif -%}
               {%- endfor -%}
-            </ul>
+            {% endset %}
+            {% if isRustWorkshopsPage %}
+              {% set moreRightColumn %}
+                <div class="nav__popover-sections">
+                  <section
+                    class="nav__popover-section"
+                    aria-labelledby="nav-training-material-title"
+                  >
+                    <h3 id="nav-training-material-title">Training material</h3>
+                    <ul class="nav__list nav__list--overflow nav__popover-group">
+                      {{ learningMaterialsLinks(true) }}
+                    </ul>
+                  </section>
+                  <section
+                    class="nav__popover-section"
+                    aria-labelledby="nav-other-technologies-title"
+                  >
+                    <h3 id="nav-other-technologies-title">Other technologies</h3>
+                    <ul class="nav__list nav__list--overflow nav__popover-group">
+                      {{ otherTechnologyLinks | safe }}
+                    </ul>
+                  </section>
+                </div>
+              {% endset %}
+              {{ navPopoverGroups(moreLinks, moreRightColumn) }}
+            {% else %}
+              {{ navPopoverGroups(moreLinks) }}
+            {% endif %}
           </div>
         </li>
       </ul>

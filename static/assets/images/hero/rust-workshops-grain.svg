@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" stitchTiles="stitch" />
+    <feColorMatrix
+      type="matrix"
+      values="4 0 0 0 -1.5
+              4 0 0 0 -1.5
+              4 0 0 0 -1.5
+              4 0 0 0 -1.5"
+    />
+    <feComponentTransfer>
+      <feFuncA type="table" tableValues=".32 .12 0 .12 .32" />
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)" />
+</svg>

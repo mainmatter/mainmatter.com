@@ -1,5 +1,6 @@
 ---
 title: "You can't fix what you can't see: telemetry for Rust APIs"
+level: Advanced
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
