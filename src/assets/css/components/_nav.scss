@@ -257,8 +257,8 @@
     place-items: center;
     width: 2rem;
     height: 2rem;
-    background-color: var(--rust-workshops-tint);
-    color: var(--color-purple);
+    background-color: var(--color-purple);
+    color: var(--color-white);
 
     svg {
       width: 1.125rem;
@@ -274,7 +274,7 @@
 
   .nav__menu-title {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.25;
   }
 

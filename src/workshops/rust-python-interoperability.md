@@ -1,7 +1,6 @@
 ---
 title: "Rust-Python interoperability"
 level: Advanced
-catalogTopic: Migration and interoperability
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"

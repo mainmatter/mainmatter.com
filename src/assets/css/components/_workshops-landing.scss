@@ -109,13 +109,14 @@ body:has(> main > .rust-workshops-hero) {
 .rust-workshop-catalog__filters {
   --workshop-filter-muted: color-mix(in srgb, var(--color-mid-gray) 78%, var(--color-black));
   --workshop-filter-border: color-mix(in srgb, var(--color-purple) 20%, var(--color-white));
+  --workshop-filter-selection: color-mix(in srgb, var(--color-purple) 11%, var(--color-white));
   --workshop-filter-height: 2.25rem;
 
   margin-top: 1.25rem;
   font-size: 0.875rem;
   line-height: 1.25;
 
-  :is(select, input):focus-visible {
+  :is(button, input):focus-visible {
     outline: 2px solid var(--color-purple);
     outline-offset: 2px;
   }
@@ -137,33 +138,41 @@ body:has(> main > .rust-workshops-hero) {
   max-width: 100%;
 }
 
-.rust-workshop-catalog__select {
-  display: block;
-  appearance: none;
-  field-sizing: content;
+.rust-workshop-catalog__levels {
+  display: flex;
   min-height: var(--workshop-filter-height);
   max-width: 100%;
-  padding: 0.375rem 1.625rem 0.375rem 0.625rem;
   border: 1px solid var(--workshop-filter-border);
-  border-radius: 0;
-  background: transparent url("/assets/images/icons/arrow-down.svg") right 0.5rem center / 0.625rem
-    no-repeat;
   color: var(--color-body-text);
-  font: inherit;
-  cursor: pointer;
 
-  &:is(:hover, :active) {
-    color: var(--color-purple);
-  }
+  button {
+    flex: 1;
+    padding: 0.375rem 0.625rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.2;
+    cursor: pointer;
 
-  &:focus-visible {
-    border-color: var(--color-purple);
-  }
+    & + button {
+      border-inline-start: 1px solid var(--workshop-filter-border);
+    }
 
-  @media (forced-colors: active) {
-    appearance: auto;
-    padding-inline-end: 0.625rem;
-    background-image: none;
+    &:is(:hover, :focus-visible) {
+      color: var(--color-purple);
+    }
+
+    &:is(:active, [aria-pressed="true"]) {
+      background-color: var(--workshop-filter-selection);
+      color: var(--color-purple);
+
+      @media (forced-colors: active) {
+        background-color: Highlight;
+        color: HighlightText;
+      }
+    }
   }
 }
 

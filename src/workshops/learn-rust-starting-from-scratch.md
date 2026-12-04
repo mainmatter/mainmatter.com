@@ -1,7 +1,6 @@
 ---
 title: "Learn Rust, starting from scratch"
 level: Beginner
-catalogTopic: Rust language
 tags: rust
 format: 4 days
 subtext: Bookable for teams – on-site or remote

@@ -154,24 +154,18 @@ eleventyImport:
         hidden
       >
         <div class="rust-workshop-catalog__filter-controls">
-          <select
-            class="rust-workshop-catalog__select"
-            aria-label="Experience level"
-            aria-controls="rust-workshop-grid"
-            data-workshop-level
-          >
-            <option value="">All levels</option>
-            <option value="Beginner">Beginner</option>
-            <option value="Advanced">Advanced</option>
-          </select>
-          <select
-            class="rust-workshop-catalog__select"
-            aria-label="Topic"
-            aria-controls="rust-workshop-grid"
-            data-workshop-topic
-          >
-            <option value="">All topics</option>
-          </select>
+          <div class="rust-workshop-catalog__levels" role="group" aria-label="Experience level">
+            {% for level in ["Beginner", "Advanced"] %}
+              <button
+                type="button"
+                data-workshop-level="{{ level }}"
+                aria-pressed="false"
+                aria-controls="rust-workshop-grid"
+              >
+                {{ level }}
+              </button>
+            {% endfor %}
+          </div>
           <label class="rust-workshop-catalog__ticket-checkbox">
             <input type="checkbox" aria-controls="rust-workshop-grid" data-workshop-tickets-only />
             Individual tickets available
@@ -181,11 +175,7 @@ eleventyImport:
       </div>
       <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
         {% for workshop in rustWorkshops %}
-          <li
-            data-workshop-card
-            data-level="{{ workshop.data.level }}"
-            data-topic="{{ workshop.data.catalogTopic }}"
-          >
+          <li data-workshop-card data-level="{{ workshop.data.level }}">
             {{ workshopGridCard(workshop, workshopSummaries[workshop.fileSlug]) }}
           </li>
         {% endfor %}

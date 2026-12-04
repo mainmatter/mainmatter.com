@@ -1,7 +1,6 @@
 ---
 title: "Async Rust: concurrency you can reason about"
 level: Advanced
-catalogTopic: Backend development
 tags: "rust"
 format: "2 days"
 subtext: "Bookable for teams – on-site or remote"
