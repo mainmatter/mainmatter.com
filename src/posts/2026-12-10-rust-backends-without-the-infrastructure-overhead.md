@@ -106,7 +106,9 @@ Encore incorporated feedback from the review into the SDK’s API, bringing it c
 - **Observability:** we recommended `tracing` instead of `log`, so the SDK’s instrumentation fits the structured, span-based observability that async Rust applications typically use.
 - **Ecosystem integration:** we recommended Cargo features for integrations with other crates, so teams only pull in the integrations they actually use.
 
-TODO: quote
+> Mainmatter reviewed our Rust SDK design and brought sharp, practical feedback helping us ensure the API feels truly idiomatic for Rust developers.
+>
+> André Eriksson, Founder @ Encore</span>
 
 The collaboration also gave Encore’s engineers an external assessment of the adoption experience and recommendations for further development, connecting Rust-specific design considerations with the platform’s broader goals.
 
