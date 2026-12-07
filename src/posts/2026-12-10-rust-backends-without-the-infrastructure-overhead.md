@@ -25,11 +25,11 @@ To assess the SDK, we built [a demo application](https://github.com/mainmatter/e
 This example declares a PostgreSQL database and queries the latest temperature reading for each thermostat:
 
 ```rust
-use encore::storage::postgres::{Database, Row};
+use encore::storage::postgres::{Database, Error, Row};
 
 static DB: Database = Database::new("devices").migrations("./migrations");
 
-async fn latest_readings() -> Result<Vec<Row>, encore::Error> {
+async fn latest_readings() -> Result<Vec<Row>, Error> {
     DB.query(
         "SELECT DISTINCT ON (device_id) * FROM readings ORDER BY device_id, sequence DESC",
         &[],
@@ -78,25 +78,6 @@ Alongside the implementation, we reviewed API design and ecosystem integration, 
 Integration with established libraries was an important part of that work. Teams have good reasons for choosing their web frameworks, database libraries, and observability tools. Adopting Encore should leave room for those choices. We recommended ways to simplify those integrations while preserving familiar interfaces and development practices.
 
 In the demo, keeping axum meant our routes and request handlers remained ordinary axum code, while database operations moved to Encore’s native PostgreSQL API. That gave us a practical basis for distinguishing what adoption preserved from what developers needed to adapt.
-
-We also connected Encore’s secret handling to the existing `secrecy` crate through an application-defined type:
-
-```rust
-use secrecy::SecretString;
-
-pub struct ProtectedSecret(SecretString);
-
-impl encore::secrets::SecretValue for ProtectedSecret {
-    fn from_bytes(bytes: &[u8]) -> Result<Self, encore::Error> {
-        let value = std::str::from_utf8(bytes)
-            .map_err(|_| encore::Error::internal("secret is not UTF-8"))?;
-
-        Ok(Self(SecretString::from(value)))
-    }
-}
-```
-
-Encore supplies the secret bytes and the trait implementation wraps them in `SecretString`. This lets application code use a familiar library’s secret-storage behavior while using Encore to supply the values.
 
 ## What changed in the SDK
 
