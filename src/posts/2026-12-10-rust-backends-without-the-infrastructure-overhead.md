@@ -14,7 +14,7 @@ Teams end up maintaining Docker Compose files, separate infrastructure clients a
 
 The cost shows up in testing, too. When a feature needs a new database or message topic, developers need to test it with those dependencies available. Compiling the services cannot establish that an accepted request is stored and processed by a downstream consumer. Only running them together against real infrastructure makes that behavior testable.
 
-[Encore's](https://encore.dev/) new Rust SDK addresses this by bringing infrastructure automation into the Rust development workflow, helping teams spend less time setting up environments and more time building their applications. Encore invited Mainmatter to independently review the SDK. We worked with their engineers to evaluate the experience of adopting it and recommend refinements informed by Rust’s conventions, the ecosystem, and our experience from a variety of projects.
+[Encore's new Rust SDK](https://encore.dev/rs) addresses this by bringing infrastructure automation into the Rust development workflow, helping teams spend less time setting up environments and more time building their applications. Encore invited Mainmatter to independently review the SDK. We worked with their engineers to evaluate the experience of adopting it and recommend refinements informed by Rust’s conventions, the ecosystem, and our experience from a variety of projects.
 
 ## How Encore approaches the problem
 
@@ -114,4 +114,4 @@ The collaboration also gave Encore’s engineers an external assessment of the a
 
 Managing infrastructure shouldn’t be the price of building backends in Rust. Encore’s approach removes much of that overhead. Working with its engineers gave us the opportunity to help refine that experience for Rust teams, combining their platform expertise with our independent perspective on Rust adoption and API design. We’re excited to see what Rust teams build with Encore.
 
-If you’re building Rust backends, [give Encore’s Rust SDK a try](https://encore.dev/). And if you’re developing a Rust SDK yourself or looking for support with backend architecture, [we’d love to talk](https://mainmatter.com/rust-consulting/).
+If you’re building Rust backends, [give Encore’s Rust SDK a try](https://encore.dev/rs). And if you’re developing a Rust SDK yourself or looking for support with backend architecture, [we’d love to talk](https://mainmatter.com/rust-consulting/).
