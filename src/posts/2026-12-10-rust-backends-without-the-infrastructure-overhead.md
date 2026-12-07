@@ -20,7 +20,7 @@ The cost shows up in testing, too. When a feature needs a new database or messag
 
 Encore lets developers declare resources such as databases, Pub/Sub topics, and object storage in application code. Its tooling analyzes those declarations and provides the supporting infrastructure locally. For production, [Encore’s platform](https://encore.dev/docs/understanding-encore) combines the application’s requirements with platform configuration to provision infrastructure in your own AWS or GCP account.
 
-To assess the SDK, we built [a demo application](https://github.com/mainmatter/encore-thermostat): the backend for a home thermostat system, where thermostat devices report temperature readings that are stored, evaluated by heating rules and archived. We first built it the classic way, with Docker Compose and separate infrastructure clients, and then moved it to Encore.
+To assess the SDK, we built [a demo application](https://github.com/mainmatter/encore-thermostat/tree/encorify): the backend for a home thermostat system, where thermostat devices report temperature readings that are stored, evaluated by heating rules and archived. We first built it the classic way, with Docker Compose and separate infrastructure clients, and then moved it to Encore.
 
 This example declares a PostgreSQL database and queries the latest temperature reading for each thermostat:
 
