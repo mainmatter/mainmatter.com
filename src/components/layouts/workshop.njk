@@ -216,14 +216,10 @@ layout: "base"
       </section>
     {% endif %}
 
-    {% if "rust" in tags and rustTeam %}
+    {% if rustTeam %}
       {{ rustWorkshopExperts("mentor", sectionClass="my-10") }}
     {% elif "rust" in tags and leads and leads.length %}
       {{ rustWorkshopExperts("mentor", leads) }}
-    {% elif rustTeam %}
-      <section class="container container--xl my-10" id="mentor">
-        {% include 'content/rust-team.njk' %}
-      </section>
     {% elif leads %}
       <section class="workshop-authors workshop-detail__mentor container container--lg" id="mentor">
         <div class="workshop__content post__content--workshop">

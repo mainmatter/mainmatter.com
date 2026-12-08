@@ -55,7 +55,6 @@ eleventyImport:
   'Thales',
   'Süddeutsche Zeitung',
   'faculty',
-  'CERN',
   'Canonical',
   'NTT Data',
   'Truelayer',
@@ -83,23 +82,6 @@ eleventyImport:
   ]
 %}
 {% courseListSchemaScript rustWorkshops, "Rust Workshops" %}
-
-{%
-  set workshopSummaries = {
-    "learn-rust-starting-from-scratch": "Learn Rust from the ground up. No prior Rust experience needed.",
-    "c-to-rust": "Migrate real C code to Rust using FFI, safe abstractions, and tests.",
-    "rust-procedural-macros": "Write and test procedural macros using tools like syn and quote.",
-    "edge-computing-with-webassembly": "Build and deploy portable server-side applications with Rust and WebAssembly.",
-    "async-rust": "Build an async service with Tokio and handle cancellation, backpressure, and shutdown.",
-    "advanced-rust": "Use Rust's type system to make APIs harder to misuse.",
-    "an-introduction-to-testing-in-rust": "Write your first Rust tests and learn how to organize a test suite.",
-    "advanced-testing-in-rust": "Go beyond Rust's built-in testing tools to test real-world applications. Rust basics assumed.",
-    "rust-python-interoperability": "Build Python extensions in Rust with PyO3 and maturin.",
-    "build-production-ready-apis-in-rust": "Put your Rust skills to work building backend APIs with Axum.",
-    "telemetry-for-rust-apis": "Instrument Rust APIs and diagnose issues in production.",
-    "foundations-of-embedded-rust": "Build bare-metal applications in Rust. For embedded developers with C or C++ experience."
-  }
-%}
 
 <div class="workshops-page rust-workshops-page">
   <section class="container container--xl">
@@ -183,7 +165,7 @@ eleventyImport:
       <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
         {% for workshop in rustWorkshops %}
           <li data-workshop-card data-level="{{ workshop.data.level }}">
-            {{ workshopGridCard(workshop, workshopSummaries[workshop.fileSlug]) }}
+            {{ workshopGridCard(workshop) }}
           </li>
         {% endfor %}
       </ul>

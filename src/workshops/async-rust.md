@@ -1,6 +1,7 @@
 ---
 title: "Async Rust: concurrency you can reason about"
 level: Advanced
+cardSummary: "Build an async service with Tokio and handle cancellation, backpressure, and shutdown."
 tags: "rust"
 format: "2 days"
 subtext: "Bookable for teams – on-site or remote"

@@ -1,6 +1,7 @@
 ---
 title: "Learn Rust, starting from scratch"
 level: Beginner
+cardSummary: "Learn Rust from the ground up. No prior Rust experience needed."
 tags: rust
 format: 4 days
 subtext: Bookable for teams – on-site or remote

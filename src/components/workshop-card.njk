@@ -163,18 +163,11 @@
   </article>
 {%- endmacro -%}
 
-{%- macro workshopCardImage(imagePath, sizes, widths) -%}
-  {% if imagePath %}
-    <div class="workshop-grid-card__media">
-      {% image imagePath, '', sizes, 'lazy', 'workshop-grid-card__image', widths %}
-    </div>
-  {% endif %}
-{%- endmacro -%}
-
-{%- macro workshopGridCard(workshop, summary) -%}
+{%- macro workshopGridCard(workshop) -%}
   {% set data = workshop.data %}
   {% set workshopUrl = "/training/" + workshop.fileSlug + "/" %}
   {% set duration = data.duration or data.format %}
+  {% set summary = data.cardSummary or data.description %}
   {% set dates = data.upcomingDates %}
   {% set hasTickets = dates and dates.length %}
   {% set titleId = "workshop-card-title-" + workshop.fileSlug %}
@@ -184,7 +177,11 @@
       href="{{ workshopUrl }}"
       aria-labelledby="{{ titleId }}"
     ></a>
-    {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
+    {% if data.hero.image %}
+      <div class="workshop-grid-card__media">
+        {% image data.hero.image, '', '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', 'lazy', 'workshop-grid-card__image', [400, 760, 1024] %}
+      </div>
+    {% endif %}
     <div class="workshop-grid-card__body">
       <div class="workshop-grid-card__meta">
         {% if data.level %}
@@ -198,10 +195,8 @@
         {% endif %}
       </div>
       <h3 class="workshop-grid-card__title" id="{{ titleId }}">{{ data.title }}</h3>
-      {% if summary or data.description %}
-        <p class="workshop-grid-card__description">
-          {{ (summary or data.description) | stripHTML }}
-        </p>
+      {% if summary %}
+        <p class="workshop-grid-card__description">{{ summary | stripHTML }}</p>
       {% endif %}
       {% if hasTickets %}
         <div class="workshop-grid-card__tickets" data-workshop-tickets-available>

@@ -1,10 +1,7 @@
 @use "../base/breakpoints" as *;
-@use "../mixins/checkbox" as *;
 @use "../mixins/stable-underline-hover" as *;
 
 main:has(> .rust-workshops-page) {
-  --color-aqua: #00edc0;
-  --color-link-primary-hover: var(--color-aqua);
   --rust-workshops-section-gap: clamp(4.5rem, 8vw, 7.5rem);
 }
 
@@ -195,21 +192,26 @@ main:has(> .rust-workshops-page),
   }
 
   input {
-    @include checkbox(var(--color-purple));
-
+    display: grid;
+    place-content: center;
     flex: none;
     width: 1rem;
     height: 1rem;
     margin: 0;
+    padding: 0;
     border: 1px solid var(--workshop-filter-muted);
     border-radius: 0;
+    appearance: none;
+    background-color: transparent;
     cursor: inherit;
 
     &::before {
+      content: "";
       width: 0.5625rem;
       height: 0.3125rem;
       border: solid var(--color-white);
       border-width: 0 0 2px 2px;
+      opacity: 0;
       transform: translateY(-1px) rotate(-45deg);
     }
 
@@ -217,8 +219,16 @@ main:has(> .rust-workshops-page),
       border-color: var(--color-purple);
     }
 
-    &:checked::before {
-      opacity: 1;
+    &:checked {
+      background-color: var(--color-purple);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.3s ease;
     }
 
     @media (forced-colors: active) {

@@ -1,6 +1,7 @@
 ---
 title: "Advanced Rust: designing APIs that are hard to misuse"
 level: Advanced
+cardSummary: "Use Rust's type system to make APIs harder to misuse."
 tags: "rust"
 format: "2 days"
 subtext: "Bookable for teams – on-site or remote"

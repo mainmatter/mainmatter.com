@@ -1,6 +1,7 @@
 ---
 title: "Edge computing with WebAssembly"
 level: Advanced
+cardSummary: "Build and deploy portable server-side applications with Rust and WebAssembly."
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
