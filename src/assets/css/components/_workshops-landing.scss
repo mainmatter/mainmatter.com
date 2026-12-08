@@ -57,14 +57,12 @@ main:has(> .rust-workshops-page),
   background-color: var(--rust-workshops-tint);
 
   h2 {
-    margin: 0;
     font-size: clamp(1.35rem, 2vw, 1.75rem);
     font-weight: 600;
     line-height: 1.2;
   }
 
   p {
-    margin: 0;
     font-size: 1rem;
     line-height: 1.55;
   }
@@ -125,17 +123,18 @@ main:has(> .rust-workshops-page),
   }
 }
 
-.rust-workshop-catalog__filters:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-}
-
+.rust-workshop-catalog__filters:not([hidden]),
 .rust-workshop-catalog__filter-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+}
+
+.rust-workshop-catalog__filters:not([hidden]) {
+  gap: 0.5rem 1rem;
+}
+
+.rust-workshop-catalog__filter-controls {
   gap: 0.375rem 0.75rem;
   min-width: 0;
   max-width: 100%;
@@ -187,8 +186,6 @@ main:has(> .rust-workshops-page),
   }
 
   input {
-    display: grid;
-    place-content: center;
     flex: none;
     width: 1rem;
     height: 1rem;
@@ -197,29 +194,16 @@ main:has(> .rust-workshops-page),
     border: 1px solid var(--workshop-filter-muted);
     border-radius: 0;
     appearance: none;
-    background-color: transparent;
     cursor: inherit;
-
-    &::before {
-      content: "";
-      width: 0.5625rem;
-      height: 0.3125rem;
-      border: solid var(--color-white);
-      border-width: 0 0 2px 2px;
-      opacity: 0;
-      transform: translateY(-1px) rotate(-45deg);
-    }
 
     &:is(:hover, :active, :focus-visible, :checked) {
       border-color: var(--color-purple);
     }
 
     &:checked {
-      background-color: var(--color-purple);
-
-      &::before {
-        opacity: 1;
-      }
+      background: var(--color-purple)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l2.5 2.5L9 1' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+        center / 0.625rem auto no-repeat;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -229,8 +213,8 @@ main:has(> .rust-workshops-page),
     @media (forced-colors: active) {
       appearance: auto;
 
-      &::before {
-        display: none;
+      &:checked {
+        background-image: none;
       }
     }
   }
@@ -251,9 +235,7 @@ main:has(> .rust-workshops-page),
 
   display: grid;
   gap: var(--workshop-grid-gap);
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
+  margin-block-start: 2rem;
 
   > li:not([hidden]) {
     display: flex;
@@ -276,11 +258,27 @@ main:has(> .rust-workshops-page),
 .workshop-grid-card__media {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 3 / 1;
+  grid-row: 1;
+  aspect-ratio: 18 / 1;
   overflow: hidden;
 
   &::after {
     z-index: 1;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-color: var(--color-purple);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.4s ease;
+    }
   }
 }
 
@@ -354,25 +352,6 @@ main:has(> .rust-workshops-page),
       0 1px 4px rgb(0 0 0 / 8%);
   }
 
-  > .workshop-grid-card__media {
-    aspect-ratio: 18 / 1;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background-color: var(--color-purple);
-      transform: scaleX(0);
-      transform-origin: left center;
-      pointer-events: none;
-
-      @media (prefers-reduced-motion: no-preference) {
-        transition: transform 0.4s ease;
-      }
-    }
-  }
-
   &:is(:hover, :has(.workshop-grid-card__details-link:focus-visible))
     > .workshop-grid-card__media::before {
     transform: scaleX(1);
@@ -392,6 +371,7 @@ main:has(> .rust-workshops-page),
 }
 
 .workshop-grid-card__meta {
+  grid-row: meta;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -432,7 +412,13 @@ main:has(> .rust-workshops-page),
 
 .workshop-grid-card__tickets {
   --workshop-booking-accent: color-mix(in srgb, var(--color-aqua) 45%, var(--color-black));
+
+  grid-row: tickets;
   background-color: color-mix(in srgb, var(--color-aqua) 10%, var(--color-white));
+}
+
+.workshop-grid-card__team {
+  grid-row: team;
 }
 
 .workshop-grid-card__availability-heading {
@@ -468,9 +454,6 @@ main:has(> .rust-workshops-page),
 .workshop-grid-card__ticket-dates {
   display: grid;
   gap: 0.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .workshop-grid-card__ticket-date {
@@ -478,6 +461,7 @@ main:has(> .rust-workshops-page),
 }
 
 .workshop-grid-card__title {
+  grid-row: title;
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.2;
@@ -528,10 +512,6 @@ main:has(> .rust-workshops-page),
       display: grid;
       grid-template-rows: subgrid;
       grid-row: 1 / -1;
-
-      > .workshop-grid-card__media {
-        grid-row: 1;
-      }
     }
 
     .workshop-grid-card__body {
@@ -544,24 +524,11 @@ main:has(> .rust-workshops-page),
         margin-block-start: 0.625rem;
       }
 
-      .workshop-grid-card__title {
-        grid-row: title / span 1;
-      }
-
-      .workshop-grid-card__meta {
-        grid-row: meta / span 1;
-      }
-
       .workshop-grid-card__description {
-        grid-row: description / span 1;
-      }
-
-      .workshop-grid-card__team {
-        grid-row: team / span 1;
+        grid-row: description;
       }
 
       .workshop-grid-card__tickets {
-        grid-row: tickets / span 1;
         align-self: start;
       }
     }
@@ -684,8 +651,6 @@ main:has(> .rust-workshops-page) > .workshops-page-hero + .logo-list {
 
 .rust-workshop-instructors__profiles {
   margin-top: var(--rust-workshops-content-gap);
-  padding: 0;
-  list-style: none;
 }
 
 .rust-workshop-instructors__profile {
@@ -776,56 +741,34 @@ main:has(> .rust-workshops-page) > .workshops-page-hero + .logo-list {
 
 .rust-workshop-testimonials {
   margin-top: 1.5rem;
+}
 
-  .quote {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 1.5rem;
-    margin: 0;
-  }
+.rust-workshop-testimonial {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.6;
 
-  .quote__icon {
+  svg {
     width: 1.5rem;
-    margin: 0;
-
-    svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    path {
-      fill: var(--color-purple);
-    }
+    margin-bottom: 0.75rem;
   }
 
-  .quote__figure {
-    display: grid;
-    flex: 1;
+  path {
+    fill: var(--color-purple);
   }
 
-  .quote__content {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 0.75rem;
-    max-width: none;
-    text-align: left;
-  }
-
-  .quote__text {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.6;
-  }
-
-  .quote__source {
+  figcaption {
     font-size: 0.875rem;
     font-weight: 500;
-    text-align: left;
 
     &::before {
       content: "- ";
+    }
+
+    span {
+      font-weight: 300;
     }
   }
 }
@@ -834,7 +777,6 @@ main:has(> .rust-workshops-page) > .workshops-page-hero + .logo-list {
   display: grid;
   gap: clamp(1.5rem, 2.5vw, 2rem);
   margin-top: var(--rust-workshops-content-gap);
-  list-style: none;
 
   @media (min-width: $breakpoint-s) {
     grid-template-columns: repeat(3, minmax(0, 1fr));

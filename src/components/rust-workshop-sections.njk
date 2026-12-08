@@ -1,5 +1,3 @@
-{% from "quote.njk" import quote %}
-
 {%- macro rustWorkshopExperts(sectionId, leads=[], sectionClass="") -%}
   {%
     set profiles = {
@@ -94,7 +92,14 @@
     <h2 class="rust-workshops-section-title" id="attendees-say-title">Our attendees say</h2>
     <div class="rust-workshop-testimonials">
       {% for testimonial in testimonials %}
-        {{ quote({ "text": testimonial.text, "source": testimonial.source, "position": testimonial.position, "styling": "redesigned" }) }}
+        <figure class="rust-workshop-testimonial">
+          {% include 'svg/quote.njk' %}
+          <blockquote>{{ testimonial.text | safe }}</blockquote>
+          <figcaption>
+            {{ testimonial.source }}
+            {% if testimonial.position %}<br /><span>{{ testimonial.position }}</span>{% endif %}
+          </figcaption>
+        </figure>
       {% endfor %}
     </div>
   </section>
