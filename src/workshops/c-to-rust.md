@@ -1,5 +1,6 @@
 ---
 title: Migrating C to Rust
+level: Advanced
 tags: rust
 format: 3 days
 subtext: Bookable for teams – on-site or remote
