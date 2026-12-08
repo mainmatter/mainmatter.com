@@ -177,7 +177,13 @@
   {% set duration = data.duration or data.format %}
   {% set dates = data.upcomingDates %}
   {% set hasTickets = dates and dates.length %}
+  {% set titleId = "workshop-card-title-" + workshop.fileSlug %}
   <article class="workshop-grid-card">
+    <a
+      class="workshop-grid-card__details-link"
+      href="{{ workshopUrl }}"
+      aria-labelledby="{{ titleId }}"
+    ></a>
     {{ workshopCardImage(data.hero.image, '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', [400, 760, 1024]) }}
     <div class="workshop-grid-card__body">
       <div class="workshop-grid-card__meta">
@@ -191,9 +197,7 @@
           </span>
         {% endif %}
       </div>
-      <h3 class="workshop-grid-card__title">
-        <a class="workshop-grid-card__details-link" href="{{ workshopUrl }}">{{ data.title }}</a>
-      </h3>
+      <h3 class="workshop-grid-card__title" id="{{ titleId }}">{{ data.title }}</h3>
       {% if summary or data.description %}
         <p class="workshop-grid-card__description">
           {{ (summary or data.description) | stripHTML }}

@@ -11,7 +11,7 @@ eleventyImport:
 {% from "color-hero.njk" import colorHero %}
 {% from "workshop-card.njk" import workshopGridCard %}
 {% from "cta-banner.njk" import ctaBanner %}
-{% from "quote.njk" import quote %}
+{% from "rust-workshop-sections.njk" import rustWorkshopExperts, rustWorkshopTestimonials %}
 {% from "logo-list.njk" import logoList %}
 {% from "service-cta.njk" import serviceCta %}
 {% from "image-aspect-ratio.njk" import imageAspectRatio %}
@@ -203,106 +203,23 @@ eleventyImport:
   %}
   {{ ctaBanner('purple', 'full', teamCta) }}
 
-  <section
-    class="rust-workshop-instructors container container--xl"
-    id="instructor"
-    aria-labelledby="rust-instructors-title"
-  >
-    {%
-      set instructors = [
-        {
-          "name": "Marco Otte-Witte",
-          "role": "Founder and Managing Director",
-          "bio": "Founded Mainmatter and hosts EuroRust.",
-          "handle": "marcoow"
-        },
-        {
-          "name": "Jonas Kruckenberg",
-          "role": "Senior Software Engineering Consultant",
-          "bio": "Systems engineer and author of The C to Rust Migration Book.",
-          "handle": "JonasKruckenberg",
-          "linkedin": "jonas-kruckenberg-1343aa312"
-        },
-        {
-          "name": "Henk Oordt",
-          "role": "Senior Software Engineering Consultant",
-          "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
-          "handle": "hdoordt",
-          "portrait": "/assets/images/photos/henk_vertical.webp"
-        }
-      ]
-    %}
-    <h2 class="rust-workshops-section-title" id="rust-instructors-title">Our Rust experts</h2>
-    <p class="rust-workshop-instructors__intro">
-      Work with experienced Rust developers who are active in the community and build real-world
-      Rust systems.
-    </p>
-    <ul class="rust-workshop-instructors__profiles" role="list">
-      {% for instructor in instructors %}
-        {% set author = instructor.handle | findBySlug %}
-        {% set github = author.data.github or author.data.gitHub %}
-        {% set linkedin = author.data.linkedin or instructor.linkedin %}
-        {% set portrait = instructor.portrait or ("/assets/images/authors/" + instructor.handle + ".jpg") %}
-        <li class="rust-workshop-instructors__profile">
-          <div
-            class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.handle | lower }}"
-          >
-            {% image portrait, "", "(min-width: 96em) 27rem, (min-width: 62em) 28vw, (min-width: 48em) 44vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [320, 400, 800] %}
-          </div>
-          <div class="rust-workshop-instructors__copy">
-            <h3>{{ instructor.name }}</h3>
-            <p class="rust-workshop-instructors__role">{{ instructor.role }}</p>
-            <p class="rust-workshop-instructors__bio">{{ instructor.bio }}</p>
-            {% if github or linkedin %}
-              <div class="rust-workshop-instructors__community">
-                {% if github %}
-                  <a
-                    href="https://github.com/{{ github }}"
-                    aria-label="{{ instructor.name }} on GitHub"
-                  >
-                    <span aria-hidden="true">{% include 'svg/social-github.njk' %}</span>
-                  </a>
-                {% endif %}
-                {% if linkedin %}
-                  <a
-                    href="https://www.linkedin.com/in/{{ linkedin }}/"
-                    aria-label="{{ instructor.name }} on LinkedIn"
-                  >
-                    <span aria-hidden="true">{% include 'svg/social-linkedin.njk' %}</span>
-                  </a>
-                {% endif %}
-              </div>
-            {% endif %}
-          </div>
-        </li>
-      {% endfor %}
-    </ul>
-  </section>
+  {{ rustWorkshopExperts("instructor") }}
 
-  <section class="container container--xl" id="attendees-say" aria-labelledby="attendees-say-title">
-    <h2 class="rust-workshops-section-title" id="attendees-say-title">Our attendees say</h2>
-    <div class="rust-workshop-testimonials">
-      {% set beginnerWorkshop = rustWorkshops | findByCollectionSlug("learn-rust-starting-from-scratch") %}
-      {%
-        set testimonials = [
-          {
-            "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
-            "source": "Remote attendee",
-            "styling": "redesigned"
-          },
-          {
-            "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
-            "source": "Onsite attendee",
-            "styling": "redesigned"
-          },
-          beginnerWorkshop.data.quotes[2]
-        ]
-      %}
-      {% for testimonial in testimonials %}
-        {{ quote(testimonial) }}
-      {% endfor %}
-    </div>
-  </section>
+  {% set beginnerWorkshop = rustWorkshops | findByCollectionSlug("learn-rust-starting-from-scratch") %}
+  {%
+    set testimonials = [
+      {
+        "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
+        "source": "Remote attendee"
+      },
+      {
+        "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
+        "source": "Onsite attendee"
+      },
+      beginnerWorkshop.data.quotes[2]
+    ]
+  %}
+  {{ rustWorkshopTestimonials(testimonials) }}
 
   {%
     set trainingMaterials = [

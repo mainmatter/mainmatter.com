@@ -3,17 +3,26 @@
 @use "../mixins/stable-underline-hover" as *;
 
 main:has(> .rust-workshops-page) {
-  --rust-workshops-tint: color-mix(in srgb, var(--color-purple) 4.5%, var(--color-white));
+  --color-aqua: #00edc0;
+  --color-link-primary-hover: var(--color-aqua);
   --rust-workshops-section-gap: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+main:has(> .rust-workshops-page),
+.rust-workshop-instructors {
+  --rust-workshops-tint: color-mix(in srgb, var(--color-purple) 4.5%, var(--color-white));
 }
 
 .workshops-page {
   --workshops-page-content-width: 64rem;
 }
 
-.rust-workshops-page {
+.rust-workshops-page,
+.rust-workshop-instructors {
   --rust-workshops-content-gap: clamp(2rem, 4vw, 3rem);
+}
 
+.rust-workshops-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--rust-workshops-section-gap);
@@ -323,6 +332,7 @@ main:has(> .rust-workshops-page) {
 
 .workshop-grid-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background: var(--color-white);
   box-shadow:
@@ -469,14 +479,9 @@ main:has(> .rust-workshops-page) {
 }
 
 .workshop-grid-card__details-link {
-  font-weight: inherit;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .workshop-grid-card__booking-link {
