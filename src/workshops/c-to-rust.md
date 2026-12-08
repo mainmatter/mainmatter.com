@@ -1,6 +1,7 @@
 ---
 title: Migrating C to Rust
 level: Advanced
+catalogTopic: Migration and interoperability
 cardSummary: "Migrate real C code to Rust using FFI, safe abstractions, and tests."
 tags: rust
 format: 3 days

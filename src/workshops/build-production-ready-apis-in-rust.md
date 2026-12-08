@@ -1,6 +1,7 @@
 ---
 title: "Build production-ready API services in Rust"
 level: Advanced
+catalogTopic: Backend development
 cardSummary: "Put your Rust skills to work building backend APIs with Axum."
 tags: "rust"
 format: "3 days"

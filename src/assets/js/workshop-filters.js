@@ -1,12 +1,18 @@
 for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const filters = catalog.querySelector("[data-workshop-filters]");
-  const levelButtons = filters.querySelectorAll("[data-workshop-level]");
+  const levelSelect = filters.querySelector("[data-workshop-level]");
+  const topicSelect = filters.querySelector("[data-workshop-topic]");
   const ticketsCheckbox = filters.querySelector("[data-workshop-tickets-only]");
   const count = filters.querySelector("[data-workshop-count]");
   const empty = catalog.querySelector("[data-workshop-empty]");
   const cards = [...catalog.querySelectorAll("[data-workshop-card]")];
   const cardAnimations = [];
+  const topics = new Set(cards.map(card => card.dataset.topic).filter(Boolean));
+  for (const topic of [...topics].sort()) {
+    topicSelect.add(new Option(topic, topic));
+  }
+  ticketsCheckbox.disabled = !catalog.querySelector("[data-workshop-tickets-available]");
 
   function updateResults(animate = true) {
     const previousPositions = new Map();
@@ -22,16 +28,17 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     for (const animation of cardAnimations) animation.cancel();
     cardAnimations.length = 0;
 
-    const level = filters.querySelector('[data-workshop-level][aria-pressed="true"]')?.dataset
-      .workshopLevel;
-    const individualsOnly = ticketsCheckbox.checked;
+    const level = levelSelect.value;
+    const topic = topicSelect.value;
+    const individualsOnly = !ticketsCheckbox.disabled && ticketsCheckbox.checked;
     const visibleCards = [];
 
     for (const card of cards) {
       const matchesLevel = !level || card.dataset.level === level;
+      const matchesTopic = !topic || card.dataset.topic === topic;
       const matchesBooking =
         !individualsOnly || card.querySelector("[data-workshop-tickets-available]");
-      card.hidden = !(matchesLevel && matchesBooking);
+      card.hidden = !(matchesLevel && matchesTopic && matchesBooking);
       if (!card.hidden) visibleCards.push(card);
     }
 
@@ -70,17 +77,7 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     }
   }
 
-  for (const button of levelButtons) {
-    button.addEventListener("click", () => {
-      const shouldSelect = button.getAttribute("aria-pressed") === "false";
-      for (const option of levelButtons) {
-        option.setAttribute("aria-pressed", String(shouldSelect && option === button));
-      }
-      updateResults();
-    });
-  }
-
-  ticketsCheckbox.addEventListener("change", () => updateResults());
+  filters.addEventListener("change", () => updateResults());
   updateResults(false);
   filters.hidden = false;
 }

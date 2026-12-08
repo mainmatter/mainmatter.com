@@ -1,6 +1,7 @@
 ---
 title: "Procedural Macros: extend the compiler, one token at a time"
 level: Advanced
+catalogTopic: Rust language
 cardSummary: "Write and test procedural macros using tools like syn and quote."
 tags: "rust"
 format: "1 day"

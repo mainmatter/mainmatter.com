@@ -1,6 +1,7 @@
 ---
 title: "Testing in Rust: an introduction"
 level: Beginner
+catalogTopic: Testing
 cardSummary: "Write your first Rust tests and learn how to organize a test suite."
 tags: "rust"
 format: "4 hours"

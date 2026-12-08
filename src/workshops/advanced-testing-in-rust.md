@@ -1,6 +1,7 @@
 ---
 title: "Testing in Rust: going beyond the basics"
 level: Advanced
+catalogTopic: Testing
 cardSummary: "Go beyond Rust's built-in testing tools to test real-world applications. Rust basics assumed."
 tags: "rust"
 format: "1 day"
