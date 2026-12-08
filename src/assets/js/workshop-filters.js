@@ -1,3 +1,8 @@
+const filterSlug = value => value.toLowerCase().replaceAll(" ", "-");
+
+const optionFromUrl = (select, slug) =>
+  Array.from(select.options).find(option => filterSlug(option.value) === slug)?.value ?? "";
+
 for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const filters = catalog.querySelector("[data-workshop-filters]");
@@ -13,6 +18,29 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     topicSelect.add(new Option(topic, topic));
   }
   ticketsCheckbox.disabled = !catalog.querySelector("[data-workshop-tickets-available]");
+
+  function readFiltersFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    topicSelect.value = optionFromUrl(topicSelect, params.get("topic"));
+    levelSelect.value = topicSelect.value ? "" : optionFromUrl(levelSelect, params.get("level"));
+    ticketsCheckbox.checked = !ticketsCheckbox.disabled && params.get("tickets") === "1";
+  }
+
+  function writeFiltersToUrl() {
+    const url = new URL(window.location.href);
+    const activeFilters = {
+      level: filterSlug(levelSelect.value),
+      topic: filterSlug(topicSelect.value),
+      tickets: !ticketsCheckbox.disabled && ticketsCheckbox.checked ? "1" : "",
+    };
+
+    for (const [name, value] of Object.entries(activeFilters)) {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
+
+    if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url);
+  }
 
   function updateResults(animate = true) {
     const previousPositions = new Map();
@@ -77,7 +105,19 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     }
   }
 
-  filters.addEventListener("change", () => updateResults());
+  filters.addEventListener("change", ({ target }) => {
+    if (target === levelSelect && levelSelect.value) topicSelect.value = "";
+    if (target === topicSelect && topicSelect.value) levelSelect.value = "";
+    writeFiltersToUrl();
+    updateResults();
+  });
+
+  window.addEventListener("popstate", () => {
+    readFiltersFromUrl();
+    updateResults(false);
+  });
+
+  readFiltersFromUrl();
   updateResults(false);
   filters.hidden = false;
 }
