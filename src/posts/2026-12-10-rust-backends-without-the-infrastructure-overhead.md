@@ -89,7 +89,7 @@ Encore incorporated feedback from the review into the SDK’s API, bringing it c
 
 > Mainmatter reviewed our Rust SDK design and brought sharp, practical feedback helping us ensure the API feels truly idiomatic for Rust developers.
 >
-> André Eriksson, Founder @ Encore</span>
+> André Eriksson, Founder @ Encore
 
 The collaboration also gave Encore’s engineers an external assessment of the adoption experience and recommendations for further development, connecting Rust-specific design considerations with the platform’s broader goals.
 
