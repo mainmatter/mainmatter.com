@@ -12,6 +12,7 @@ layout: "base"
 {% from "image-aspect-ratio.njk" import imageAspectRatio %}
 {% from "logo-list.njk" import logoList %}
 {% from "quote.njk" import quote %}
+{% from "rust-workshop-sections.njk" import rustWorkshopExperts, rustWorkshopTestimonials %}
 
 {% macro workshopIndividualTickets(className = "") %}
   {% set hasUpcomingDates = upcomingDates and upcomingDates.length %}
@@ -216,9 +217,9 @@ layout: "base"
     {% endif %}
 
     {% if rustTeam %}
-      <section class="container container--xl my-10" id="mentor">
-        {% include 'content/rust-team.njk' %}
-      </section>
+      {{ rustWorkshopExperts("mentor", sectionClass="my-10") }}
+    {% elif "rust" in tags and leads and leads.length %}
+      {{ rustWorkshopExperts("mentor", leads) }}
     {% elif leads %}
       <section class="workshop-authors workshop-detail__mentor container container--lg" id="mentor">
         <div class="workshop__content post__content--workshop">
@@ -255,7 +256,9 @@ layout: "base"
       </section>
     {% endif %}
 
-    {% if quotes and quotes.length %}
+    {% if quotes and quotes.length and "rust" in tags %}
+      {{ rustWorkshopTestimonials(quotes, "my-10") }}
+    {% elif quotes and quotes.length %}
       <section class="workshop-detail__quote container container--lg my-10" id="attendees-say">
         <h2 class="mb-4">Our attendees say...</h2>
         <div class="workshop-detail__quote-list training-quotes">

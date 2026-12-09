@@ -1,5 +1,8 @@
 ---
 title: "You can't fix what you can't see: telemetry for Rust APIs"
+level: Advanced
+catalogTopic: Backend development
+cardSummary: "Instrument Rust APIs and diagnose issues in production."
 tags: "rust"
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
