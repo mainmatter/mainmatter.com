@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/browser";
+import { captureWorkshopEvent, workshopContactProperties } from "./workshop-analytics.js";
 
 export class ContactForm {
   constructor(element) {
@@ -18,6 +19,13 @@ export class ContactForm {
   }
 
   bindEvents() {
+    let trackedStart = false;
+    this.form.addEventListener("input", event => {
+      if (trackedStart || !event.isTrusted) return;
+      const properties = workshopContactProperties(this.form);
+      if (properties) trackedStart = captureWorkshopEvent("workshop_contact_started", properties);
+    });
+
     this.form.addEventListener("submit", event => {
       try {
         event.preventDefault();
@@ -63,6 +71,7 @@ export class ContactForm {
   }
 
   async sendMessage(formData) {
+    const workshop = workshopContactProperties(this.form);
     const handleError = e => {
       this.updateFormState("error", "An error occurred.");
       if (window.location.host === "mainmatter.com") {
@@ -109,6 +118,7 @@ export class ContactForm {
     let { response, error } = await request;
     if (response?.ok) {
       this.updateFormState("success", "Message sent successfully.");
+      if (workshop) captureWorkshopEvent("workshop_contact_succeeded", workshop);
     } else {
       handleError(new Error(`Failed to deliver message via contact form!`));
     }

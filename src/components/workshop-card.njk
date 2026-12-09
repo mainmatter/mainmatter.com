@@ -175,6 +175,7 @@
     <a
       class="workshop-grid-card__details-link"
       href="{{ workshopUrl }}"
+      data-workshop-detail-link="overview_card"
       aria-labelledby="{{ titleId }}"
     ></a>
     {% if data.hero.image %}
@@ -221,6 +222,7 @@
                       <a
                         class="workshop-grid-card__booking-link"
                         href="{{ date.url }}"
+                        data-workshop-ticket="{{ startDate }}"
                         aria-label="Book ticket for {{ data.title | escape }}, {{ dateLabel }}"
                       >
                         <span>Book ticket</span>
@@ -246,6 +248,7 @@
           <a
             class="workshop-grid-card__booking-link"
             href="{{ workshopUrl }}"
+            data-workshop-detail-link="overview_card_cta"
             aria-label="Learn more and book: {{ data.title | escape }}"
           >
             <span>Learn more and book</span>

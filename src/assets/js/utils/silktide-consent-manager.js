@@ -251,6 +251,12 @@ class SilktideConsentManager {
     return value === null ? null : value === "true";
   }
 
+  getPreferenceChoice({ id, confirmationId }) {
+    const choice = this.getConsentChoice(id);
+    if (choice && confirmationId) return this.getConsentChoice(confirmationId) === true;
+    return choice;
+  }
+
   /**
    * Set the consent choice for a specific consent type
    * @param {string} typeId - The consent type ID
@@ -527,7 +533,7 @@ class SilktideConsentManager {
           checkbox.checked = true;
           checkbox.disabled = true;
         } else {
-          const storedValue = this.getConsentChoice(consentId);
+          const storedValue = this.getPreferenceChoice(consentType);
 
           if (storedValue !== null) {
             checkbox.checked = storedValue;
@@ -589,9 +595,11 @@ class SilktideConsentManager {
     this.config.consentTypes.forEach(type => {
       const newState = consentStates[type.id];
       const previousState = this.getConsentChoice(type.id);
+      const needsConfirmation =
+        type.confirmationId && this.getConsentChoice(type.confirmationId) !== newState;
 
       // Check if this consent actually changed
-      if (newState !== previousState) {
+      if (newState !== previousState || needsConfirmation) {
         hasChanges = true;
 
         changes.push({
@@ -626,6 +634,7 @@ class SilktideConsentManager {
     // Second pass: save to localStorage
     changes.forEach(({ type, newState }) => {
       this.setConsentChoice(type.id, newState);
+      if (type.confirmationId) this.setConsentChoice(type.confirmationId, newState);
     });
 
     // Call gtag once with all consent updates
@@ -995,7 +1004,15 @@ class SilktideConsentManager {
     if (this.config.autoShow === false) {
       return false;
     }
-    return !this.getHasConsented();
+    return (
+      !this.getHasConsented() ||
+      this.config.consentTypes.some(
+        ({ id, confirmationId }) =>
+          confirmationId &&
+          this.getConsentChoice(id) === true &&
+          this.getConsentChoice(confirmationId) === null
+      )
+    );
   }
 
   // ----------------------------------------------------------------
@@ -1025,7 +1042,6 @@ class SilktideConsentManager {
     </button>`;
 
     const consentTypes = this.config.consentTypes || [];
-    const acceptedConsentMap = this.getAcceptedConsents();
 
     // Save button
     const saveButtonText = this.config.text?.preferences?.saveButtonText || "Save and close";
@@ -1067,7 +1083,7 @@ class SilktideConsentManager {
       <section id="stcm-form">
         ${consentTypes
           .map(type => {
-            const accepted = acceptedConsentMap[type.id];
+            const accepted = this.getPreferenceChoice(type);
             let isChecked = false;
 
             // if it's accepted then show as checked

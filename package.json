@@ -80,7 +80,8 @@
   "dependencies": {
     "@sentry/browser": "^9.47.1",
     "gsap": "^3.15.0",
-    "lax.js": "^2.0.3"
+    "lax.js": "^2.0.3",
+    "posthog-js": "1.458.0"
   },
   "engines": {
     "node": ">=20"
