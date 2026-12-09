@@ -1,5 +1,3 @@
-import { resetDetails } from "./accordion.js";
-
 // Scrolling event listener for the sticky nav bar.
 
 const nav = document.querySelector(".nav");
@@ -16,7 +14,6 @@ const handleScroll = () => {
 };
 
 const dropdowns = nav.querySelectorAll(".nav-popover");
-const opensOnHover = nav.classList.contains("nav--rust-workshops");
 const mobileMenu = nav.querySelector("#nav-menu");
 const mobileMenuTrigger = nav.querySelector(
   '[popovertarget="nav-menu"][popovertargetaction="show"]'
@@ -37,13 +34,8 @@ dropdowns.forEach(dropdown => {
   dropdown.addEventListener("toggle", ({ newState }) => {
     if (newState === "open") {
       positionDropdown(dropdown);
-      return;
     }
-
-    dropdown.querySelectorAll(".nav__nested[open]").forEach(resetDetails);
   });
-
-  if (!opensOnHover) return;
 
   const trigger = getDropdownTrigger(dropdown);
   const item = trigger.parentElement;
@@ -78,17 +70,13 @@ dropdowns.forEach(dropdown => {
 });
 
 window.addEventListener("resize", () => {
-  if (
-    opensOnHover &&
-    mobileMenu.matches(":popover-open") &&
-    !mobileMenuTrigger.getClientRects().length
-  ) {
+  if (mobileMenu.matches(":popover-open") && !mobileMenuTrigger.getClientRects().length) {
     mobileMenu.hidePopover();
   }
 
   dropdowns.forEach(dropdown => {
     if (!dropdown.matches(":popover-open")) return;
-    if (opensOnHover && !getDropdownTrigger(dropdown).getClientRects().length) {
+    if (!getDropdownTrigger(dropdown).getClientRects().length) {
       dropdown.hidePopover();
     } else {
       positionDropdown(dropdown);

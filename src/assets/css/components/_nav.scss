@@ -10,6 +10,7 @@
     box-shadow 0.4s ease;
   background-color: transparent;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0);
+  --nav-highlight: color-mix(in srgb, var(--color-purple) 4.5%, var(--color-white));
   --nav-underline-weight: 0.125rem;
   --nav-underline-offset: 0.55rem;
 }
@@ -61,7 +62,7 @@
     padding 0.4s ease;
 }
 
-.nav--rust-workshops .nav__cta {
+.nav .nav__cta {
   padding-block: 0.625rem;
   background-color: transparent;
   border: 2px solid currentColor;
@@ -69,21 +70,17 @@
   --icon-arrow-color: currentColor;
 }
 
-.nav--rust-workshops.nav__scrolled .nav__cta {
+.nav.nav__scrolled .nav__cta {
   padding-block: 0.45rem;
   color: var(--color-purple);
 }
 
-.nav--rust-workshops .nav__expandable .icon-caret {
+.nav .nav__expandable .icon-caret {
   --icon-caret-size: 0.625rem;
 }
 
-.nav--rust-workshops .nav__item .nav__link-text--active {
-  font-weight: 500;
-}
-
 @media (max-width: calc($breakpoint-m - 1px)) {
-  .nav--rust-workshops .nav__cta {
+  .nav .nav__cta {
     color: var(--color-purple);
   }
 }
@@ -172,14 +169,6 @@
   --icon-caret-transform: rotate(-180deg) translate3d(0, -0.25rem, 0);
 }
 
-.nav__nested-list {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0.5rem 0 0;
-  padding: 0 0 0 1rem;
-  list-style: none;
-}
-
 .nav__menu-icon {
   flex: 0 0 1em;
   width: 1em;
@@ -193,9 +182,7 @@
   }
 }
 
-.nav--rust-workshops {
-  --rust-nav-highlight: color-mix(in srgb, var(--color-purple) 4.5%, var(--color-white));
-
+.nav {
   .nav__popover-columns {
     display: grid;
     gap: 1.5rem;
@@ -236,7 +223,7 @@
     }
 
     &:is(:hover, :focus, [aria-current="page"]) {
-      background-color: var(--rust-nav-highlight);
+      background-color: var(--nav-highlight);
       color: var(--color-purple);
       text-decoration: none;
     }
@@ -316,80 +303,33 @@
 }
 
 @media (min-width: $breakpoint-m) {
-  .nav--rust-workshops .nav__list--pinned > .nav__item > a > .nav__menu-icon {
+  .nav .nav__list--pinned > .nav__item > a > .nav__menu-icon {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @media (min-width: $breakpoint-m) {
-    .nav-popover {
-      clip-path: inset(-12px -12px calc(100% + 12px) -12px);
-      transition:
-        width 0.3s ease,
-        clip-path 0.16s ease,
-        top 0.4s ease;
-    }
-
-    .nav-popover:popover-open {
-      clip-path: inset(-12px);
-      transition-duration: 0.24s, 0.24s, 0.4s;
-    }
-
-    @starting-style {
-      .nav-popover:popover-open {
-        clip-path: inset(-12px -12px calc(100% + 12px) -12px);
-      }
-    }
-  }
-
-  body[data-js-enabled="true"] {
-    .nav__nested-list {
-      overflow: hidden;
-      opacity: 1;
-      transform: translateY(0);
-      transition:
-        max-height 0.2s ease,
-        opacity 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    .nav__nested[data-expanding] .nav__nested-list {
-      transition-duration: 0.24s;
-    }
-
-    .nav__nested[data-collapsed] .nav__nested-list {
-      opacity: 0;
-      transform: translateY(-0.25rem);
-      transition-duration: 0.16s;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .nav--rust-workshops {
+  .nav {
     @media (min-width: $breakpoint-m) {
-      .nav-popover,
-      .nav-popover:popover-open {
-        clip-path: none;
+      .nav-popover {
         transition:
           width 0.24s ease,
           top 0.4s ease;
       }
 
       .nav-popover:popover-open {
-        animation: rust-nav-reveal 260ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+        animation: nav-reveal 260ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
       }
     }
 
     @media (max-width: calc($breakpoint-m - 1px)) {
       #nav-menu:popover-open {
-        animation: rust-nav-reveal 260ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+        animation: nav-reveal 260ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
       }
     }
   }
 
-  @keyframes rust-nav-reveal {
+  @keyframes nav-reveal {
     from {
       clip-path: inset(-3rem -3rem calc(100% + 3rem) -3rem);
     }
@@ -422,10 +362,6 @@
   }
 }
 
-.nav__item .nav__link-text--active {
-  font-weight: 700;
-}
-
 .nav__expandable {
   --icon-caret-margin: 0;
   --icon-caret-color: var(--color-white);
@@ -453,59 +389,18 @@
   cursor: pointer;
 }
 
-//Open nav menu on mobile
-#nav-menu:popover-open {
-  display: grid;
-  align-items: start;
-  grid-template-columns: [content-start] 1fr [content-end sidebar-start] max-content [sidebar-end];
-  justify-content: space-between;
-  align-content: start;
-
-  > :nth-child(1) {
-    grid-column: sidebar;
-    grid-row: 1 / -1;
-    justify-self: end;
-  }
-
-  > :nth-child(n + 2),
-  .nav-popover > * {
-    grid-column: content;
-  }
-
-  .nav-popover h2 {
-    font-size: 1.5rem;
-    line-height: 2.5rem;
-    color: var(--color-black);
-  }
-
-  .nav__item {
-    color: var(--color-black);
-  }
-}
-
 @media (max-width: calc($breakpoint-m - 1px)) {
   .nav__item > .nav__expandable {
     display: none;
   }
 
-  .nav-popover {
-    display: contents;
-  }
-
-  .nav-popover ul {
-    padding-left: 2rem;
-    margin-bottom: 2rem;
-  }
-
-  #nav-menu {
-    width: 100%;
-    min-height: 100%;
-    background: var(--color-white);
-    padding: 5%;
-  }
-
-  .nav--rust-workshops #nav-menu:popover-open {
+  #nav-menu:popover-open {
+    display: grid;
+    align-content: start;
+    align-items: start;
     grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    background-color: var(--color-white);
     gap: 1rem;
     height: 100dvh;
     min-height: 0;
@@ -514,11 +409,8 @@
     overflow: auto;
     overscroll-behavior: contain;
 
-    > :nth-child(n) {
-      grid-area: auto / 1;
-    }
-
     > .nav-button {
+      justify-self: end;
       position: sticky;
       top: 0;
       min-width: 2.75rem;
@@ -534,6 +426,10 @@
 
     .nav-popover {
       display: none;
+    }
+
+    .nav__item {
+      color: var(--color-black);
     }
 
     .nav__mobile-group {
@@ -563,7 +459,7 @@
     .nav__item a:is(:hover, :focus-visible, [aria-current="page"]),
     .nav__nested-summary:is(:hover, :focus-visible),
     .nav__mobile-group[open] > .nav__nested-summary {
-      background-color: var(--rust-nav-highlight);
+      background-color: var(--nav-highlight);
       color: var(--color-purple);
       text-decoration: none;
     }
@@ -693,7 +589,7 @@
     }
   }
 
-  .nav--rust-workshops {
+  .nav {
     .nav__list--pinned {
       column-gap: 1.75rem;
     }
@@ -758,17 +654,7 @@
   }
 }
 
-@media (min-width: $breakpoint-m) and (max-width: calc($breakpoint-xl - 1px)) {
-  .nav-popover {
-    --nav-popover-width: 16rem;
-  }
-}
-
 @media (min-width: $breakpoint-xl) {
-  .nav:not(.nav__scrolled, .nav--rust-workshops) .nav-popover {
-    top: 5.5rem;
-  }
-
   .nav__item,
   .nav__cta {
     font-size: 1.25rem;
