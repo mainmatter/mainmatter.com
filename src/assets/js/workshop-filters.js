@@ -7,22 +7,25 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const filters = catalog.querySelector("[data-workshop-filters]");
   const levelSelect = filters.querySelector("[data-workshop-level]");
-  const topicSelect = filters.querySelector("[data-workshop-topic]");
+  const topicMenu = filters.querySelector("[data-workshop-topics]");
+  const topicSummary = topicMenu.querySelector("summary");
+  const topicInputs = [...topicMenu.querySelectorAll("[data-workshop-topic]")];
   const ticketsCheckbox = filters.querySelector("[data-workshop-tickets-only]");
   const count = filters.querySelector("[data-workshop-count]");
   const empty = catalog.querySelector("[data-workshop-empty]");
   const cards = [...catalog.querySelectorAll("[data-workshop-card]")];
   const cardAnimations = [];
-  const topics = new Set(cards.map(card => card.dataset.topic).filter(Boolean));
-  for (const topic of [...topics].sort()) {
-    topicSelect.add(new Option(topic, topic));
-  }
   ticketsCheckbox.disabled = !catalog.querySelector("[data-workshop-tickets-available]");
+
+  const selectedTopics = () => topicInputs.filter(input => input.checked).map(input => input.value);
 
   function readFiltersFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    topicSelect.value = optionFromUrl(topicSelect, params.get("topic"));
-    levelSelect.value = topicSelect.value ? "" : optionFromUrl(levelSelect, params.get("level"));
+    const topicSlugs = new Set(params.getAll("topic"));
+    for (const input of topicInputs) input.checked = topicSlugs.has(filterSlug(input.value));
+    levelSelect.value = topicInputs.some(input => input.checked)
+      ? ""
+      : optionFromUrl(levelSelect, params.get("level"));
     ticketsCheckbox.checked = !ticketsCheckbox.disabled && params.get("tickets") === "1";
   }
 
@@ -30,7 +33,6 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     const url = new URL(window.location.href);
     const activeFilters = {
       level: filterSlug(levelSelect.value),
-      topic: filterSlug(topicSelect.value),
       tickets: !ticketsCheckbox.disabled && ticketsCheckbox.checked ? "1" : "",
     };
 
@@ -38,6 +40,8 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
       if (value) url.searchParams.set(name, value);
       else url.searchParams.delete(name);
     }
+    url.searchParams.delete("topic");
+    for (const topic of selectedTopics()) url.searchParams.append("topic", filterSlug(topic));
 
     if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url);
   }
@@ -57,13 +61,17 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     cardAnimations.length = 0;
 
     const level = levelSelect.value;
-    const topic = topicSelect.value;
+    const activeTopics = selectedTopics();
+    topicSummary.textContent =
+      activeTopics.length > 1
+        ? `${activeTopics.length} topics selected`
+        : (activeTopics[0] ?? "All topics");
     const individualsOnly = !ticketsCheckbox.disabled && ticketsCheckbox.checked;
     const visibleCards = [];
 
     for (const card of cards) {
       const matchesLevel = !level || card.dataset.level === level;
-      const matchesTopic = !topic || card.dataset.topic === topic;
+      const matchesTopic = !activeTopics.length || activeTopics.includes(card.dataset.topic);
       const matchesBooking =
         !individualsOnly || card.querySelector("[data-workshop-tickets-available]");
       card.hidden = !(matchesLevel && matchesTopic && matchesBooking);
@@ -106,10 +114,23 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   }
 
   filters.addEventListener("change", ({ target }) => {
-    if (target === levelSelect && levelSelect.value) topicSelect.value = "";
-    if (target === topicSelect && topicSelect.value) levelSelect.value = "";
+    if (target === levelSelect && levelSelect.value) {
+      for (const input of topicInputs) input.checked = false;
+    }
+    if (topicInputs.includes(target) && target.checked) levelSelect.value = "";
     writeFiltersToUrl();
     updateResults();
+  });
+
+  document.addEventListener("click", ({ target }) => {
+    if (topicMenu.open && !topicMenu.contains(target)) topicMenu.open = false;
+  });
+
+  topicMenu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !topicMenu.open) return;
+    event.preventDefault();
+    topicMenu.open = false;
+    topicSummary.focus();
   });
 
   window.addEventListener("popstate", () => {
