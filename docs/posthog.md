@@ -4,7 +4,7 @@ The site uses EU Cloud project `389130`. Production capture requires a Netlify p
 
 ## Local and preview verification
 
-With Chrome installed, run `NETLIFY=true CONTEXT=production pnpm build` then `pnpm test:posthog`. Set `CHROME_PATH` if Chrome is installed in a custom location. The browser suite uses mocked responses for every analytics and form request. It checks heatmap receipt across navigation and exercises `$pageleave` with a simulated `pagehide` while the source document is still open.
+With Chrome installed, run `NETLIFY=true CONTEXT=production pnpm build` then `pnpm test:posthog`. Set `CHROME_PATH` if Chrome is installed in a custom location. The browser suite uses mocked responses for every analytics and form request. It checks heatmap and `$pageleave` receipt during real navigation. The headless fixture sets the user agent at browser launch because Chrome can drop a per-page DevTools override during `pagehide`, causing the SDK to classify the event as bot traffic.
 
 The site sends consented events via PostHog's [Capture API](https://posthog.com/docs/api/capture). Each event uses an abortable, uncompressed keepalive request. This bypasses SDK batching, compression, unload beacons and retries. The browser shares a 64 KiB budget across pending keepalive bodies, so a large heatmap or burst of events can be dropped. A cross-origin preflight or a network failure can also prevent delivery. Withdrawing Analytics aborts pending requests in open documents, discards buffered heatmap points, and clears PostHog browser storage while retaining your consent choice. A closed document cannot abort a request that outlives it.
 

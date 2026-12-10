@@ -1,6 +1,7 @@
 /* global document, localStorage, MouseEvent, sessionStorage, window */
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
+const http = require("node:http");
 const path = require("node:path");
 const { after, before, test } = require("node:test");
 const { setTimeout: delay } = require("node:timers/promises");
@@ -43,7 +44,10 @@ before(async () => {
     args: [
       "--disable-background-networking",
       "--no-proxy-server",
-      "--host-resolver-rules=MAP * ~NOTFOUND",
+      "--disable-blink-features=AutomationControlled",
+      // Unlike a DevTools override, the launch user agent survives native pagehide.
+      "--user-agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+      "--host-resolver-rules=EXCLUDE 127.0.0.1, MAP * ~NOTFOUND",
     ],
   });
 });
@@ -74,10 +78,6 @@ async function fixture(t) {
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
     page.setDefaultNavigationTimeout(7000);
-    await page.setUserAgent((await browser.userAgent()).replace("HeadlessChrome", "Chrome"));
-    await page.evaluateOnNewDocument(() => {
-      Object.defineProperty(navigator, "webdriver", { get: () => false });
-    });
     const network = await page.createCDPSession();
     await network.send("Network.enable", { maxPostDataSize: 128 * 1024 });
     network.on("Network.requestWillBeSent", ({ request, requestId }) => {
@@ -401,21 +401,58 @@ test("localhost and preview opt-in expires and aborts pending test requests", as
   assert.equal(mock.sdkRequests.length, 3);
 });
 
-test("pageleave reaches the mock server on pagehide and heatmap survives navigation", async t => {
-  const mock = await fixture(t);
-  const page = await mock.createPage();
-  const overviewUrl = production + overview;
+test("pageleave and heatmap reach the mock server during native navigation", async t => {
+  const events = [];
+  // A loopback receiver can observe requests after the source document is dismissed.
+  const server = http.createServer(async (request, response) => {
+    const url = new URL(request.url, origin);
+    if (request.method === "POST" && url.pathname === "/i/v0/e/") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      const body = Buffer.concat(chunks);
+      events.push({ ...JSON.parse(body), bodyBytes: body.length });
+      response.writeHead(200, { "content-type": "application/json" }).end('{"status":"Ok"}');
+      return;
+    }
+
+    const route = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+    const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[
+      path.extname(route)
+    ];
+    if (!type || request.method !== "GET") return response.writeHead(404).end();
+    try {
+      let body = await fs.readFile(path.join("dist", route));
+      if (route === "/assets/js/posthog.js") {
+        body = body.toString().replace("https://eu.i.posthog.com", origin);
+      }
+      response.writeHead(200, { "content-type": type }).end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const context = await browser.createBrowserContext();
+  t.after(() => context.close());
+  const page = await context.newPage();
+  page.setDefaultTimeout(7500);
+  page.setDefaultNavigationTimeout(7500);
+  const overviewUrl = origin + overview;
+  await goto(page, overviewUrl);
+  await page.evaluate(
+    key => sessionStorage.setItem(key, String(Date.now() + 60 * 1000)),
+    deadlineKey
+  );
   await goto(page, overviewUrl + "?private=" + privateEmail + "#private-fragment");
   await click(page, accept);
-  const initial = await until(() => {
-    const view = mock.captured("$pageview")[0];
-    return view && mock.responded(view, 200) && view;
-  }, "Overview pageview");
-
-  // Keep the source document open to observe the SDK's pagehide request and response.
-  await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
-  const leave = await until(() => mock.captured("$pageleave")[0], "Pagehide generated pageleave");
-  await until(() => mock.responded(leave, 200), "Mock server received pageleave");
+  const initial = await until(
+    () => events.find(event => event.event === "$pageview"),
+    "Mock server received overview pageview"
+  );
 
   await page.evaluate(() => {
     document.body.dispatchEvent(
@@ -427,17 +464,21 @@ test("pageleave reaches the mock server on pagehide and heatmap survives navigat
     page.click(detailLink),
   ]);
   assert.equal(new URL(page.url()).pathname, detail);
-  const heatmap = await until(
-    () => mock.captured("$$heatmap")[0],
-    "Browser flushed the overview's buffered heatmap on navigation"
+  const leave = await until(
+    () =>
+      events.find(event => event.event === "$pageleave" && event.properties.$pathname === overview),
+    "Mock server received the native overview pageleave"
   );
-  await until(() => mock.responded(heatmap, 200), "Mock server received heatmap");
+  const heatmap = await until(
+    () => events.find(event => event.event === "$$heatmap"),
+    "Mock server received the overview heatmap"
+  );
 
   for (const event of [leave, heatmap]) {
     assert.ok(event.bodyBytes < 64 * 1024);
     assert.equal(event.properties.$current_url, overviewUrl);
     assert.equal(event.properties.$session_id, initial.properties.$session_id);
-    assert.equal(event.properties.environment, "production");
+    assert.equal(event.properties.environment, "test");
   }
   assert.equal(leave.properties.$prev_pageview_pathname, overview);
   assert.ok(Number.isFinite(leave.properties.$prev_pageview_duration));
