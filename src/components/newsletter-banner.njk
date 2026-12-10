@@ -2,7 +2,7 @@
 
 {% macro newsletterBanner(id='newsletter') %}
   <section
-    class="newsletter-banner cta-banner cta-banner--purple my-10"
+    class="newsletter-banner cta-banner cta-banner--aqua"
     aria-labelledby="{{ id }}-title"
   >
     <div class="newsletter-banner__inner container container--xl">
@@ -11,14 +11,6 @@
         <p class="medium">Subscribe to our newsletter and stay up to date about the latest events, workshops, and other news around our work.</p>
         {{ newsletterSignup(id) }}
       </div>
-      <img
-        class="newsletter-banner__image"
-        src="/assets/images/newsletter/newsletter_truck.webp"
-        alt="Mainmatter delivery truck driving along a street"
-        width="1200"
-        height="800"
-        loading="lazy"
-      />
     </div>
   </section>
 {% endmacro %}

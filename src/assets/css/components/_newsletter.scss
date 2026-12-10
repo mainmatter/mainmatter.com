@@ -1,24 +1,20 @@
 @use "../base/breakpoints" as *;
 
-.newsletter-banner__inner {
-  display: grid;
+.newsletter-banner {
+  color: var(--color-black);
+
+  .btn-primary {
+    background-color: var(--color-black);
+    color: var(--color-aqua);
+  }
 }
 
 .newsletter-banner__content {
-  padding: 1.5rem 0;
-  align-self: center;
+  padding: 6rem 0;
 
   p {
     margin: 1rem 0 1.25rem;
   }
-}
-
-.newsletter-banner__image {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  object-fit: cover;
 }
 
 .newsletter-signup {
@@ -87,25 +83,9 @@
   }
 }
 
-@media (min-width: $breakpoint-s) {
-  .newsletter-banner__inner {
-    position: relative;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-  }
-
-  .newsletter-banner__image {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: calc((100% - 2rem) / 3);
-    height: 100%;
-  }
-}
-
 @media (min-width: $breakpoint-l) {
   .newsletter-banner__content {
-    padding: 2rem 0;
+    padding: 8rem 0;
   }
 
   .footer:not(.footer--minimal) .footer__logo {
