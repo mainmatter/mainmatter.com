@@ -55,7 +55,7 @@ window.silktideConsentManager.init({
   text: {
     prompt: {
       description: postHogAvailable
-        ? '<p>We use cookies and similar technologies. Analytics includes Contentsquare and PostHog. <a href="/privacy/">Privacy policy</a>.</p>'
+        ? '<p>We use cookies and similar technologies, including PostHog for analytics. <a href="/privacy/">Privacy policy</a>.</p>'
         : "<p>We use cookies.</p>",
       acceptAllButtonText: "Accept all",
       acceptAllButtonAccessibleLabel: "Accept all cookies",
@@ -74,23 +74,19 @@ window.silktideConsentManager.init({
     },
   },
   consentTypes: [
-    {
-      id: "analytics",
-      label: "Analytics",
-      description: postHogAvailable
-        ? "We use Contentsquare and PostHog to measure visits and interactions across the site."
-        : "Help us understand how visitors use the site.",
-      defaultValue: !postHogAvailable,
-      confirmationId: postHogAvailable ? postHogConsentId : undefined,
-      onAccept: syncPostHogConsent,
-      onReject: syncPostHogConsent,
-      scripts: [
-        {
-          url: "https://t.contentsquare.net/uxa/d631f9850485f.js",
-          load: "async",
-        },
-      ],
-    },
+    ...(postHogAvailable
+      ? [
+          {
+            id: "analytics",
+            label: "Analytics",
+            description: "We use PostHog to measure visits and interactions across the site.",
+            defaultValue: false,
+            confirmationId: postHogConsentId,
+            onAccept: syncPostHogConsent,
+            onReject: syncPostHogConsent,
+          },
+        ]
+      : []),
     {
       id: "marketing",
       label: "Marketing",

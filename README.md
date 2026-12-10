@@ -4,7 +4,7 @@ The source code for [https://mainmatter.com](https://mainmatter.com).
 
 ## PostHog
 
-The site uses EU Cloud project `389130`. Production capture requires a Netlify production build served from `mainmatter.com` and an explicit grant of the updated **Analytics** choice in Silktide. An earlier Contentsquare-only grant does not enable PostHog. Contact conversions count a successful response from the form webhook. Keep Plausible's existing goals separate when comparing conversion counts.
+The site uses EU Cloud project `389130`. Production capture requires a Netlify production build served from `mainmatter.com` and an explicit grant of the updated **Analytics** choice in Silktide. An Analytics grant made before PostHog was introduced does not enable PostHog. Contact conversions count a successful response from the form webhook. Keep Plausible's existing goals separate when comparing conversion counts.
 
 ### Local and preview verification
 
