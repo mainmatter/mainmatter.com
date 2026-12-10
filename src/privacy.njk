@@ -802,7 +802,7 @@ noindex: true
     <p>
       On this website, the controller uses the Silktide Consent Manager to obtain, record, and
       manage user consent for cookies and tracking technologies in accordance with Art. 6(1)(a) GDPR
-      and § 25 TTDSG. The consent tool loads when a user first visits the website and allows the
+      and § 25 TDDDG. The consent tool loads when a user first visits the website and allows the
       user to accept, reject, or configure the use of non-essential cookies and third-party
       services. The user's consent choices are stored so that the website can respect them on
       subsequent visits.
@@ -814,10 +814,8 @@ noindex: true
     </p>
 
     <p>
-      In order to store and recall consent preferences, Silktide sets a cookie on the user's device.
-      This cookie contains no personal data beyond the user's consent choices and the date on which
-      consent was given or last updated. No data is transferred to third countries in connection
-      with the Silktide Consent Manager.
+      The consent manager runs on this website and stores your choices in your browser's first-party
+      local storage so we can apply them on subsequent visits.
     </p>
 
     <p>
@@ -1010,15 +1008,20 @@ noindex: true
     </p>
     <p>
       PostHog stores a random browser identifier and session information in your browser's local
-      storage. We use this information to count visits and understand how visitors move between
-      pages. PostHog processes this data for us in its EU Cloud. See the
+      storage, and a tab identifier in session storage. We use these identifiers to count visits and
+      understand how visitors move between pages. PostHog processes this data for us in its EU
+      Cloud. During ingestion, PostHog uses your IP address for a location lookup and discards the
+      raw IP address. Stored events retain geographic data at country level only. See the
       <a class="policy__link" href="https://posthog.com/privacy">PostHog privacy policy</a> for
       information about the provider.
     </p>
     <p>
       The legal basis is your consent under Art. 6(1)(a) GDPR and § 25(1) TDDDG. You can withdraw
       consent at any time using Cookie settings in the footer and turning off Analytics. Withdrawal
-      stops future collection and removes PostHog tracking storage from your browser.
+      stops collection, cancels pending requests where the browser can still interrupt them, and
+      removes PostHog identifiers and tracking data from your browser. We retain the consent choice
+      in local storage so we can respect it. Withdrawal does not erase analytics data PostHog
+      already received.
     </p>
   </div>
 </div>

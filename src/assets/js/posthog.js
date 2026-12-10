@@ -1,6 +1,7 @@
 import posthog from "posthog-js/no-external";
+import { clearPostHogStorage, postHogStorageName, projectToken } from "./posthog-storage.js";
 
-const projectToken = "phc_yNyZ3byjFbHvqfRmrX4YkAvn2TA7rgRzWvxupnE85jUw";
+const apiHost = "https://eu.i.posthog.com";
 const allowedEvents = new Set([
   "$pageview",
   "$pageleave",
@@ -14,7 +15,6 @@ const allowedEvents = new Set([
   "workshop_filter_changed",
 ]);
 const allowedProperties = [
-  "token",
   "distinct_id",
   "$session_id",
   "$window_id",
@@ -47,7 +47,8 @@ const allowedProperties = [
 ];
 
 export function initPostHog(environment, mayCapture) {
-  let active = false;
+  let transport = null;
+  const storageName = postHogStorageName(environment);
   const path = document.body.dataset.analyticsPath || "/";
   const pageUrl = new URL(path, window.location.origin).href;
   const overview = Boolean(document.querySelector("[data-workshop-catalog]"));
@@ -75,11 +76,12 @@ export function initPostHog(environment, mayCapture) {
       : false;
 
   posthog.init(projectToken, {
-    api_host: "https://eu.i.posthog.com",
+    api_host: apiHost,
     persistence: environment === "production" ? "localStorage" : "sessionStorage",
+    persistence_name: storageName,
     opt_out_capturing_by_default: true,
     opt_out_persistence_by_default: true,
-    consent_persistence_name: `mainmatter.posthog.${environment}`,
+    consent_persistence_name: storageName,
     person_profiles: "never",
     advanced_disable_flags: true,
     disable_external_dependency_loading: true,
@@ -103,7 +105,9 @@ export function initPostHog(environment, mayCapture) {
     get_current_url: () => pageUrl,
     autocapture,
     before_send(event) {
-      if (!event || !mayCapture() || !allowedEvents.has(event.event)) return null;
+      if (!event || !transport || !mayCapture() || !allowedEvents.has(event.event)) {
+        return null;
+      }
 
       const properties = {
         environment,
@@ -121,23 +125,55 @@ export function initPostHog(environment, mayCapture) {
         properties.$heatmap_data = { [pageUrl]: points };
       }
 
-      return { event: event.event, uuid: event.uuid, timestamp: event.timestamp, properties };
+      // Own delivery so withdrawal can abort it and the SDK never queues a retry.
+      // A keepalive fetch gives navigation events time to leave the page.
+      void fetch(`${apiHost}/i/v0/e/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        referrerPolicy: "strict-origin",
+        keepalive: true,
+        signal: transport.signal,
+        body: JSON.stringify({
+          api_key: projectToken,
+          distinct_id: properties.distinct_id,
+          event: event.event,
+          uuid: event.uuid,
+          timestamp: event.timestamp,
+          properties,
+        }),
+      }).catch(() => {});
+      return null;
     },
   });
 
   return {
-    capture: (event, properties, options) => posthog.capture(event, properties, options),
+    capture(event, properties) {
+      if (!transport || !mayCapture()) return false;
+      posthog.capture(event, properties);
+      return true;
+    },
     resume() {
-      if (active) return;
-      posthog.opt_in_capturing({ captureEventName: false });
-      active = true;
+      if (transport) return;
+      transport = new AbortController();
+      try {
+        posthog.opt_in_capturing({ captureEventName: false });
+      } catch (error) {
+        transport.abort();
+        transport = null;
+        throw error;
+      }
     },
     pause() {
-      if (!active) return;
-      active = false;
-      posthog.opt_out_capturing();
-      posthog.reset({ resetDeviceID: true });
-      posthog.clear_opt_in_out_capturing();
+      if (!transport) return;
+      transport.abort();
+      transport = null;
+      try {
+        posthog.opt_out_capturing();
+        posthog.reset({ resetDeviceID: true });
+      } finally {
+        clearPostHogStorage(environment);
+      }
     },
   };
 }

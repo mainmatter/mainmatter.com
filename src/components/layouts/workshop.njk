@@ -381,11 +381,15 @@ layout: "base"
       {{ workshopTicketPanels() }}
     </section>
 
+    {% set trainingContactUrl = "/contact/?service=Training" %}
+    {% if "rust" in tags %}
+      {% set trainingContactUrl = trainingContactUrl + "&source=rust-workshop-detail" %}
+    {% endif %}
     {%
       set moreWorkshops = {
       "title": "Can't find the right workshops for your team?",
       "text": "We are happy to tailor the curriculum to your needs. We can combine multiple workshops, pick and choose modules, as well as develop new content if desired.",
-      "linkUrl": "/contact/?service=Training",
+      "linkUrl": trainingContactUrl,
       "linkText": "Get in touch",
       "class": "workshop-detail__more-workshops-cta"
       }

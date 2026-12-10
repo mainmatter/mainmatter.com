@@ -41,14 +41,8 @@ trackWorkshopClicks();
 
 //Silktide consent manager
 const cookieSettings = document.querySelector("[data-cookie-settings]");
-let openedFromFooter = false;
 window.silktideConsentManager.init({
-  onPreferencesClose() {
-    if (openedFromFooter) {
-      openedFromFooter = false;
-      cookieSettings.focus();
-    }
-  },
+  preferencesFocusFallback: cookieSettings,
   prompt: {
     position: "bottomLeft",
   },
@@ -69,8 +63,7 @@ window.silktideConsentManager.init({
       description: "<p>Choose which cookies you want to accept.</p>",
       saveButtonText: "Save and close",
       saveButtonAccessibleLabel: "Save your cookie preferences",
-      creditLinkText: " ",
-      creditLinkAccessibleLabel: " ",
+      creditLinkText: "",
     },
   },
   consentTypes: [
@@ -115,7 +108,6 @@ if (cookieSettings && postHogAvailable) {
   cookieSettings.hidden = false;
   cookieSettings.addEventListener("click", event => {
     event.preventDefault();
-    openedFromFooter = true;
-    window.silktideConsentManager.getInstance().toggleModal(true);
+    window.silktideConsentManager.getInstance().toggleModal(true, cookieSettings);
   });
 }
