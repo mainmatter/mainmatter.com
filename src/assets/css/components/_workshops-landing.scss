@@ -294,11 +294,20 @@ main:has(> .rust-workshops-page),
 }
 
 .workshop-grid-card__media {
+  --workshop-image-tint: color-mix(in srgb, var(--color-purple) 30%, transparent);
+  --workshop-image-hover: var(--color-purple);
+
   position: relative;
   isolation: isolate;
   grid-row: 1;
   aspect-ratio: 18 / 1;
   overflow: hidden;
+
+  [data-workshop-card][data-level="Beginner"] & {
+    --workshop-image-tint: color-mix(in srgb, var(--color-aqua) 25%, transparent);
+    --workshop-image-hover: var(--color-aqua);
+    --workshop-image-grayscale: 1;
+  }
 
   &::after {
     z-index: 1;
@@ -309,13 +318,14 @@ main:has(> .rust-workshops-page),
     position: absolute;
     inset: 0;
     z-index: 2;
-    background-color: var(--color-purple);
-    transform: scaleX(0);
-    transform-origin: left center;
+    background-color: var(--workshop-image-tint);
+    background-image: linear-gradient(var(--workshop-image-hover), var(--workshop-image-hover));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
     pointer-events: none;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: transform 0.4s ease;
+      transition: background-size 0.4s ease;
     }
   }
 }
@@ -360,7 +370,7 @@ main:has(> .rust-workshops-page),
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(0.75) brightness(1.25);
+  filter: grayscale(var(--workshop-image-grayscale, 0)) contrast(0.75) brightness(1.25);
 }
 
 .workshop-grid-card,
@@ -392,7 +402,7 @@ main:has(> .rust-workshops-page),
 
   &:is(:hover, :has(.workshop-grid-card__details-link:focus-visible))
     > .workshop-grid-card__media::before {
-    transform: scaleX(1);
+    background-size: 100% 100%;
   }
 
   &:has(.workshop-grid-card__details-link:focus-visible) {
@@ -423,11 +433,6 @@ main:has(> .rust-workshops-page),
   font-size: 0.6875rem;
   font-weight: 500;
   text-transform: uppercase;
-
-  [data-workshop-card][data-level="Advanced"] & {
-    background-color: var(--color-purple);
-    color: var(--color-white);
-  }
 }
 
 .workshop-grid-card__duration {
