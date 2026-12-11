@@ -10,9 +10,14 @@
     {% set ticketPrice = dates[0].price %}
   {% endif %}
 
-  <article class="workshop-card">
+  <article
+    class="workshop-card"
+    data-workshop-analytics="{{ workshop.fileSlug }}"
+    data-workshop-category="{{ data.tags | first }}"
+  >
     <a
       class="workshop-card__overlay-link"
+      data-workshop-detail-link="overview_card"
       href="/training/{{ workshop.fileSlug }}/"
       aria-label="Learn more about {{ data.title }}"
       tabindex="-1"
@@ -95,7 +100,11 @@
                 {% set workshopEndDate = date.endDate or date.end %}
                 <li>
                   {% if date.url %}
-                    <a class="workshop-card__date" href="{{ date.url }}">
+                    <a
+                      class="workshop-card__date"
+                      href="{{ date.url }}"
+                      data-workshop-ticket="{{ workshopDate }}"
+                    >
                       <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
                       {% include 'svg/arrow.njk' %}
                     </a>
@@ -112,7 +121,11 @@
         </details>
       {% endif %}
 
-      <a class="workshop-card__link" href="/training/{{ workshop.fileSlug }}/">
+      <a
+        class="workshop-card__link"
+        href="/training/{{ workshop.fileSlug }}/"
+        data-workshop-detail-link="overview_card_cta"
+      >
         <span>Learn more and book this workshop</span>
         {% include 'svg/arrow.njk' %}
       </a>
@@ -144,7 +157,11 @@
               {% set workshopEndDate = date.endDate or date.end %}
               <li>
                 {% if date.url %}
-                  <a class="workshop-card__date" href="{{ date.url }}">
+                  <a
+                    class="workshop-card__date"
+                    href="{{ date.url }}"
+                    data-workshop-ticket="{{ workshopDate }}"
+                  >
                     <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
                     {% include 'svg/arrow.njk' %}
                   </a>
@@ -171,7 +188,11 @@
   {% set dates = data.upcomingDates %}
   {% set hasTickets = dates and dates.length %}
   {% set titleId = "workshop-card-title-" + workshop.fileSlug %}
-  <article class="workshop-grid-card">
+  <article
+    class="workshop-grid-card"
+    data-workshop-analytics="{{ workshop.fileSlug }}"
+    data-workshop-category="{{ data.tags | first }}"
+  >
     <a
       class="workshop-grid-card__details-link"
       href="{{ workshopUrl }}"

@@ -6,12 +6,7 @@ import "./workshop-filters.js";
 import { ContactForm } from "./contact-form";
 import { LogoList } from "./logo-list";
 import bindSelectDropdowns from "./select";
-import {
-  postHogAvailable,
-  postHogConsentId,
-  syncPostHogConsent,
-  trackWorkshopClicks,
-} from "./workshop-analytics.js";
+import { postHogAvailable, postHogConsentId, syncPostHogConsent } from "./posthog.js";
 import "./utils/silktide-consent-manager.js";
 
 /* global dataLayer */
@@ -37,7 +32,6 @@ const logoList = document.getElementById("logo-list");
 if (logoList) new LogoList(logoList);
 
 bindSelectDropdowns();
-trackWorkshopClicks();
 
 //Silktide consent manager
 const cookieSettings = document.querySelector("[data-cookie-settings]");
@@ -70,11 +64,10 @@ window.silktideConsentManager.init({
     ...(postHogAvailable
       ? [
           {
-            id: "analytics",
+            id: postHogConsentId,
             label: "Analytics",
             description: "We use PostHog to measure visits and interactions across the site.",
             defaultValue: false,
-            confirmationId: postHogConsentId,
             onAccept: syncPostHogConsent,
             onReject: syncPostHogConsent,
           },

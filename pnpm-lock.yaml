@@ -120,9 +120,6 @@ importers:
       prettier-plugin-jinja-template:
         specifier: ^2.1.0
         version: 2.1.0(prettier@3.4.2)
-      puppeteer-core:
-        specifier: 22.15.0
-        version: 22.15.0
       replace-in-file:
         specifier: ^7.2.0
         version: 7.2.0

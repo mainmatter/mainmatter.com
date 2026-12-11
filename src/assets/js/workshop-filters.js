@@ -1,4 +1,4 @@
-import { captureWorkshopEvent } from "./workshop-analytics.js";
+import { captureWorkshopEvent } from "./posthog.js";
 
 const filterSlug = value => value.toLowerCase().replaceAll(" ", "-");
 
@@ -15,7 +15,7 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const ticketsCheckbox = filters.querySelector("[data-workshop-tickets-only]");
   const filterNames = new Map([
     [levelSelect, "level"],
-    ...Array.from(filters.querySelectorAll("[data-workshop-topic]"), input => [input, "topic"]),
+    ...topicInputs.map(input => [input, "topic"]),
     [ticketsCheckbox, "ticket_availability"],
   ]);
   const count = filters.querySelector("[data-workshop-count]");
@@ -89,14 +89,10 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     count.textContent = `${visibleCount} ${visibleCount === 1 ? "workshop" : "workshops"}`;
     empty.hidden = visibleCount !== 0;
     if (changedFilter) {
-      const activeTopicSlugs = Array.from(
-        filters.querySelectorAll("select[data-workshop-topic], input[data-workshop-topic]:checked"),
-        control => filterSlug(control.value)
-      ).filter(Boolean);
       captureWorkshopEvent("workshop_filter_changed", {
         filter: changedFilter,
         level: filterSlug(level) || "all",
-        topic: activeTopicSlugs.join(",") || "all",
+        topic: activeTopics.map(filterSlug).join(",") || "all",
         tickets_only: individualsOnly,
         result_count: visibleCount,
       });

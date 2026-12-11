@@ -185,7 +185,7 @@ eleventyImport:
       <ul class="rust-workshop-catalog__grid" id="rust-workshop-grid" role="list">
         {% for workshop in rustWorkshops %}
           <li
-            data-workshop-card="{{ workshop.fileSlug }}"
+            data-workshop-card
             data-level="{{ workshop.data.level }}"
             data-topic="{{ workshop.data.catalogTopic }}"
           >
@@ -203,7 +203,7 @@ eleventyImport:
     "class": "service-cta--blog rust-workshops-team-banner",
     "title": "Can't find the right workshop for your team?",
     "text": "We are happy to tailor the curriculum to your needs. We can combine multiple workshops, pick and choose modules, as well as develop new content if desired.",
-    "linkUrl": "/contact/?service=Training&source=rust-workshops",
+    "linkUrl": "/contact/?service=Training",
     "linkText": "Get in touch"
     }
   %}
