@@ -2,7 +2,7 @@
 
 Mainmatter uses PostHog EU Cloud project `389130`. Analytics runs on `mainmatter.com` after Analytics consent. Visitors can change their choice in **Cookie settings**.
 
-- Track pageviews, scroll depth, and heatmaps on workshop listings.
+- Track pageviews and scroll depth across the site. Heatmaps cover workshop listings.
 - Track workshop detail clicks, filter changes, confirmed enquiries, and Ticket Tailor checkout clicks.
 - Filter reports by `environment = production`. Use `workshop_category` and `workshop_slug` to group workshop events.
 - Keep session recordings disabled. PostHog retains country-level geography.

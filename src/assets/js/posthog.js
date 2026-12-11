@@ -26,6 +26,7 @@ export function syncPostHogConsent() {
         const { default: posthog } = await import(sdkUrl.href);
         if (!analyticsAllowed()) return;
 
+        const pageUrl = window.location.origin + window.location.pathname;
         sdk =
           sdk ||
           posthog.init("phc_yNyZ3byjFbHvqfRmrX4YkAvn2TA7rgRzWvxupnE85jUw", {
@@ -41,7 +42,6 @@ export function syncPostHogConsent() {
             capture_dead_clicks: false,
             autocapture: false,
             capture_pageview: true,
-            capture_pageleave: true,
             capture_heatmaps: Boolean(document.querySelector("article[data-workshop-analytics]")),
             save_campaign_params: false,
             save_referrer: false,
@@ -52,7 +52,6 @@ export function syncPostHogConsent() {
               if (!event || !analyticsAllowed()) return null;
 
               const { properties } = event;
-              const pageUrl = window.location.origin + document.body.dataset.analyticsPath;
               properties.environment = "production";
               properties.$current_url = pageUrl;
               // Session attribution is populated even with save_referrer disabled.
@@ -102,6 +101,7 @@ function trackWorkshopLink(event) {
   if (!workshop) return;
 
   const properties = workshopProperties(workshop);
+  const options = { transport: "sendBeacon", send_instantly: true };
   if (link.hasAttribute("data-workshop-ticket")) {
     captureWorkshopEvent(
       "workshop_ticket_checkout_clicked",
@@ -110,13 +110,13 @@ function trackWorkshopLink(event) {
         placement: workshop.matches("article") ? "overview_card" : "detail_tickets",
         occurrence_start: link.dataset.workshopTicket,
       },
-      { send_instantly: true }
+      options
     );
   } else {
     captureWorkshopEvent(
       "workshop_detail_clicked",
       { ...properties, placement: link.dataset.workshopDetailLink },
-      { send_instantly: true }
+      options
     );
   }
 }

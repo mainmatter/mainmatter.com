@@ -1341,13 +1341,7 @@ class SilktideConsentManager {
       const rejectAllButton = this.preferences.querySelector(".stcm-modal-reject-all");
 
       // Close button - only closes modal, doesn't save or fire events
-      closeButton?.addEventListener("click", () => {
-        this.toggleModal(false);
-        this.hideBackdrop();
-
-        // If user hasn't made initial choice, show prompt again next time
-        // Otherwise, just close without doing anything
-      });
+      closeButton?.addEventListener("click", () => this.toggleModal(false));
 
       // Save button - reads checkbox states and batch updates
       saveButton?.addEventListener("click", () => {
@@ -1367,11 +1361,8 @@ class SilktideConsentManager {
         // Use batch update to set all consents at once (only fires if changes detected)
         this.batchUpdateConsents(consentStates);
 
-        // Close modal and show icon
         this.removeBanner();
         this.toggleModal(false);
-        this.hideBackdrop();
-        this.showCookieIcon();
       });
 
       // Reject All button - sets required to true, all others to false, then batch updates
@@ -1401,11 +1392,8 @@ class SilktideConsentManager {
         // Use batch update to set all consents at once
         this.batchUpdateConsents(consentStates);
 
-        // Close modal and show icon
         this.removeBanner();
         this.toggleModal(false);
-        this.hideBackdrop();
-        this.showCookieIcon();
       });
 
       // Preferences Focus Trap

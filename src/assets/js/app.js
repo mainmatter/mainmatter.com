@@ -97,7 +97,7 @@ window.silktideConsentManager.init({
   ],
 });
 
-if (cookieSettings && postHogAvailable) {
+if (cookieSettings) {
   cookieSettings.hidden = false;
   cookieSettings.addEventListener("click", event => {
     event.preventDefault();
