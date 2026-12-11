@@ -6,6 +6,7 @@ import "./workshop-filters.js";
 import { ContactForm } from "./contact-form";
 import { LogoList } from "./logo-list";
 import bindSelectDropdowns from "./select";
+import { postHogAvailable, postHogConsentId, syncPostHogConsent } from "./posthog.js";
 import "./utils/silktide-consent-manager.js";
 
 /* global dataLayer */
@@ -33,13 +34,17 @@ if (logoList) new LogoList(logoList);
 bindSelectDropdowns();
 
 //Silktide consent manager
+const cookieSettings = document.querySelector("[data-cookie-settings]");
 window.silktideConsentManager.init({
+  preferencesFocusFallback: cookieSettings,
   prompt: {
     position: "bottomLeft",
   },
   text: {
     prompt: {
-      description: "<p>We use cookies.</p>",
+      description: postHogAvailable
+        ? '<p>We use cookies and similar technologies, including PostHog for analytics. <a href="/privacy/">Privacy policy</a>.</p>'
+        : "<p>We use cookies.</p>",
       acceptAllButtonText: "Accept all",
       acceptAllButtonAccessibleLabel: "Accept all cookies",
       rejectNonEssentialButtonText: "Reject non-essential",
@@ -52,23 +57,22 @@ window.silktideConsentManager.init({
       description: "<p>Choose which cookies you want to accept.</p>",
       saveButtonText: "Save and close",
       saveButtonAccessibleLabel: "Save your cookie preferences",
-      creditLinkText: " ",
-      creditLinkAccessibleLabel: " ",
+      creditLinkText: "",
     },
   },
   consentTypes: [
-    {
-      id: "analytics",
-      label: "Analytics",
-      description: "Help us understand how visitors use the site.",
-      defaultValue: true,
-      scripts: [
-        {
-          url: "https://t.contentsquare.net/uxa/d631f9850485f.js",
-          load: "async",
-        },
-      ],
-    },
+    ...(postHogAvailable
+      ? [
+          {
+            id: postHogConsentId,
+            label: "Analytics",
+            description: "We use PostHog to measure visits and interactions across the site.",
+            defaultValue: false,
+            onAccept: syncPostHogConsent,
+            onReject: syncPostHogConsent,
+          },
+        ]
+      : []),
     {
       id: "marketing",
       label: "Marketing",
@@ -92,3 +96,11 @@ window.silktideConsentManager.init({
     },
   ],
 });
+
+if (cookieSettings) {
+  cookieSettings.hidden = false;
+  cookieSettings.addEventListener("click", event => {
+    event.preventDefault();
+    window.silktideConsentManager.getInstance().toggleModal(true, cookieSettings);
+  });
+}

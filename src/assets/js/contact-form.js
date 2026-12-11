@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/browser";
+import { captureWorkshopEvent, workshopProperties } from "./posthog.js";
 
 export class ContactForm {
   constructor(element) {
@@ -109,6 +110,9 @@ export class ContactForm {
     let { response, error } = await request;
     if (response?.ok) {
       this.updateFormState("success", "Message sent successfully.");
+      if (this.form.hasAttribute("data-workshop-analytics")) {
+        captureWorkshopEvent("workshop_contact_succeeded", workshopProperties(this.form));
+      }
     } else {
       handleError(new Error(`Failed to deliver message via contact form!`));
     }
