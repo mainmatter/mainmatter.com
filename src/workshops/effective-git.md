@@ -1,7 +1,7 @@
 ---
 title: "Effective Git"
 tags: "git"
-format: "Workshop: 1 day"
+format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: 1-day workshop – Git is at the center of modern pull request-based development workflows. Mastering it makes teams more productive and developers' jobs more enjoyable.
 introduction: <p>Git is at the center of modern pull request-based development workflows. Mastering it makes teams more productive and developers' jobs more enjoyable.</p><p>The goal of the workshop is to provide just enough detail for practical daily use without getting too academic or deep in the weeds. We focus on real challenges developers face when working with Git, arming them with an understanding of the foundational concepts along with practical guidance for overcoming those challenges.</p>
@@ -10,7 +10,7 @@ hero:
   image: "/assets/images/workshops/effective-git/effective-git-workshop-hero.jpg"
   imageAlt: "Screenshot of an example Git project"
 og:
-  image: /assets/images/workshops/effective-git/og-image.jpg
+  image: /assets/images/workshops/effective-git/og-image.webp
 topics:
   - title: Delivery pipelines
     text: >
@@ -43,22 +43,12 @@ topics:
 
 
 leads:
-  - name: Chris Manson
-    title: Senior Engineering Consultant
-    handle: real_ate
-    authorHandle: real_ate
-    image: /assets/images/authors/real_ate.jpg
+  - handle: real_ate
     bio: >
       Chris has had a long history with version control systems, with his very first Open Source experience being involved in the transition of the massive KDE codebase from CVS to Git. These days Chris is deeply involved in the JAM Stack movement, giving him a new outlet for his love for Git.
 
 
-  - name: Marco Otte-Witte
-    title: Founder and Managing Director at Mainmatter
-    handle: marcoow
-    authorHandle: marcoow
-    image: /assets/images/authors/marcoow.jpg
-    bio: >
-      Marco has been working in tech with startups and enterprises for 2 decades. He's helped companies bring relevant products to market in various industries – among them Blackberry, Generali and Experteer.
+  - handle: marcoow
 ---
 
 <!--break-->

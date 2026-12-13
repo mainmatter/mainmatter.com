@@ -1,6 +1,6 @@
 ---
 layout: "base"
-title: "Team Up With Us for Better Tech!"
+title: "Team up with us for better tech!"
 description: "We transform bold ideas into shipped products, sharing our skills and expertise with our clients as teammates."
 og:
   image: "/assets/images/clutch/og-image.jpg"
@@ -13,12 +13,13 @@ og:
 {% from "image-banner-with-text.njk" import imageBannerWithText %}
 {% from "cta-banner.njk" import ctaBanner %}
 {% from "image-aspect-ratio.njk" import imageAspectRatio %}
+{% from "global/default-newsletter-cta.njk" import defaultNewsletterCta %}
 {% from "quote.njk" import quote %}
 {% from "tech-cards.njk" import techCards %}
 {% from "btn-secondary.njk" import btnSecondary %}
 {%
   set 'content' = {
-  "title": "Team Up With Us for Better Tech!",
+  "title": "Team up with us for better tech!",
   "text": "We know the skills, practices and code that goes into winning product development. Our team of experts is ready to roll up their sleeves to help you tackle your toughest tech challenges so you can focus on your main matter.",
   "image": "/assets/images/hero/home.jpg",
   "alt": "Balloons flying over the sky",
@@ -110,35 +111,35 @@ og:
   set 'tech_1' = {
   "title": "Rust is a competitive advantage",
   "logo": "rust",
-  "link": "rust-consulting"
+  "link": "/rust-consulting/"
   }
 %}
 {%
   set 'tech_2' = {
   "title": "Svelte is the future of frontend development",
   "logo": "svelte",
-  "link": "svelte-consulting"
+  "link": "/svelte-consulting/"
   }
 %}
 {%
   set 'tech_3' = {
   "title": "Elixir and Phoenix: The best of all worlds",
   "logo": "elixir",
-  "link": "expertise/elixir-phoenix"
+  "link": "/expertise/elixir-phoenix/"
   }
 %}
 {%
   set 'tech_4' = {
   "title": "We're veteran Ruby and Ruby on Rails experts",
   "logo": "ruby",
-  "link": "ruby-rails-consulting"
+  "link": "/ruby-rails-consulting/"
   }
 %}
 {%
   set 'tech_5' = {
   "title": "Ember is our expertise",
   "logo": "ember",
-  "link": "ember-consulting"
+  "link": "/ember-consulting/"
   }
 %}
 {% set technologies = [tech_1, tech_2, tech_3, tech_4, tech_5] %}
@@ -211,7 +212,8 @@ og:
   {{ imageAspectRatio(imageData, "32/13", "35/19") }}
 </section>
 
-{% include "global/default-newsletter-cta.njk" %}
+{{ defaultNewsletterCta() }}
+
 {%
   set 'content' = {
   "title": "Team up with us for better tech!",

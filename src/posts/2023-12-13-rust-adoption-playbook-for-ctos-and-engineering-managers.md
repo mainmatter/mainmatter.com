@@ -11,7 +11,7 @@ tagline: |
   </p>
 
 og:
-  image: /assets/images/posts/2023-12-13-adopting-rust/og-image.png
+  image: /assets/images/posts/2023-12-13-adopting-rust/og-image.webp
 image: "/assets/images/posts/2023-12-13-adopting-rust/header.png"
 imageAlt: "The Rust logo on top of a street map"
 ---
@@ -103,7 +103,7 @@ If you have a large team, you can bring in a trainer to run a dedicated workshop
 
 Interactivity is the key here: you want to make sure that your team has the opportunity to ask questions to an experienced Rust mentor to speed up the learning process and avoid common pitfalls.
 
-To get a sense of what kind of topics a Rust workshop could cover, you can check out the [Rust workshops](/services/workshops/rust/) that we offer here at Mainmatter.
+To get a sense of what kind of topics a Rust workshop could cover, you can check out the [Rust workshops](/training/rust/) that we offer here at Mainmatter.
 
 #### Team reinforcement
 

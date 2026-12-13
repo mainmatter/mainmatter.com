@@ -1,16 +1,26 @@
 ---
-title: "Svelte 5 & Runes"
-tags: "svelte"
-format: "Workshop: 1 day"
-subtext: "Bookable for teams – on-site or remote"
-description: This 1-day workshop is an introduction to Svelte 5's new concepts, as well as a hands-on guide to migrating from old patterns to Svelte 5 and runes.
-introduction: "<p>Svelte 5 is a major step forward from version 4 and simplifies how Svelte applications are written. Concepts like snippets and runes, Svelte 5's new set of primitives for controlling reactivity, will replace a number of current concepts that will no longer by required with runes. Yet, as these concept are newly introduced, developers need to learn and them before they can leverage them. This workshop serves as an introduction to Svelte 5's new concepts, as well as a hands-on guide to migrating from old patterns to Svelte 5 and runes.</p>"
+title: Svelte 5 & runes
+tags: svelte
+format: 1 day
+subtext: Bookable for teams – on-site or remote
+description: >-
+  This 1-day workshop is an introduction to Svelte 5's new concepts, as well as a hands-on guide to migrating from old patterns to Svelte 5 and runes.
+
+
+introduction: >-
+  <p>Svelte 5 is a major step forward from version 4 and simplifies how Svelte applications are written. Concepts like snippets and runes, Svelte 5's new set of primitives for controlling reactivity, will replace a number of current concepts that will no longer by required with runes. Yet, as these concept are newly introduced, developers need to learn and them before they can leverage them. This workshop serves as an introduction to Svelte 5's new concepts, as well as a hands-on guide to migrating from old patterns to Svelte 5 and runes.</p>
+
+
+ticket_tailor_event_series_id: es_2302518
 hero:
   color: purple
-  image: "/assets/images/workshops/svelte-5-runes/runes.jpg"
-  imageAlt: "A bunch of white stones with yellow runes written on them lying on a grey surface"
+  image: /assets/images/workshops/svelte-5-runes/runes.jpg
+  imageAlt: >-
+    A bunch of white stones with yellow runes written on them lying on a grey surface
+
+
 og:
-  image: /assets/images/workshops/svelte-5-runes/og-image.jpg
+  image: /assets/images/workshops/svelte-5-runes/og-image.webp
 topics:
   - title: From Svelte 4 to 5
     text: >
@@ -42,23 +52,17 @@ topics:
       Once we covered runes, we'll briefly look into JavaScript's upcoming <a href="https://github.com/tc39/proposal-signals">signals primitive</a> which runes are based on. We'll cover the fundamentals of signals and how they might eventually establish a cross-framework reactivity primitive.
 
 
-  - title: From Slots to Snippets
+  - title: From slots to snippets
     text: >
       Snippets are a new concept in Svelte 5 that replace slots which are less powerful and flexible. We'll look into how snippets work, what new patterns they enable, and how to migrate from slots to snippets.
 
 
-  - title: Automating the Migration
+  - title: Automating the migration
     text: >
       At least parts of the migration from Svelte 4 to 5 can be automated. We'll look into how that works, what to be aware of, and how to resolve situations where automatic migration fails.
 
 
-leads:
-  - name: Paolo Ricciuti
-    title: Senior Frontend Engineer
-    handle: paoloricciuti
-    image: /assets/images/authors/paoloricciuti.jpg
-    bio: >
-      Paolo is a huge nerd and Svelte maintainer. He's also one of the creators of <a href="https://sveltelab.dev">sveltelab.dev</a> - a REPL for SvelteKit.
+upcomingDates: []
 ---
 
 <!--break-->

@@ -1,0 +1,86 @@
+---
+permalink: /llms.txt
+layout: null
+eleventyExcludeFromCollections: true
+---
+# Mainmatter
+
+Mainmatter is a software engineering consultancy specializing primarily in Rust consulting, C-to-Rust migrations, Rust training for engineering teams, as well as consulting services for Ember.js and Svelte.
+
+## Core Services
+
+### Rust Consulting
+
+Mainmatter embeds expert Rust engineers into client teams to accelerate delivery and minimize execution risk. Services include codebase and architecture reviews, Rust team augmentation, as well as custom development.
+
+### C-to-Rust Migration
+
+Mainmatter specializes in incrementally migrating C and C++ codebases to Rust, improving memory safety, reliability, and maintainability without disrupting day-to-day operations. Mainmatter migrated the Redis Query Engine from C to Rust.
+
+### Rust training and workshops
+
+Mainmatter offers hands-on Rust training for engineering teams and individual developers. Mainmatter created "100 Exercises to Learn Rust" ([rust-exercises.com](http://rust-exercises.com/)), a widely used open source Rust learning resource.
+
+### AI Training and Workshops
+
+We offer hands-on workshops that teach teams how to build AI-enabled products and adopt agentic engineering.
+
+### Frontend Engineering Consulting
+
+Mainmatter's experts join frontend teams to remove bottlenecks, improve delivery pipelines, and adopt AI sustainably, whatever technology they use. Through mentoring, pair-programming, and reviews, Mainmatter helps teams build the practices, tooling, and automation for lasting productivity gains.
+
+### Ember.js Consulting
+
+Mainmatter is a leading Ember.js consultancy, helping teams with upgrades,
+modernizations, Vite migrations, and multi-framework architectures.
+
+### Svelte Consulting
+
+Mainmatter offers Svelte 5 migrations, training, and team
+reinforcement for Svelte and SvelteKit projects.
+
+## Credentials
+
+### Rust
+
+{% set rustTeamBio %}{% include 'content/rust-team-bio.njk' %}{% endset %}
+- {{ rustTeamBio | striptags | trim }}
+- Creators of "100 Exercises to Learn Rust" ([rust-exercises.com](http://rust-exercises.com/))
+- Organizers of EuroRust, Europe's Rust conference ([eurorust.eu](http://eurorust.eu/))
+- Members of the Rust Foundation
+- Accredited Rust Foundation Trusted Training (RFTT) program training provider
+- Authors of the C to Rust Migration Book ([mainmatter.com/c-to-rust-migration-book/](https://mainmatter.com/c-to-rust-migration-book/))
+- Contributors to [crates.io](http://crates.io/)
+- Migrated the Redis Query Engine from C to Rust
+
+### Ember.js
+
+- Team led by Chris Manson, member of the Ember.js Framework Core Team
+- Sponsors of the Ember.js project
+- Co-organizers of [EmberFest](https://emberfest.eu)
+- Company behind the [Ember Initiative](https://mainmatter.com/ember-initiative/) that brought Ember to Vite
+- Authors of ember-simple-auth, ember-test-selectors, qunit-dom
+
+### Svelte
+
+- Team led by Paolo Ricciuti, Svelte core team member, author of SvelteLab
+- Company behind the [Svelte Custom Renderers Initiative](https://svelte-custom-renderers.com)
+- Co-organizers of [Svelte Summit](https://www.sveltesummit.com)
+
+## Key Pages
+
+[Rust Consulting](https://mainmatter.com/rust-consulting/)
+[C-to-Rust Migration](https://mainmatter.com/rust/c-to-rust-migrations/)
+[C to Rust Migration Book](https://mainmatter.com/c-to-rust-migration-book/)
+[Consulting for AI-accelerated frontend teams](https://mainmatter.com/services/ai-accelerated-frontend-engineering/)
+[Ember.js Consulting](https://mainmatter.com/ember-consulting/)
+[Svelte Consulting](https://mainmatter.com/svelte-consulting/)
+[Workshops](https://mainmatter.com/training/)
+[Case Studies](https://mainmatter.com/work/)
+[Contact](https://mainmatter.com/contact/)
+
+## Training catalog
+
+{% for workshop in collections.workshops -%}
+[{{workshop.data.title | safe}}](https://mainmatter.com/training/{{workshop.fileSlug}})
+{% endfor %}

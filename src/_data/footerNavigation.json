@@ -20,8 +20,12 @@
           "link": "/services/strategic-advice/"
         },
         {
-          "text": "Workshops",
-          "link": "/services/workshops/"
+          "text": "Ship at AI speed",
+          "link": "/services/ai-accelerated-frontend-engineering/"
+        },
+        {
+          "text": "Training and workshops",
+          "link": "/training/"
         }
       ]
     },
@@ -71,6 +75,10 @@
         {
           "text": "Gravity",
           "link": "/cases/gravity/"
+        },
+        {
+          "text": "Whirlwind",
+          "link": "/cases/whirlwind/"
         }
       ]
     },
@@ -119,7 +127,7 @@
           "link": "/events/"
         },
         {
-          "text": "Open Source",
+          "text": "Open source",
           "link": "/this-week-in-open-source/"
         }
       ]

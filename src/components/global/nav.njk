@@ -1,138 +1,155 @@
-{% from "social-list.njk" import socialList %}
 {% from "btn-primary.njk" import btnPrimary %}
 {% set navPages = collections.all | eleventyNavigation %}
+{% set otherTechnologyUrls = ['/ember-consulting/', '/svelte-consulting/'] %}
 
-{% if page.url == '/services/workshops/rust/' or page.url == '/playbook/' %}
+{% if page.url == '/playbook/' %}
   {% set ctaColor = 'purple' %}
 {% else %}
   {% set ctaColor = 'aqua' %}
 {% endif %}
 
-<nav class="nav nav--accent-{{ ctaColor }}" id="nav">
+<nav class="nav" id="nav">
   <div class="nav__wrapper container container--xl">
-    <div class="nav__logo">
-      {% if page.url == '/' %}
-        <h1 class="nav__brand">
-          {% include 'svg/logo.njk' %}
-          <span class="screenreader">Mainmatter</span>
-        </h1>
-      {% else %}
-        <a class="nav__brand" href="/">
-          {% include 'svg/logo.njk' %}
-          <span class="screenreader">Mainmatter</span>
-        </a>
-      {% endif %}
-    </div>
-    <ul class="nav__list" role="list">
-      <li class="nav__item">
-        <details class="nav-submenu" data-has-submenu>
-          <summary class="nav-submenu__toggle nav__link" data-menu-toggle>
-            <span
-              class="nav__link-text {% if page.url and '/services/' in page.url %}nav__link-text--active{% endif %}"
-              >Services</span
-            >
-            <span class="nav__link-arrow">{% include 'svg/arrow.njk' %}</span>
-          </summary>
-          <div
-            class="nav-submenu__menu"
-            data-modal
-            data-modal-desktop
-            aria-label="Services submenu"
-          >
-            <div class="nav-submenu__menu-inner">
-              <button class="nav-submenu__menu-close no-js-hidden" data-menu-close>
-                {% include 'svg/close.njk' %}
-                <span class="screenreader">Close Services submenu</span>
-              </button>
-              <div class="nav-submenu__list">
-                <li class="nav-submenu__list-item mb-2">
-                  <a href="/services/team-reinforcement/" class="nav-submenu__link">
-                    <div class="nav-submenu__link-wrap">
-                      {% include 'svg/arrow.njk' %}
-                      <h2 class="h4 nav-submenu__link-text">Team reinforcement</h2>
-                    </div>
-                    <p class="nav-submenu__link-description">
-                      Accelerate delivery and overcome challenges
-                    </p>
-                  </a>
-                </li>
-                <li class="nav-submenu__list-item mb-2">
-                  <a href="/services/launch-your-idea/" class="nav-submenu__link">
-                    <div class="nav-submenu__link-wrap">
-                      {% include 'svg/arrow.njk' %}
-                      <h2 class="h4 nav-submenu__link-text">Launch your idea</h2>
-                    </div>
-                    <p class="nav-submenu__link-description">From Concept to MVP</p>
-                  </a>
-                </li>
-                <li class="nav-submenu__list-item mb-2">
-                  <a href="/services/tech-modernization/" class="nav-submenu__link">
-                    <div class="nav-submenu__link-wrap">
-                      {% include 'svg/arrow.njk' %}
-                      <h2 class="h4 nav-submenu__link-text">Modernize your tech stack</h2>
-                    </div>
-                    <p class="nav-submenu__link-description">Upgrades instead of rewrites</p>
-                  </a>
-                </li>
-                <li class="nav-submenu__list-item mb-2">
-                  <a href="/services/strategic-advice/" class="nav-submenu__link">
-                    <div class="nav-submenu__link-wrap">
-                      {% include 'svg/arrow.njk' %}
-                      <h2 class="h4 nav-submenu__link-text">Get strategic advice</h2>
-                    </div>
-                    <p class="nav-submenu__link-description">
-                      Assessments, transformation and scaling
-                    </p>
-                  </a>
-                </li>
-                <li class="nav-submenu__list-item">
-                  <a href="/services/workshops/" class="nav-submenu__link">
-                    <div class="nav-submenu__link-wrap">
-                      {% include 'svg/arrow.njk' %}
-                      <h2 class="h4 nav-submenu__link-text">Tailored Workshops</h2>
-                    </div>
-                  </a>
-                </li>
-              </div>
-            </div>
-          </div>
-        </details>
-      </li>
+    <a href="/" class="nav__logo">
+      {% include 'svg/logo.njk' %}
+      <span class="screenreader">Mainmatter</span>
+    </a>
 
-      {%- for entry in navPages -%}
-        <li class="nav__item" {% if entry.children.length > 0 %}data-has-modal{% endif %}>
+    <button type="button" popovertarget="nav-menu" popovertargetaction="show" class="nav-button">
+      {% include 'svg/menu.njk' %}
+      <span class="screenreader">Open menu</span>
+    </button>
+
+    <div id="nav-menu" popover>
+      <button type="button" popovertarget="nav-menu" popovertargetaction="hide" class="nav-button">
+        {% include 'svg/close.njk' %}
+        <span class="screenreader">Close menu</span>
+      </button>
+
+      {% macro navListItem(entry) -%}
+        <li class="nav__item">
           {% if entry.url == '/work/' %}
             {% set parentChildCompare = '/cases/' %}
           {% else %}
             {% set parentChildCompare = entry.url %}
           {% endif %}
           <a
-            class="nav__link nav__link-text {% if entry.url == page.url or (page.url and parentChildCompare in page.url) %}nav__link-text--active{% endif %}"
+            href="{{ entry.url }}"
+            class="nav__link-text {% if entry.url == page.url or (page.url and parentChildCompare in page.url) %}nav__link-text--active{% endif %}"
             {% if entry.url == page.url %}aria-current="page"{% endif %}
-            href="{{ entry.url | url }}"
           >
-            {{ entry.title }}
+            {% if entry.icon %}{% include entry.icon %}{% endif %}
+            <span>{{ entry.title }}</span>
           </a>
         </li>
-      {%- endfor -%}
-    </ul>
+      {%- endmacro %}
 
-    <div class="nav__aside">
-      {%
-        set link = {
+      {% macro learningMaterialsNavItem() -%}
+        <li class="nav__item nav__item--nested">
+          <details class="nav__nested" data-accordion>
+            <summary class="nav__nested-summary">
+              <span>Learning material</span>
+              {% include 'svg/caret.njk' %}
+            </summary>
+            <ul class="nav__nested-list" data-accordion-content>
+              <li>
+                <a
+                  href="/c-to-rust-migration-book/"
+                  class="nav__link-text {% if page.url == '/c-to-rust-migration-book/' %}nav__link-text--active{% endif %}"
+                  target="_blank"
+                  rel="noopener"
+                  {% if page.url == '/c-to-rust-migration-book/' %}aria-current="page"{% endif %}
+                >
+                  <span>C to Rust Migration Book</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://rust-exercises.com/" class="nav__link-text">
+                  <span>Rust exercises</span>
+                </a>
+              </li>
+            </ul>
+          </details>
+        </li>
+      {%- endmacro %}
+
+      <ul class="nav__list nav__list--pinned">
+        {%- for entry in navPages -%}
+          {%- if entry.pinned -%}
+            {% if entry.key == 'rust' %}
+              <li class="nav__item">
+                <button
+                  type="button"
+                  popovertarget="nav-rust"
+                  class="nav-button nav__expandable {% if page.url == '/rust-consulting/' or page.url == '/rust/c-to-rust-migrations/' or page.url == '/training/rust/' %}nav__link-text--active{% endif %}"
+                >
+                  <span>Rust</span>
+                  {% include 'svg/caret.njk' %}
+                </button>
+                <div id="nav-rust" class="nav-popover" popover>
+                  <h2>Rust</h2>
+                  <ul class="nav__list nav__list--overflow">
+                    {{ navListItem({ url: '/rust-consulting/', title: 'Rust consulting' }) }}
+                    {{ navListItem({ url: '/rust/c-to-rust-migrations/', title: 'C to Rust migrations' }) }}
+                    {{ navListItem({ url: '/training/rust/', title: 'Rust training' }) }}
+                  </ul>
+                </div>
+              </li>
+            {% else %}
+              {{ navListItem(entry) }}
+            {% endif %}
+          {%- endif -%}
+        {%- endfor -%}
+
+        <li class="nav__item">
+          <button type="button" popovertarget="nav-overflow" class="nav-button nav__expandable">
+            <span>More</span>
+            {% include 'svg/caret.njk' %}
+          </button>
+          <div id="nav-overflow" class="nav-popover" popover>
+            <h2>More</h2>
+
+            <ul class="nav__list nav__list--overflow">
+              {%- for entry in navPages -%}
+                {%- if not entry.pinned and entry.url not in otherTechnologyUrls and entry.order <= 7 -%}
+                  {{ navListItem(entry) }}
+                {%- endif -%}
+              {%- endfor -%}
+
+              <li class="nav__item nav__item--nested">
+                <details class="nav__nested" data-accordion>
+                  <summary class="nav__nested-summary">
+                    <span>Other technologies</span>
+                    {% include 'svg/caret.njk' %}
+                  </summary>
+                  <ul class="nav__nested-list" data-accordion-content>
+                    {%- for entry in navPages -%}
+                      {%- if entry.url in otherTechnologyUrls -%}
+                        {{ navListItem(entry) }}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              </li>
+
+              {{ learningMaterialsNavItem() }}
+
+              {%- for entry in navPages -%}
+                {%- if not entry.pinned and entry.url not in otherTechnologyUrls and entry.order > 7 -%}
+                  {{ navListItem(entry) }}
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        </li>
+      </ul>
+
+      {{
+        btnPrimary({
         "label": "Contact us",
         "url": "/contact/"
-        }
-      %}
-      {{ btnPrimary( link, ctaColor, 'nav__cta' ) }}
-      <details class="nav__mobile-menu-wrapper" data-has-submenu>
-        <summary class="nav__menu-toggle" data-menu-toggle data-menu-mobile-close-toggle>
-          {% include 'svg/menu.njk' %}
-          {% include 'svg/close.njk' %}
-          <span class="screenreader">Toggle Menu</span>
-        </summary>
-        {% include 'global/mobile-menu.njk' %}
-      </details>
+        }, ctaColor, 'nav__cta' )
+      }}
     </div>
   </div>
 </nav>

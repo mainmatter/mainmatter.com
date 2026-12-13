@@ -7,7 +7,7 @@
     },
     {
       "heading": "Launch your idea",
-      "text": "From Concept to MVP",
+      "text": "From concept to MVP",
       "linkUrl": "/services/launch-your-idea/"
     },
     {
@@ -24,7 +24,7 @@
   "services-list-clutch": [
     {
       "heading": "Launch your idea",
-      "text": "From Concept to MVP",
+      "text": "From concept to MVP",
       "linkUrl": "/services/launch-your-idea/"
     },
     {
@@ -41,7 +41,7 @@
   "team-reinforcement": [
     {
       "heading": "Launch your idea",
-      "text": "From Concept to MVP",
+      "text": "From concept to MVP",
       "linkUrl": "/services/launch-your-idea/"
     },
     {
@@ -72,18 +72,6 @@
       "heading": "Team reinforcement",
       "text": "Accelerate delivery and overcome challenges ",
       "linkUrl": "/services/team-reinforcement/"
-    }
-  ],
-  "rust-workshops": [
-    {
-      "heading": "Team reinforcement",
-      "text": "Accelerate delivery and overcome challenges ",
-      "linkUrl": "/services/team-reinforcement/"
-    },
-    {
-      "heading": "Get strategic advice",
-      "text": "Assessments, transformation and scaling",
-      "linkUrl": "/services/strategic-advice/"
     }
   ],
   "product-design": [

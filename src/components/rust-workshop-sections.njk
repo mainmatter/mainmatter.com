@@ -1,0 +1,106 @@
+{%- macro rustWorkshopExperts(sectionId, leads=[], sectionClass="") -%}
+  {%
+    set profiles = {
+      "marcoow": {
+        "name": "Marco Otte-Witte",
+        "role": "Founder and Managing Director",
+        "bio": "Founded Mainmatter and hosts EuroRust."
+      },
+      "JonasKruckenberg": {
+        "name": "Jonas Kruckenberg",
+        "role": "Senior Software Engineering Consultant",
+        "bio": "Systems engineer and author of The C to Rust Migration Book.",
+        "linkedin": "jonas-kruckenberg-1343aa312"
+      },
+      "hdoordt": {
+        "name": "Henk Oordt",
+        "role": "Senior Software Engineering Consultant",
+        "bio": "Rust engineer, workshop instructor, and contributor to the Rust Embedded Working Group.",
+        "portrait": "/assets/images/photos/henk_vertical.webp"
+      }
+    }
+  %}
+  {%
+    set instructors = leads if leads.length else [
+      { "handle": "marcoow" }, { "handle": "JonasKruckenberg" }, { "handle": "hdoordt" }
+    ]
+  %}
+  <section
+    class="rust-workshop-instructors container container--xl {{ sectionClass }}"
+    id="{{ sectionId }}"
+    aria-labelledby="{{ sectionId }}-title"
+  >
+    <h2 class="rust-workshops-section-title" id="{{ sectionId }}-title">
+      {{ ("Your mentors" if leads.length > 1 else "Your mentor") if leads.length else "Our Rust experts" }}
+    </h2>
+    {% if not leads.length %}
+      <p class="rust-workshop-instructors__intro">
+        Work with experienced Rust developers who are active in the community and build real-world
+        Rust systems.
+      </p>
+    {% endif %}
+    <ul class="rust-workshop-instructors__profiles" role="list">
+      {% for instructor in instructors %}
+        {% set profile = profiles[instructor.handle] %}
+        {% set author = instructor.handle | findBySlug %}
+        {% set name = profile.name or author.data.name %}
+        {% set role = profile.role or author.data.title %}
+        {% set bio = instructor.bio or (author.data.longBio if leads.length else profile.bio) or profile.bio %}
+        {% set github = author.data.github or author.data.gitHub %}
+        {% set linkedin = author.data.linkedin or profile.linkedin %}
+        {% set portrait = profile.portrait or ("/assets/images/authors/" + instructor.handle + ".jpg") %}
+        <li class="rust-workshop-instructors__profile">
+          <div
+            class="rust-workshop-instructors__photo rust-workshop-instructors__photo--{{ instructor.handle | lower }}"
+          >
+            {% image portrait, "", "(min-width: 96em) 27rem, (min-width: 62em) 28vw, (min-width: 48em) 44vw, 90vw", "lazy", "rust-workshop-instructors__portrait", [320, 400, 800] %}
+          </div>
+          <div class="rust-workshop-instructors__copy">
+            <h3>{{ name }}</h3>
+            {% if role %}<p class="rust-workshop-instructors__role">{{ role }}</p>{% endif %}
+            {% if bio %}<p class="rust-workshop-instructors__bio">{{ bio | safe }}</p>{% endif %}
+            {% if github or linkedin %}
+              <div class="rust-workshop-instructors__community">
+                {% if github %}
+                  <a href="https://github.com/{{ github }}" aria-label="{{ name }} on GitHub">
+                    <span aria-hidden="true">{% include 'svg/social-github.njk' %}</span>
+                  </a>
+                {% endif %}
+                {% if linkedin %}
+                  <a
+                    href="https://www.linkedin.com/in/{{ linkedin }}/"
+                    aria-label="{{ name }} on LinkedIn"
+                  >
+                    <span aria-hidden="true">{% include 'svg/social-linkedin.njk' %}</span>
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{%- endmacro -%}
+
+{%- macro rustWorkshopTestimonials(testimonials, sectionClass="") -%}
+  <section
+    class="container container--xl {{ sectionClass }}"
+    id="attendees-say"
+    aria-labelledby="attendees-say-title"
+  >
+    <h2 class="rust-workshops-section-title" id="attendees-say-title">Our attendees say</h2>
+    <div class="rust-workshop-testimonials">
+      {% for testimonial in testimonials %}
+        <figure class="rust-workshop-testimonial">
+          {% include 'svg/quote.njk' %}
+          <blockquote>{{ testimonial.text | safe }}</blockquote>
+          <figcaption>
+            {{ testimonial.source }}
+            {% if testimonial.position %}<br /><span>{{ testimonial.position }}</span>{% endif %}
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+{%- endmacro -%}

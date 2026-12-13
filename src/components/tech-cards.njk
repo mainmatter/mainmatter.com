@@ -1,14 +1,16 @@
 {% macro techCards(id, title, intro, cards) %}
-  <section class="tech-cards my-10">
+  <section class="tech-cards {{ id if id else '' }} my-10" {% if id %}id="{{ id }}"{% endif %}>
     <div class="tech-cards__container container container--xl">
       {% if title %}
         <h2 class="tech-cards__title">{{ title }}</h2>
       {% endif %}
-      <p class="tech-cards__intro mt-25 mb-5">{{ intro | safe }}</p>
+      {% if intro %}
+        <p class="tech-cards__intro mt-25 mb-5">{{ intro | safe }}</p>
+      {% endif %}
       <div class="cards__grid">
         {% for card in cards %}
           <div class="tech-cards__grid-element card__grid-element">
-            <a href="/{{ card.link }}" class="card__link">
+            <a href="{{ card.link }}" class="card__link">
               <h3 class="screenreader">{{ card.title }}</h3>
             </a>
             <div class="tech-cards__logo {{ card.logo }}">
@@ -17,7 +19,9 @@
             </div>
             <div class="card__content">
               {% if card.title %}
-                <p class="tech-cards__title mb-015 h4">{{ card.title }}</p>
+                <p class="tech-cards__title mb-015 h4">
+                  {{ card.titleHtml | safe if card.titleHtml else card.title }}
+                </p>
               {% endif %}
               {% if card.link %}
                 <div class="card__link-wrapper">

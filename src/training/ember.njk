@@ -1,0 +1,195 @@
+---
+layout: "base"
+title: Ember training
+description: "Mainmatter offers Ember.js training with workshops covering hands on Ember.js, modernizing with GJS and Vite, and more. Led by Ember Core team members."
+og:
+  image: "/assets/images/services/ember-training-og-image.webp"
+eleventyImport:
+  collections: ["workshops"]
+---
+
+{% from "color-hero.njk" import colorHero %}
+{% from "workshop-card.njk" import workshopCard %}
+{% from "cta-banner.njk" import ctaBanner %}
+{% from "quote.njk" import quote %}
+{% from "logo-list.njk" import logoList %}
+{% from "contact-form-LP.njk" import contactFormLP %}
+{% from "tech-cards.njk" import techCards %}
+{% from "workshop-instructors.njk" import workshopInstructors %}
+{% from "service-cta.njk" import serviceCta %}
+{% from "image-aspect-ratio.njk" import imageAspectRatio %}
+
+
+{% set heroEyebrow %}
+  <a class="workshops-page-hero__eyebrow-link" href="/training/">
+    <span class="workshops-page-hero__eyebrow-arrow">{% include 'svg/arrow.njk' %}</span>
+    <span class="workshops-page-hero__eyebrow-text">Training and workshops</span>
+  </a>
+{% endset %}
+
+{%
+  set heroContent = {
+  "eyebrow": heroEyebrow,
+  "title": "Ember training",
+  "text": "We teach teams and individuals how to adopt and succeed with Ember. Our hands-on workshops cover everything from Ember.js fundamentals to modernizing your app with GJS and Vite.",
+  "image": "/assets/images/hero/ember.jpg",
+  "alt": "Abstract Ember workshop hero image",
+  "loading": "eager",
+  "class": "workshops-page-hero",
+  "toc": [
+    ["Our workshops", "#workshops"],
+    ["Custom workshops", "#custom-workshops"],
+    ["Our instructor", "#instructor"],
+    ["Our attendees say", "#attendees-say"],
+    ["More training material", "#more-training-material"]
+  ],
+  "hideFirstTocItemOnDesktop": false,
+  "containerType": "lp"
+  }
+%}
+{{ colorHero('purple', heroContent) }}
+
+{%
+  set emberWorkshops = [
+  collections.workshops | findByCollectionSlug("modernising-ember-development"),
+  collections.workshops | findByCollectionSlug("hands-on-ember"),
+  collections.workshops | findByCollectionSlug("practical-typescript")
+  ]
+%}
+{% courseListSchemaScript emberWorkshops, "Ember Workshops" %}
+
+<div class="workshops-page">
+  <section class="container container--xl my-5" id="workshops">
+    <div class="workshops-page__intro">
+      <div class="workshops-page__intro-text">
+        <p>
+          We're long-term Ember core team members, community veterans, and the team behind the
+          <a href="/ember-initiative/">Ember Initiative</a>. All of our workshops are hands-on,
+          since the best way to learn is by doing. We're also happy to prepare custom workshops,
+          remote and on-site. <a href="/contact/?service=Training">Get in touch with us</a> to talk
+          about what best fits your team.
+        </p>
+      </div>
+    </div>
+
+    <ul class="workshops-page__list">
+      {% for workshop in emberWorkshops %}
+        <li>{{ workshopCard(workshop) }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {%
+    set teamCta = {
+    "id": "custom-workshops",
+    "title": "Can't find the right workshop for your team?",
+    "text": "We are happy to tailor the curriculum to your needs. We can combine multiple workshops, pick and choose modules, as well as develop new content if desired.",
+    "linkUrl": "/contact/?service=Training",
+    "linkText": "Get in touch"
+    }
+  %}
+  {{ ctaBanner('purple', 'medium', teamCta) }}
+
+  {%
+    set logoCompanies = [
+    'Rail Europe',
+    'Keyrock',
+    'Strabag',
+    'Thales',
+    'Google',
+    'faculty',
+    'Canonical',
+    'Hyland',
+    'Lego',
+    'Rillet',
+    'CERN',
+    'Redis',
+    'HashiCorp',
+    'Qonto',
+    'Trainline',
+    'Intercom'
+    ]
+  %}
+  {{ logoList(logoCompanies, "We are trusted by startups and Fortune Global 500 companies", "h4", "h5") }}
+
+  {%
+    set instructors = [
+    {
+    "name": "Chris Manson",
+    "bio": "Mainmatter has been actively involved in shaping Ember for years. We’re behind <a href=\"/ember-initiative/\">The Ember Initiative</a> that supports the Ember ecosystem. We also maintain key add-ons such as <a href=\"https://ember-simple-auth.com/\">Ember Simple Auth</a>, <a href=\"http://qunit-dom.com/\">QUnit Dom</a>, and <a href=\"https://ember-test-selectors.com\">Ember Test Selectors</a>.",
+    "additionalBio": "Our team includes many experienced engineers, including Chris Manson (Ember Core Team member, Ember Initiative lead), Nick Schot (long-time open-source contributor) and Marine Dunstetter (Ember Initiative team member).",
+    "image": "/assets/images/authors/real_ate.jpg"
+    }
+    ]
+  %}
+
+  {{ workshopInstructors(instructors) }}
+
+  <section class="container container--lg my-10" id="attendees-say">
+    <h2 class="mb-4">Our attendees say</h2>
+    <div class="training-quotes">
+      {%
+        set quoteContent = {
+        "text": "The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. I have rarely taken part in such a good practical workshop!",
+        "source": "Remote attendee",
+        "styling": "redesigned"
+        }
+      %}
+      {{ quote(quoteContent) }}
+
+      {%
+        set quoteContent = {
+        "text": "I usually avoid workshops. The pace of more than 3 people is hard to sync: I always feel rushed in some bits, slowed down in others. You fixed that with your code-centric approach: I was able to fully use the time and the knowledge of the trainer!",
+        "source": "Onsite attendee",
+        "styling": "redesigned"
+        }
+      %}
+      {{ quote(quoteContent) }}
+    </div>
+  </section>
+
+  {%
+    set 'content' = {
+    "title": "Join the Ember Initiative!",
+    "text": "Invest in Ember's future and future-proof your codebase.",
+    "linkUrl": "/ember-initiative/",
+    "linkText": "Learn more"
+    }
+  %}
+  {{ ctaBanner('aqua', 'default', content) }}
+
+  {%
+    set trainingMaterials = [
+    {
+      "title": "Bridging frameworks: running React in an Ember.JS app",
+      "link": "/blog/2025/12/12/react-ember/",
+      "logo": "ember"
+    },
+    {
+      "title": "Migrating to ember-mirage",
+      "link": "/blog/2026/07/14/ember-mirage/",
+      "logo": "ember"
+    },
+    {
+      "title": "From EmberData to WarpDrive",
+      "link": "/blog/2026/04/30/from-ember-data-to-warp-drive-1/",
+      "logo": "ember"
+    }
+    ]
+  %}
+
+  {{ techCards('more-training-material', 'Explore our other training materials', '', trainingMaterials) }}
+
+  <section>
+    {%
+      set imageData = {
+      "imgPath": "/assets/images/photos/notebook-list.jpg",
+      "alt": "Ember workshop materials",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "sizesArray": [760, 1440, 1920]
+      }
+    %}
+    {{ imageAspectRatio(imageData, "4/1", "35/19") }}
+  </section>
+</div>

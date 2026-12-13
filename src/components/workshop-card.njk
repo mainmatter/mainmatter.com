@@ -1,0 +1,258 @@
+{%- macro workshopCard(workshop) -%}
+  {% set data = workshop.data %}
+  {% set duration = data.duration or data.format %}
+  {% set description = data.description %}
+  {% set price = data.price %}
+  {% set dates = data.upcomingDates %}
+  {% set hasUpcomingDates = dates and dates.length %}
+  {% set ticketPrice = null %}
+  {% if hasUpcomingDates and dates[0].price %}
+    {% set ticketPrice = dates[0].price %}
+  {% endif %}
+
+  <article class="workshop-card">
+    <a
+      class="workshop-card__overlay-link"
+      href="/training/{{ workshop.fileSlug }}/"
+      aria-label="Learn more about {{ data.title }}"
+      tabindex="-1"
+    ></a>
+
+    <div class="workshop-card__main">
+      {% if duration or ticketPrice or hasUpcomingDates %}
+        <p class="workshop-card__meta">
+          {% if duration %}
+            <span class="workshop-card__duration">
+              <img
+                class="workshop-card__meta-icon"
+                src="/assets/images/icons/calendar.svg"
+                alt=""
+                loading="lazy"
+              />
+              {{ duration }}
+            </span>
+          {% endif %}
+          {% if ticketPrice or hasUpcomingDates %}
+            <span class="workshop-card__ticket-availability">
+              <img
+                class="workshop-card__meta-icon"
+                src="/assets/images/icons/ticket.svg"
+                alt=""
+                loading="lazy"
+              />
+              Individual tickets available
+            </span>
+          {% endif %}
+        </p>
+      {% endif %}
+
+      <h4 class="workshop-card__title h4">{{ data.title }}</h4>
+
+      {% if description %}
+        <div class="workshop-card__description workshop-card__description--desktop">
+          {{ description | safe }}
+        </div>
+      {% endif %}
+
+      {% if description or hasUpcomingDates %}
+        <details
+          class="workshop-card__mobile-details"
+          data-workshop-card-mobile-details
+          data-has-dates="{% if hasUpcomingDates %}true{% else %}false{% endif %}"
+        >
+          <summary class="workshop-card__mobile-summary">
+            {% if description %}
+              <div class="workshop-card__mobile-description">{{ description | safe }}</div>
+            {% endif %}
+            <span class="workshop-card__mobile-summary-text">
+              <span class="workshop-card__mobile-summary-text-closed">View details</span>
+              <span class="workshop-card__mobile-summary-text-open">Hide details</span>
+            </span>
+          </summary>
+          {% if hasUpcomingDates %}
+            <div class="workshop-card__mobile-ticket-details">
+              <div class="workshop-card__mobile-ticket-header">
+                <h5 class="workshop-card__mobile-ticket-title">Individual tickets</h5>
+                <button class="workshop-card__mobile-ticket-hide" type="button">
+                  Hide details
+                </button>
+              </div>
+              {% if ticketPrice %}
+                <p class="workshop-card__mobile-ticket-price">
+                  <img
+                    class="workshop-card__detail-icon"
+                    src="/assets/images/icons/bills.svg"
+                    alt=""
+                    loading="lazy"
+                  />
+                  {{ ticketPrice | euroCents }}
+                </p>
+              {% endif %}
+            </div>
+            <ul class="workshop-card__dates workshop-card__mobile-dates">
+              {% for date in dates %}
+                {% set workshopDate = date.date or date %}
+                {% set workshopEndDate = date.endDate or date.end %}
+                <li>
+                  {% if date.url %}
+                    <a class="workshop-card__date" href="{{ date.url }}">
+                      <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
+                      {% include 'svg/arrow.njk' %}
+                    </a>
+                  {% else %}
+                    <span class="workshop-card__date">
+                      <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
+                      {% include 'svg/arrow.njk' %}
+                    </span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </details>
+      {% endif %}
+
+      <a class="workshop-card__link" href="/training/{{ workshop.fileSlug }}/">
+        <span>Learn more and book this workshop</span>
+        {% include 'svg/arrow.njk' %}
+      </a>
+    </div>
+
+    {% if ticketPrice or hasUpcomingDates %}
+      <aside class="workshop-card__details" aria-label="Public workshop details">
+        {% if ticketPrice or hasUpcomingDates %}
+          <div class="workshop-card__ticket">
+            <h4 class="workshop-card__detail-title">Individual tickets</h4>
+            {% if ticketPrice %}
+              <p class="workshop-card__price">
+                <img
+                  class="workshop-card__detail-icon"
+                  src="/assets/images/icons/bills.svg"
+                  alt=""
+                  loading="lazy"
+                />
+                {{ ticketPrice | euroCents }}
+              </p>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if hasUpcomingDates %}
+          <ul class="workshop-card__dates">
+            {% for date in dates %}
+              {% set workshopDate = date.date or date %}
+              {% set workshopEndDate = date.endDate or date.end %}
+              <li>
+                {% if date.url %}
+                  <a class="workshop-card__date" href="{{ date.url }}">
+                    <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
+                    {% include 'svg/arrow.njk' %}
+                  </a>
+                {% else %}
+                  <span class="workshop-card__date">
+                    <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
+                    {% include 'svg/arrow.njk' %}
+                  </span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </aside>
+    {% endif %}
+  </article>
+{%- endmacro -%}
+
+{%- macro workshopGridCard(workshop) -%}
+  {% set data = workshop.data %}
+  {% set workshopUrl = "/training/" + workshop.fileSlug + "/" %}
+  {% set duration = data.duration or data.format %}
+  {% set summary = data.cardSummary or data.description %}
+  {% set dates = data.upcomingDates %}
+  {% set hasTickets = dates and dates.length %}
+  {% set titleId = "workshop-card-title-" + workshop.fileSlug %}
+  <article class="workshop-grid-card">
+    <a
+      class="workshop-grid-card__details-link"
+      href="{{ workshopUrl }}"
+      aria-labelledby="{{ titleId }}"
+    ></a>
+    {% if data.hero.image %}
+      <div class="workshop-grid-card__media">
+        {% image data.hero.image, '', '(min-width: 80em) 21rem, (min-width: 72em) 30vw, (min-width: 48em) 45vw, 90vw', 'lazy', 'workshop-grid-card__image', [400, 760, 1024] %}
+      </div>
+    {% endif %}
+    <div class="workshop-grid-card__body">
+      <div class="workshop-grid-card__meta">
+        {% if data.level %}
+          <span class="workshop-grid-card__level">{{ data.level }}</span>
+        {% endif %}
+        {% if duration %}
+          <span class="workshop-grid-card__duration">
+            <span class="workshop-grid-card__clock" aria-hidden="true"></span>
+            {{ duration }}
+          </span>
+        {% endif %}
+      </div>
+      <h3 class="workshop-grid-card__title" id="{{ titleId }}">{{ data.title }}</h3>
+      {% if summary %}
+        <p class="workshop-grid-card__description">{{ summary | stripHTML }}</p>
+      {% endif %}
+      {% if hasTickets %}
+        <div class="workshop-grid-card__tickets" data-workshop-tickets-available>
+          <h4 class="workshop-grid-card__availability-heading">
+            <span class="workshop-grid-card__availability-icon" aria-hidden="true">
+              {% svg '/icons/ticket.svg' %}
+            </span>
+            Individual tickets
+          </h4>
+          <ul class="workshop-grid-card__ticket-dates" role="list">
+            {% for date in dates %}
+              {% set startDate = date.date or date.startDate or date.start or date %}
+              {% set endDate = date.endDate or date.end %}
+              {% set dateLabel = startDate | dateRange(endDate) %}
+              {% set ticketPrice = date.price | euroCents %}
+              <li>
+                <p class="workshop-grid-card__ticket-date">{{ dateLabel }}</p>
+                {% if ticketPrice or date.url %}
+                  <div class="workshop-grid-card__booking-row">
+                    {% if ticketPrice %}<span>{{ ticketPrice }}</span>{% endif %}
+                    {% if date.url %}
+                      <a
+                        class="workshop-grid-card__booking-link"
+                        href="{{ date.url }}"
+                        aria-label="Book ticket for {{ data.title | escape }}, {{ dateLabel }}"
+                      >
+                        <span>Book ticket</span>
+                        {% include 'svg/arrow.njk' %}
+                      </a>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+      <div class="workshop-grid-card__team">
+        <h4 class="workshop-grid-card__availability-heading">
+          <span class="workshop-grid-card__availability-icon" aria-hidden="true">
+            {% svg '/icons/nav-sharp/groups.svg' %}
+          </span>
+          Team training
+        </h4>
+        <div class="workshop-grid-card__booking-row">
+          <span>Remote or on-site</span>
+          <a
+            class="workshop-grid-card__booking-link"
+            href="{{ workshopUrl }}"
+            aria-label="Learn more and book: {{ data.title | escape }}"
+          >
+            <span>Learn more and book</span>
+            {% include 'svg/arrow.njk' %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+{%- endmacro -%}
