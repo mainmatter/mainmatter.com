@@ -1,5 +1,6 @@
 {%- set pageTitle = config.name -%}
 {%- set pageDesc = config.description -%}
+{%- set pageUrl = "https://mainmatter.com" ~ page.url -%}
 {%- set siteTitle = config.name -%}
 
 {%- if title -%}
@@ -11,9 +12,8 @@
 {%- endif -%}
 
 {%- if canonical -%}
+  {%- set pageUrl = canonical -%}
   <link rel="canonical" href="{{ canonical }}" />
-{%- else -%}
-  <link rel="canonical" href="https://mainmatter.com{{ page.url }}" />
 {%- endif -%}
 
 {%- if noindex -%}
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="{{ siteTitle }}" />
 <meta property="og:title" content="{{ pageTitle }}" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="{{ currentUrl }}" />
+<meta property="og:url" content="{{ pageUrl }}" />
 
 {%- if config.authorHandle -%}
   <meta name="twitter:creator" content="@{{ config.authorHandle | replace('@', '') }}" />
@@ -37,7 +37,7 @@
 
 <meta name="fediverse:creator" content="@mainmatter@fosstodon.org" />
 
-{%- if autoOg -%}
+{%- if autoOg and eleventy.env.runMode === "build" -%}
   {% set author = authorHandle | findBySlug %}
   {% setAsync "ogImageUrl" -%}
     {% ogImage "./og-image.og.njk", { title: title, author: author.data, authorHandle: authorHandle } %}
@@ -47,15 +47,50 @@
 {%- endif -%}
 
 {%- if ogImageUrl -%}
+  {% set ogImageAlt = og.imageAlt or hero.imageAlt or featured_image_caption %}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ pageTitle }}" />
   <meta name="twitter:site" content="@mainmatter" />
   <meta property="og:image" content="{{ config.url }}{{ ogImageUrl }}" />
   <meta name="twitter:image" content="{{ config.url }}{{ ogImageUrl }}" />
-  <meta property="og:image:alt" content="{{ featured_image_caption }}" />
-  <meta name="twitter:image:alt" content="{{ featured_image_caption }}" />
+  {%- if ogImageAlt -%}
+    <meta property="og:image:alt" content="{{ ogImageAlt | striptags(true) | escape }}" />
+    <meta name="twitter:image:alt" content="{{ ogImageAlt | striptags(true) | escape }}" />
+  {%- endif -%}
 {%- endif -%}
 
 {%- if config.paymentPointer -%}
   <meta name="monetization" content="{{ config.paymentPointer }}" />
 {%- endif -%}
+
+{%
+  set schemaMeta = {
+    "site": {
+      "name": "Mainmatter",
+      "url": "https://mainmatter.com",
+      "logo": {
+        "src": meta.site.logo.src,
+        "width": meta.site.logo.width,
+        "height": meta.site.logo.height
+      }
+    },
+    "language": meta.language,
+    "image": {
+      "src": meta.image.src
+    },
+    "url": pageUrl,
+    "title": pageTitle,
+    "description": meta.description or pageDesc,
+    "organization": meta.organization,
+    "published": meta.published,
+    "serviceType": meta.serviceType,
+    "areaServed": meta.areaServed,
+    "provider": meta.provider,
+    "name": meta.name,
+    "coursePrerequisites": meta.coursePrerequisites,
+    "hasCourseInstance": meta.hasCourseInstance,
+    "keywords": meta.keywords,
+    "inLanguage": meta.inLanguage
+  }
+%}
+{% jsonLdScript schemaMeta, type, tags %}

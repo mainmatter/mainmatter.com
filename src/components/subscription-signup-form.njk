@@ -1,3 +1,6 @@
+{% from "global/invisible-captcha.njk" import invisibleCaptcha %}
+{% from "global/li-fat-id.njk" import liFatId %}
+
 {%- macro subscriptionSignupForm(content) -%}
   <section
     class="cta-banner cta-banner--purple container container--xl my-10"
@@ -14,55 +17,70 @@
           data-contact-form
           class="contact-form__form"
           data-status="initial"
-          data-action="https://hooks.zapier.com/hooks/catch/4837956/2e2ewf5/"
-          data-method="get"
+          data-action="https://hooks.mainmatter.com/hooks/catch/4837956/ur77xkg/"
+          data-method="POST"
           data-goal="Subscription+Contact+{{ content.kind | capitalize }}"
         >
-          <input type="hidden" name="kind" value="{{ content.kind }}" />
-          <div data-form-content class="contact-form__field cta__input mb-2 mt-2">
-            <input
-              class="contact-form__input"
-              id="name"
-              type="text"
-              name="name"
-              placeholder="Your name"
-              required
-            />
-            <label class="contact-form__label h4" for="name">
-              Your name
-              <span class="screenreader">(Required)</span>
-            </label>
-            <span class="contact-form__label-required" aria-hidden="true">Required</span>
-          </div>
-          <div class="contact-form__field cta__input mb-2 mt-2">
-            <input
-              class="contact-form__input"
-              id="company"
-              type="text"
-              name="company"
-              placeholder="Your company's name"
-            />
-            <label class="contact-form__label h4" for="name"> Your company's name </label>
-          </div>
-          <div class="contact-form__field cta__input mb-2 mt-2">
-            <input
-              class="contact-form__input"
-              id="email"
-              type="email"
-              name="email"
-              placeholder="Your e-mail"
-              required
-            />
-            <label class="contact-form__label h4" for="email">
-              Your e-mail
-              <span class="screenreader">(Required)</span>
-            </label>
-            <span class="contact-form__label-required" aria-hidden="true">Required</span>
-          </div>
-          <button class="btn-primary btn-primary--white" type="submit">
-            <span>Get in touch</span>
-            {% include 'svg/arrow.njk' %}
-          </button>
+          <fieldset data-form-content tabindex="-1" disabled>
+            <input type="hidden" name="kind" value="{{ content.kind }}" />
+            <div data-form-content class="contact-form__field cta__input mb-2 mt-2">
+              <input
+                class="contact-form__input"
+                id="name"
+                type="text"
+                name="name"
+                placeholder="Name"
+                required
+              />
+              <label class="contact-form__label h4" for="name">
+                Name
+                <span class="screenreader">(Required)</span>
+              </label>
+              <span class="contact-form__label-required" aria-hidden="true">Required</span>
+            </div>
+            <div class="contact-form__field cta__input mb-2 mt-2">
+              <input
+                class="contact-form__input"
+                id="company"
+                type="text"
+                name="company"
+                placeholder="Company name"
+              />
+              <label class="contact-form__label h4" for="name">Company name </label>
+            </div>
+            <div class="contact-form__field cta__input mb-2 mt-2">
+              <input
+                class="contact-form__input"
+                id="email"
+                type="email"
+                name="email"
+                placeholder="E-mail"
+                required
+              />
+              <label class="contact-form__label h4" for="email">
+                E-mail
+                <span class="screenreader">(Required)</span>
+              </label>
+              <span class="contact-form__label-required" aria-hidden="true">Required</span>
+            </div>
+            <div class="contact-form__field">
+              <input
+                class="contact-form__input"
+                id="contact-referral-source"
+                type="text"
+                name="referral_source"
+                placeholder="How did you find us?"
+                required
+              />
+              <label class="contact-form__label h4" for="contact-referral-source">
+                How did you find us?
+              </label>
+            </div>
+            <button class="btn-primary btn-primary--white" type="submit">
+              <span>Get in touch</span>
+              {% include 'svg/arrow.njk' %}
+            </button>
+          </fieldset>
           <div class="contact-form__status">
             <button class="contact-form__close" data-reset-form>
               {% include 'svg/close.njk' %}
@@ -88,6 +106,8 @@
               </div>
             </div>
           </div>
+          {{ invisibleCaptcha() }}
+          {{ liFatId() }}
         </form>
       </div>
     </div>

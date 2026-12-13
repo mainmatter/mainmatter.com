@@ -9,10 +9,12 @@
 @use "base/prism-theme";
 
 @use "components/icon-arrow";
+@use "components/icon-caret";
 @use "components/nav";
 @use "components/nav-submenu";
 @use "components/mobile-menu";
 @use "components/logo-list";
+@use "components/image-list";
 @use "components/color-hero";
 @use "components/social";
 @use "components/footer";
@@ -21,6 +23,7 @@
 @use "components/client-card";
 @use "components/contact-form";
 @use "components/rte";
+@use "components/note";
 @use "components/author";
 @use "components/author-header";
 @use "components/post";
@@ -45,9 +48,12 @@
 @use "components/image-banner-with-text";
 @use "components/text-with-list";
 @use "components/image-aspect-ratio";
+@use "components/image-aspect-ratio-with-button";
 @use "components/work";
 @use "components/recent-posts";
 @use "components/split-content";
+@use "components/stats-grid";
+@use "components/photo-grid";
 @use "components/twios-cards";
 @use "components/loader";
 @use "components/mainmatter-team";
@@ -58,6 +64,10 @@
 @use "components/scroll-slides";
 @use "components/quotes-list";
 @use "components/tech-cards";
+@use "components/workshop-detail";
+@use "components/workshops-landing";
+@use "components/tech-cards-homepage";
+@use "components/service-cards";
 @use "components/case-cards";
 @use "components/strategy-list";
 @use "components/cta-banner";
@@ -67,7 +77,11 @@
 @use "components/images-side-by-side-grid";
 @use "components/grid-event-card";
 @use "components/form-with-image";
+@use "components/table-of-contents";
+@use "components/c-to-rust-migration-lp";
 
 @use "animations/text-animation";
 
 @use "base/utility";
+
+@use "utils/silktide-consent-manager";

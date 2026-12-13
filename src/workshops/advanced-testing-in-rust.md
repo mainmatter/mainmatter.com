@@ -1,7 +1,10 @@
 ---
 title: "Testing in Rust: going beyond the basics"
+level: Advanced
+catalogTopic: Testing
+cardSummary: "Go beyond Rust's built-in testing tools to test real-world applications. Rust basics assumed."
 tags: "rust"
-format: "Workshop: 1 day"
+format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: A 1-day workshop designed for software developers who have a good understanding of Rust's basic concepts and want to move beyond the built-in testing toolkit.
 introduction: |
@@ -13,13 +16,13 @@ introduction: |
   <p>The workshop is designed for software developers who have a good understanding of Rust's basic
   concepts and want to move beyond the built-in testing toolkit.</p>
   <p>If you are new to Rust instead, you might be interested instead in our 
-  <a href="/services/workshops/an-introduction-to-testing-in-rust/">introductory testing workshop</a>.</p>
+  <a href="/training/an-introduction-to-testing-in-rust/">introductory testing workshop</a>.</p>
 hero:
   color: purple
   image: "/assets/images/workshops/advanced-testing-in-rust/header-background.jpg"
   imageAlt: "A schematic drawing of a grid with files on top and connecting lines between the files."
 og:
-  image: /assets/images/workshops/advanced-testing-in-rust/og-image.jpg
+  image: /assets/images/workshops/advanced-testing-in-rust/og-image.webp
 topics:
   - title: "Expanding your toolbox: better assertions"
     text: >
@@ -66,19 +69,16 @@ topics:
       We will combine everything we have learned so far into an easy-to-use setup that allows you to run black-box tests against a real database and a real HTTP server, without having to orchestrate multiple commands—just <code>cargo test</code> and you are good to go!
 
 
+rustTeam: true
 leads:
-  - name: Luca Palmieri
-    title: Principal Engineering Consultant
-    handle: algo_luca
-    image: /assets/images/authors/algo_luca.jpg
-    bio: >
-      Luca Palmieri builds technology products for a living. His current focus is on backend development,  software architecture and the Rust programming language. He is the author of "Zero to Production in Rust".
-
+  - handle: JonasKruckenberg
+  - handle: hdoordt
+  - handle: marcoow
 
 quotes:
   - text: "Extremely well set up!"
     source: Onsite attendee
-  - text: "Well constructed exercises that cover various testing topics. Well done."
+  - text: "This workshop was one of the best I've attended and full of great material."
     source: Onsite attendee
 ---
 

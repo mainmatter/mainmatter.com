@@ -1,7 +1,7 @@
 ---
 title: "Design system kickoff (interface inventory)"
 tags: "design"
-format: "Workshop: 2-3 days"
+format: "2-3 days"
 subtext: Bookable on request – onsite or remote
 description: A 2-3 day workshop during which we create an interface inventory of your digital product, and align with your team on how to prioritize refactoring using a design systems methodology.
 introduction: <p>Create an interface inventory of your digital product, and align with your team on how to prioritize refactoring using a design systems methodology.</p>
@@ -10,7 +10,7 @@ hero:
   image: "/assets/images/workshops/design-system-kickoff-interface-inventory/design-system-kickoff-interface-inventory-hero.jpg"
   imageAlt: "Design system on a computer screen"
 og:
-  image: /assets/images/workshops/design-system-kickoff-interface-inventory/og-image.jpg
+  image: /assets/images/workshops/design-system-kickoff-interface-inventory/og-image.webp
 topics:
   - title: People, process, and tools
     text: >
@@ -43,13 +43,7 @@ topics:
 
 
 leads:
-  - name: Florian Pichler
-    title: Consultant for Technology and Design
-    handle: pichfl
-    authorHandle: pichfl
-    image: /assets/images/authors/pichfl.jpg
-    bio: >
-      Florian bridges the gap between development and design, mentoring clients along the way. He created user experiences and design systems for established brands like Audi, BASF, BMW, and Zurich Insurance.
+  - handle: pichfl
 ---
 
 Interface inventories are a key first step to create alignment and advocate transitioning to using design patterns in an organization. To get the most out of this workshop, bring in a cross-disciplinary team – we encourage people from every department that builds your product to join. Designers, developers, project managers, business owners, QA – are all welcome. These are the benefits of having an interface inventory:

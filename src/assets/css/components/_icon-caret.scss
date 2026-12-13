@@ -1,0 +1,16 @@
+.icon-caret {
+  display: block;
+  flex-shrink: 0;
+  height: var(--icon-caret-size);
+  width: var(--icon-caret-size);
+  margin: var(--icon-caret-margin);
+  transform: var(--icon-caret-transform);
+  transform-origin: center;
+  transition: transform var(--icon-caret-duration, 0.16s) ease;
+  will-change: transform;
+
+  path {
+    transform: rotate(var(--icon-caret-rotate));
+    transform-origin: center;
+  }
+}

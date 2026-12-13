@@ -1,7 +1,10 @@
 ---
 title: "You can't fix what you can't see: telemetry for Rust APIs"
+level: Advanced
+catalogTopic: Backend development
+cardSummary: "Instrument Rust APIs and diagnose issues in production."
 tags: "rust"
-format: "Workshop: 1 day"
+format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: "This 1-day workshop will introduce you to a comprehensive toolkit to detect, troubleshoot and resolve issues in your Rust APIs. The workshop is designed for developers who are operating Rust services in production-like environments, or are preparing to do so."
 introduction: <p>Your Rust application has finally been deployed to production! Nice! But is it working? This workshop will introduce you to a comprehensive toolkit to detect, troubleshoot and resolve issues in your Rust APIs.</p> <p>This workshop is designed for developers who are operating Rust services in production-like environments, or are preparing to do so.</p>
@@ -10,7 +13,7 @@ hero:
   image: "/assets/images/workshops/telemetry-for-rust-apis/header-background.jpg"
   imageAlt: "2 people in front of a notebook with 3 charts on the screen, only their arms visible, one points at the screen"
 og:
-  image: /assets/images/workshops/telemetry-for-rust-apis/og-image.jpg
+  image: /assets/images/workshops/telemetry-for-rust-apis/og-image.webp
 topics:
   - title: Structured logging (tracing)
     text: >
@@ -32,14 +35,11 @@ topics:
       Structured logs are important, but they don’t tell the full story. We will look at how to capture metric data using the <code>metrics</code> library, as a tool for designing alarms as well troubleshooting faulty behaviour.
 
 
+rustTeam: true
 leads:
-  - name: Luca Palmieri
-    title: Principal Engineering Consultant
-    handle: algo_luca
-    image: /assets/images/authors/algo_luca.jpg
-    bio: >
-      Luca Palmieri builds technology products for a living. His current focus is on backend development, software architecture and the Rust programming language. He is the author of "Zero to Production in Rust".
-
+  - handle: JonasKruckenberg
+  - handle: hdoordt
+  - handle: marcoow
 
 quotes:
   - text: "Throughly Enjoyed the excercises format. Looking forward to more workshops for middle to advanced rust developers […]"

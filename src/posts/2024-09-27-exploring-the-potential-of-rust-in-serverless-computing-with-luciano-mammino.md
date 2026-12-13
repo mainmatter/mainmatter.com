@@ -1,11 +1,11 @@
 ---
-title: "Exploring the Potential of Rust in Serverless Computing with Luciano Mammino"
+title: "Exploring the potential of Rust in serverless computing with Luciano Mammino"
 authorHandle: algo_luca
 tags: [rust]
 bio: "Luca Palmieri, Principal Engineering Consultant"
 description: "Luciano Mammino, Senior Architect, and Luca Palmieri, Principal Engineering Consultant, discuss Luciano’s shift from JavaScript to Rust for serverless computing, highlighting Rust’s performance, safety, and its potential to optimize AWS Lambda functions."
 og:
-  image: "/assets/images/posts/2024-09-27-exploring-the-potential-of-rust-in-serverless-computing-with-luciano-mammino/og-image.png"
+  image: "/assets/images/posts/2024-09-27-exploring-the-potential-of-rust-in-serverless-computing-with-luciano-mammino/og-image.webp"
 tagline: |
   <p>
   Luciano Mammino, Senior Architect, and Luca Palmieri, Principal Engineering Consultant, discuss Luciano’s shift from JavaScript to Rust for serverless computing, highlighting Rust’s performance, safety, and its potential to optimize AWS Lambda functions.
@@ -23,4 +23,4 @@ Luciano highlighted that serverless computing is an ideal entry point for Rust i
 
 While Rust may be challenging to learn, Luciano emphasized the confidence it brings in production environments due to its focus on safety. He believes that as more developers and organizations experience these benefits, Rust will gain more traction in the serverless ecosystem. Luciano’s experience offers valuable insights for anyone considering Rust for their next cloud-native project, demonstrating the language’s potential to optimize serverless functions and build more reliable applications.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/U9JZD7d9OmA" title="Embedded video of Luciano's interview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/U9JZD7d9OmA" title="Embedded video of Luciano's interview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

@@ -1,7 +1,10 @@
 ---
 title: "Build production-ready API services in Rust"
+level: Advanced
+catalogTopic: Backend development
+cardSummary: "Put your Rust skills to work building backend APIs with Axum."
 tags: "rust"
-format: "Workshop: 3 days, on-site or remote"
+format: "3 days"
 description: This 3-day workshop is designed for developers who know the basics of Rust and want to learn more about backend development using Rust. Having written Rust in a production environment is not a requirement.
 introduction:
   <p>Rust is an excellent programming language for developing API services. You can build applications that are fast, reliable, and cost-effective. In fact, using Rust to write services can tremendously reduce your operating costs. However, the main challenge is knowing where to start. This workshop guides you through the process. At the end of the journey, you'll know enough to set up a production-ready HTTP API using the Axum framework.</p>
@@ -12,7 +15,7 @@ hero:
   image: "/assets/images/workshops/production-ready-api-services-in-rust/header-background.jpg"
   imageAlt: "Several cogs and mechanical elements in purple."
 og:
-  image: /assets/images/workshops/production-ready-api-services-in-rust/og-image.jpg
+  image: /assets/images/workshops/production-ready-api-services-in-rust/og-image.webp
 topics:
   - title: Hello Axum!
     text: >
@@ -72,13 +75,17 @@ topics:
       Most platforms require you to package your application as a Docker image for deployment. We'll cover how to write a Dockerfile to package our API, with a focus on effective caching (via <code>cargo-chef</code>) and techniques to minimise the size of the final image.
 
 
+rustTeam: true
 leads:
-  - name: Luca Palmieri
-    title: Principal Engineering Consultant
-    handle: algo_luca
-    image: /assets/images/authors/algo_luca.jpg
-    bio: >
-      Luca Palmieri builds technology products for a living. His current focus is on backend development, software architecture and the Rust programming language. He is the author of "Zero to Production in Rust".
+  - handle: JonasKruckenberg
+  - handle: hdoordt
+  - handle: marcoow
+
+quotes:
+  - text: "Throughly Enjoyed the excercises format. Looking forward to more workshops for middle to advanced rust developers […]"
+    source: Onsite attendee
+  - text: "Thank you very much for this informative workshop. The individual exercises build on each other very well. Direct practice makes it easier to understand the topics. […]"
+    source: Onsite attendee
 ---
 
 <!--break-->

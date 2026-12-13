@@ -1,134 +1,63 @@
-import { trapFocus } from "./utils/trap-focus";
+import { resetDetails } from "./accordion.js";
 
-export class Nav {
-  constructor(element) {
-    this.container = element;
-    this.menuToggles = this.container.querySelectorAll("[data-menu-toggle]");
-    this.menuClose = this.container.querySelectorAll("[data-menu-close]");
-    this.modals = this.container.querySelectorAll("[data-modal]");
+// Scrolling event listener for the sticky nav bar.
 
-    this.animation = null;
-    this.isClosing = false;
-    this.isOpening = false;
+const nav = document.querySelector(".nav");
+const scrollEnterThreshold = 24;
+const scrollExitThreshold = 4;
+let isScrollFramePending = false;
 
-    this.modals.forEach(modal => {
-      modal.setAttribute("aria-modal", true);
-    });
-
-    this.bindEvents();
+const handleScroll = () => {
+  if (window.scrollY > scrollEnterThreshold) {
+    nav.classList.add("nav__scrolled");
+  } else if (window.scrollY <= scrollExitThreshold) {
+    nav.classList.remove("nav__scrolled");
   }
+};
 
-  bindEvents() {
-    this.menuToggles.forEach(toggle => {
-      toggle.addEventListener("click", e => {
-        e.preventDefault();
+const dropdowns = nav.querySelectorAll(".nav-popover");
 
-        const menu = toggle.closest("[data-has-submenu]");
-        if (this.isOpening || menu.open) {
-          this.closeMenu(menu);
-        } else if (this.isClosing || !menu.open) {
-          this.openMenu(menu);
-        }
-      });
-    });
+const positionDropdown = dropdown => {
+  const trigger = nav.querySelector(`[popovertarget="${dropdown.id}"]`);
+  const left = Math.max(
+    16,
+    Math.min(trigger.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 16)
+  );
+  dropdown.style.setProperty("--nav-popover-left", `${left}px`);
+};
 
-    this.menuClose.forEach(button => {
-      button.addEventListener("click", () => {
-        const toggle = button.closest("[data-has-submenu]").querySelector("[data-menu-toggle]");
-        if (toggle) toggle.click();
-      });
-    });
-
-    // Escape key handler
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        this.menuToggles.forEach(menuToggle => {
-          const menu = menuToggle.closest("[data-has-submenu]");
-          if (menu && menu.hasAttribute("open")) {
-            const toggle = menu.querySelector("[data-menu-toggle]");
-            if (toggle) toggle.click();
-          }
-        });
-      }
-    });
-  }
-
-  getAllSiblings(element) {
-    const children = [...element.parentElement.children];
-    return children.filter(child => child !== element);
-  }
-
-  closeMenu(menu) {
-    const content = menu.querySelector("[data-modal]");
-    this.isClosing = true;
-
-    if (this.animation) {
-      this.animation.cancel();
+dropdowns.forEach(dropdown => {
+  dropdown.addEventListener("toggle", ({ newState }) => {
+    if (newState === "open") {
+      positionDropdown(dropdown);
+      return;
     }
 
-    this.animation = content.animate(
-      {
-        opacity: [1, 0],
-      },
-      {
-        duration: 200,
-        easing: "ease-out",
-      }
-    );
+    dropdown.querySelectorAll(".nav__nested[open]").forEach(resetDetails);
+  });
+});
 
-    this.animation.onfinish = () => this.onAnimationFinish(menu, false);
-    this.animation.oncancel = () => (this.isClosing = false);
+window.addEventListener("resize", () => {
+  dropdowns.forEach(dropdown => {
+    if (dropdown.matches(":popover-open")) positionDropdown(dropdown);
+  });
+});
 
-    const siblings = this.getAllSiblings(this.container);
-    siblings.forEach(sibling => sibling.removeAttribute("inert"));
-    document.body.classList.remove("menu-open");
-    const menuToggle = menu.querySelector("[data-menu-toggle]");
-    menuToggle.focus({ focusVisible: false });
-  }
+// Run once immediately to handle reloads mid-page
+handleScroll();
 
-  animateOpacity(menu) {
-    const content = menu.querySelector("[data-modal]");
-    this.isOpening = true;
-
-    if (this.animation) {
-      this.animation.cancel();
+window.addEventListener(
+  "scroll",
+  () => {
+    if (isScrollFramePending) {
+      return;
     }
 
-    this.animation = content.animate(
-      {
-        opacity: [0, 1],
-      },
-      {
-        duration: 200,
-        easing: "ease-in",
-      }
-    );
-
-    this.animation.onfinish = () => this.onAnimationFinish(menu, true);
-    this.animation.oncancel = () => (this.isOpening = false);
-  }
-
-  openMenu(menu) {
-    menu.open = true;
-
-    window.requestAnimationFrame(() => this.animateOpacity(menu));
-
-    const siblings = this.getAllSiblings(this.container);
-    siblings.forEach(sibling => sibling.setAttribute("inert", true));
-    document.body.classList.add("menu-open");
-
-    if (menu) {
-      setTimeout(function () {
-        trapFocus(menu);
-      }, 100);
-    }
-  }
-
-  onAnimationFinish(menu, open) {
-    menu.open = open;
-
-    this.animation = null;
-    this.isClosing = false;
-    this.isOpening = false;
-  }
-}
+    isScrollFramePending = true;
+    window.requestAnimationFrame(() => {
+      handleScroll();
+      isScrollFramePending = false;
+    });
+  },
+  { passive: true }
+);

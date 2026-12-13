@@ -1,0 +1,29 @@
+{% from "btn-primary.njk" import btnPrimary %}
+{% from "cta-link.njk" import ctaLink %}
+
+<section
+  class="cta-banner cta-banner--purple cta-banner__svelteWorkshops container container--xl my-10"
+  data-background-color="purple"
+>
+  <div class="cta-banner__wrapper">
+    <div class="cta-banner__main">
+      <div class="cta-banner__text mt-0">
+        We are running a workshop on building MCP servers in September, taught by Svelte Maintainer
+        Paolo Ricciuti fully remote over multiple afternoons.
+      </div>
+      <h4 class="cta-banner__subheading mt-2">Building MCP servers</h4>
+      <p class="small">September 22nd-25th 2025, 14:00-18:00 CEST</p>
+      <p class="mt-0 cta-banner__text">
+        Learn to build powerful MCP servers that extend AI capabilities with custom tools,
+        resources, and integrations from fundamentals through advanced deployment strategies.
+      </p>
+      {%
+        set link = {
+        "label": "Register now",
+        "url": "https://ti.to/mainmatter/mcp-servers-sept-2025"
+        }
+      %}
+      {{ btnPrimary( link, 'white', 'mt-015' ) }}
+    </div>
+  </div>
+</section>

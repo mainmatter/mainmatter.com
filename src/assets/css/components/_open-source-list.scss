@@ -8,6 +8,36 @@
   margin: 5rem 0;
 }
 
+.opensource-list__list-redesigned {
+  column-gap: 1.5rem;
+
+  & .opensource-list__project {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+  }
+
+  & .btn-secondary__text {
+    font-size: 1.5rem;
+  }
+
+  & .opensource-list__project-image {
+    width: 100%;
+    height: auto;
+    max-width: 32rem;
+    aspect-ratio: 19 /8;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+}
+
 .opensource-list__project-image {
   height: 4rem;
   width: auto;

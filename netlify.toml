@@ -3,6 +3,11 @@
   [plugins.inputs]
     cache_img = 'assets/images'
 
+[[headers]]
+  for = "/*"
+  [headers.values]
+  "Content-Security-Policy" = "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://platform.twitter.com https://plausible.io https://app.netlify.com https://cdnjs.cloudflare.com https://widget.clutch.co https://www.googletagmanager.com https://www.googleadservices.com https://t.contentsquare.net https://static.cloudflareinsights.com; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com https://app.netlify.com  https://www.youtube-nocookie.com https://widget.clutch.co https://platform.twitter.com; object-src 'none';"
+
 [build]
   environment = { NODE_VERSION = "22.13.0" }
   command = "echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' >> .npmrc && pnpm install && pnpm build"
@@ -87,49 +92,49 @@
 
 [[redirects]]
   from = "https://ember-basics-workshop.simplabs.com/*"
-  to = "https://mainmatter.com/services/workshops/hands-on-ember/"
+  to = "https://mainmatter.com/training/hands-on-ember/"
   force = true
 
 [[redirects]]
   from = "https://ember-pro-workshop.simplabs.com/*"
-  to = "https://mainmatter.com/services/workshops/hands-on-ember/"
+  to = "https://mainmatter.com/training/hands-on-ember/"
   force = true
 
 [[redirects]]
   from = "https://ember-workshop.simplabs.com/*"
-  to = "https://mainmatter.com/services/workshops/hands-on-ember/"
+  to = "https://mainmatter.com/training/hands-on-ember/"
   force = true
 
 [[redirects]]
   from = "https://ember-workshops.simplabs.com/*"
-  to = "https://mainmatter.com/services/workshops/hands-on-ember/"
+  to = "https://mainmatter.com/training/hands-on-ember/"
   force = true
 
 [[redirects]]
   from = "https://git-workshop.simplabs.com/*"
-  to = "https://mainmatter.com/services/workshops/effective-git/"
+  to = "https://mainmatter.com/training/effective-git/"
   force = true
 
 # redirect old simplabs.com URLs
 [[redirects]]
   from = "/resources/workshop/digital-product-strategy"
-  to = "/services/workshops/digital-product-strategy/"
+  to = "/training/digital-product-strategy/"
 
 [[redirects]]
   from = "/resources/workshop/digital-product-strategy"
-  to = "/services/workshops/digital-product-strategy/"
+  to = "/training/digital-product-strategy/"
 
 [[redirects]]
   from = "/resources/workshop/design-system-kickoff-interface-inventory"
-  to = "/services/workshops/design-system-kickoff-interface-inventory/"
+  to = "/training/design-system-kickoff-interface-inventory/"
 
 [[redirects]]
   from = "/resources/workshop/hands-on-ember"
-  to = "/services/workshops/hands-on-ember/"
+  to = "/training/hands-on-ember/"
 
 [[redirects]]
   from = "/resources/workshop/effective-git"
-  to = "/services/workshops/hands-on-ember/"
+  to = "/training/hands-on-ember/"
 
 [[redirects]]
   from = "/resources"
@@ -165,7 +170,15 @@
 
 [[redirects]]
   from = "/services/training"
-  to = "/services/workshops/"
+  to = "/training/"
+
+[[redirects]]
+  from = "/workshops/"
+  to = "/training/"
+
+[[redirects]]
+  from = "/services/workshops/*"
+  to = "/training/:splat"
 
 [[redirects]]
   from = "/services/team-augmentation-and-training"
@@ -178,6 +191,14 @@
 [[redirects]]
   from = "/why-simplabs"
   to = "/"
+
+[[redirects]]
+  from = "/ember"
+  to = "/ember-consulting/"
+
+[[redirects]]
+  from = "/svelte"
+  to = "/svelte-consulting/"
 
 [[redirects]]
   from = "/rust"
@@ -196,27 +217,40 @@
   from = "/embroider-initiative"
   to = "/ember-initiative/"
 
+# redirect old Embroider/Vite upgrade to Ember initiative
+[[redirects]]
+  from = "/embroider-vite-upgrade"
+  to = "/ember-initiative/"
+
+# redirect /svelte-week to July '25 workshops
+[[redirects]]
+  from = "/svelte-week"
+  to = "/events/#svelte-5-and-runes"
+[[redirects]]
+  from = "/svelteweek"
+  to = "/events/#svelte-5-and-runes"
+
 # redirect old "Web-based Services in Rust" landing page to regular workshop
 [[redirects]]
   from = "https://rust-web-services-workshop.mainmatter.com/*"
-  to = "https://mainmatter.com/services/workshops/build-production-ready-apis-in-rust/"
+  to = "https://mainmatter.com/training/build-production-ready-apis-in-rust/"
   force = true
 
 # redirect old "Web-based Servides in Rust" workshop to new one
 [[redirects]]
-  from = "/services/workshops/web-based-services-in-rust"
-  to = "/services/workshops/build-production-ready-apis-in-rust/"
+  from = "/training/web-based-services-in-rust"
+  to = "/training/build-production-ready-apis-in-rust/"
 
 # redirect old "Svelte & SvelteKit" landing page to regular workshop
 [[redirects]]
-  from = "https://svelte-sveltekit-workshop.mainmatter.com/"
-  to = "https://mainmatter.com/services/workshops/svelte-and-sveltekit/"
+  from = "https://svelte-sveltekit-workshop.mainmatter.com/*"
+  to = "https://mainmatter.com/training/svelte-and-sveltekit/"
   force = true
 
 # redirect "Telemetry for Rust applications" landing page to regular workshop
 [[redirects]]
-  from = "https://rust-telemetry-workshop.mainmatter.com/"
-  to = "https://mainmatter.com/services/workshops/telemetry-for-rust-apis/"
+  from = "https://rust-telemetry-workshop.mainmatter.com/*"
+  to = "https://mainmatter.com/training/telemetry-for-rust-apis/"
   force = true
 
 # redirect wrongly published "Global state in svelte 5" post to new post
@@ -224,6 +258,17 @@
   from = "https://mainmatter.com/blog/2025/02/01/global-state-in-svelte-5/"
   to = "https://mainmatter.com/blog/2025/03/11/global-state-in-svelte-5/"
   force = true
+
+# redirect exercises.mainmatter.com to Rust Exercises
+[[redirects]]
+  from = "https://exercises.mainmatter.com/*"
+  to = "https://rust-exercises.com"
+
+# redirect the former agentic engineering offering
+[[redirects]]
+  from = "/services/agentic-engineering/"
+  to = "/services/frontend-engineering/"
+  status = 301
 
 # serve 404 for all paths that don't exist
 [[redirects]]

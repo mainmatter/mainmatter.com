@@ -1,7 +1,7 @@
 ---
 title: "Digital product strategy workshop"
 tags: "strategy"
-format: "Collaborative Workshop: 1–2 days"
+format: "1–2 days"
 subtext: "Bookable on request – on-site or remote"
 description: A 1-2 days workshop in which we will collaborate to formulate a clear product vision, establishing a blueprint for your digital product's development process. This workshop is a great kickoff for an MVP project.
 introduction: <p>In this workshop we will collaborate to formulate a clear product vision, establishing a blueprint for your digital product's development process. This workshop is a great kickoff for an MVP project. Before starting out, we will gain an overview of your business. Understanding the fundamentals such as your business model, competitor analysis, and users is an essential first step for this strategy workshop.</p>
@@ -10,14 +10,14 @@ hero:
   image: "/assets/images/workshops/digital-product-strategy/digital-product-strategy-workshop-hero.jpg"
   imageAlt: "Hand-drawn wireframes and colorful Post-it notes on a desk"
 og:
-  image: /assets/images/workshops/digital-product-strategy/og-image.jpg
+  image: /assets/images/workshops/digital-product-strategy/og-image.webp
 topics:
   - title: Understanding the product
     text: >
       Go over your goals, desired features, mission statement, and possible key performance indicators (KPIs). We also develop personas to gain a better understanding of who we are building this product for
 
 
-  - title: Minimum Viable Product (MVP)
+  - title: Minimum viable product (MVP)
     text: >
       Collaboratively strip down features and develop an understanding of the product's core functionality. The MVP is the sole focus for the rest of the exercises in the workshop
 
@@ -43,22 +43,8 @@ topics:
 
 
 leads:
-  - name: Florian Pichler
-    title: Consultant for Technology and Design
-    handle: pichfl
-    authorHandle: pichfl
-    image: /assets/images/authors/pichfl.jpg
-    bio: >
-      Florian bridges the gap between development and design, mentoring clients along the way. He created user experiences and design systems for established brands like Audi, BASF, BMW, and Zurich Insurance.
-
-
-  - name: Marco Otte-Witte
-    title: Founder and Managing Director at Mainmatter
-    handle: marcoow
-    authorHandle: marcoow
-    image: /assets/images/authors/marcoow.jpg
-    bio: >
-      Marco has been working in tech with startups and enterprises for 2 decades. He's helped companies bring relevant products to market in various industries – among them Blackberry, Generali and Experteer.
+  - handle: pichfl
+  - handle: marcoow
 ---
 
 <!--break-->
