@@ -143,18 +143,12 @@ jobs:
           name: book
           path: ${{ runner.temp }}/c-to-rust-migration-book
           if_no_artifact_found: ignore
-      # If no artifact was found (for example because it expired), the download
-      # step succeeds without files. In that case keep the published book as is.
       - name: Replace "Migrate C to Rust" HTML with the downloaded book
         env:
           BOOK_DOWNLOAD: ${{ runner.temp }}/c-to-rust-migration-book
           BOOK_TARGET: mdbook/c-to-rust-migration-book
         run: |
           set -euo pipefail
-          if [ ! -s "$BOOK_DOWNLOAD/index.html" ]; then
-            echo "::warning::No book artifact was downloaded (index.html missing), $BOOK_TARGET is left unchanged."
-            exit 0
-          fi
           rm -rf "$BOOK_TARGET"
           mkdir -p "$BOOK_TARGET"
           cp -R "$BOOK_DOWNLOAD/." "$BOOK_TARGET/"
