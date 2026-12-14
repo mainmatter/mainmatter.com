@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-28e83f9a.js";
+            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-f32475f9.js"></script>
+        <script src="../toc-2cb79be5.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -179,8 +179,8 @@
                     <main>
                         <h1 id="bit-flags"><a class="header" href="#bit-flags">Bit flags</a></h1>
 <p>C represents a set of independent options by assigning each option a bit:</p>
-<pre><code class="language-c">#define FIND_URLS             (1u &lt;&lt; 0)
-#define FIND_TAGS             (1u &lt;&lt; 1)
+<pre><code class="language-c">#define FIND_URLS (1u &lt;&lt; 0)
+#define FIND_TAGS (1u &lt;&lt; 1)
 #define FIND_CASE_INSENSITIVE (1u &lt;&lt; 2)
 
 size_t find_bookmarks(const struct Bookmark *bookmarks, size_t len,

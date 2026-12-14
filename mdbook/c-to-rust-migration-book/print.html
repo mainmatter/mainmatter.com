@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-28e83f9a.js";
+            window.path_to_searchindex_js = "searchindex-bb6cd48f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-f32475f9.js"></script>
+        <script src="toc-2cb79be5.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -203,17 +203,19 @@ side to the other.</p>
 <h2 id="methodology"><a class="header" href="#methodology">Methodology</a></h2>
 <p>This course is based on the “learn by doing” principle.<br>It has been designed to be interactive and hands-on.</p>
 <p><a href="https://mainmatter.com/rust-consulting/">Mainmatter</a> developed this course to
-be delivered in a classroom setting, over four days: each attendee advances
+be delivered in a classroom setting, over three days: each attendee advances
 through the lessons at their own pace, with an experienced instructor providing
 guidance, answering questions, and diving deeper into the topics as needed.<br>If you’d like to organize a private session for your company, please
 <a href="https://mainmatter.com/contact/">get in touch</a>.</p>
 <p>You can also take the course on your own, but we recommend you find a friend or
-a mentor to help you along the way should you get stuck.</p>
-<!--You can find solutions for all exercises in the
-[`solutions` branch of the GitHub repository](https://github.com/mainmatter/migrating-c-to-rust/tree/solutions).-->
+a mentor to help you along the way should you get stuck. You can find solutions
+for all exercises in the
+<a href="https://github.com/mainmatter/migrating-c-to-rust/tree/solutions"><code>solutions</code> branch of the GitHub repository</a>.</p>
 <h2 id="formats"><a class="header" href="#formats">Formats</a></h2>
-<p>You can go through the course material [in the browser]([TODO: insert URL]) or
-[download it as a PDF file]([TODO: insert URL]), for offline reading.</p>
+<p>You can go through the course material
+<a href="https://mainmatter.com/c-to-rust-migration-book/course/">in the browser</a> or
+<a href="https://mainmatter.com/assets/c-to-rust-migration-book.pdf">download it as a PDF file</a>,
+for offline reading.</p>
 <h2 id="structure"><a class="header" href="#structure">Structure</a></h2>
 <p>On the left side of the screen, you can see that the course is divided into
 sections. To verify your understanding, each section is paired with an exercise
@@ -237,10 +239,11 @@ solution.</p>
 <ul>
 <li>
 <p><a href="https://www.rust-lang.org/tools/install"><strong>Rust</strong></a>, installed through
-<code>rustup</code>. The repository pins a nightly toolchain in <code>rust-toolchain.toml</code>,
-because some of the tools the course uses, such as Miri, only run on nightly.
-<code>rustup</code> picks it up whenever you run <code>cargo</code> inside the repository. If it
-isn’t installed yet, run <code>rustup toolchain install</code> from the repository root.</p>
+<code>rustup</code>. The repository pins a single nightly in <code>rust-toolchain.toml</code>: some
+tools the course uses, such as Miri, only run on nightly, and the date matches
+the one <code>cheadergen</code> requires. <code>rustup</code> picks it up whenever you run <code>cargo</code>
+inside the repository. If it isn’t installed yet, run
+<code>rustup toolchain install</code> from the repository root.</p>
 </li>
 <li>
 <p><em>(Optional but recommended)</em> An IDE with Rust autocompletion support. We
@@ -248,12 +251,25 @@ recommend one of the following:</p>
 <ul>
 <li><a href="https://www.jetbrains.com/rust/">RustRover</a>;</li>
 <li><a href="https://code.visualstudio.com">Visual Studio Code</a> with the
-<a href="https://marketplace.visualstudio.com/items?itemName=matklad.rust-analyzer"><code>rust-analyzer</code></a>
+<a href="https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer"><code>rust-analyzer</code></a>
 extension.</li>
 </ul>
 </li>
 <li>
 <p>A C compiler. The one provided by your operating system will be good enough.</p>
+</li>
+<li>
+<p><strong>libclang</strong>, which <a href="https://rust-lang.github.io/rust-bindgen/"><code>bindgen</code></a>
+uses to parse C headers. Many systems already have it; if yours doesn’t,
+follow
+<a href="https://rust-lang.github.io/rust-bindgen/requirements.html"><code>bindgen</code>’s requirements page</a>.</p>
+</li>
+<li>
+<p><a href="https://cheadergen.com/getting-started/install.html"><strong><code>cheadergen</code></strong></a>, which
+generates C headers from Rust code. Install the CLI crate, <code>cheadergen_cli</code>
+(<code>cargo install cheadergen</code> fails: that crate is the library):</p>
+<pre><code class="language-bash">cargo install --locked cheadergen_cli --version 0.3.3
+</code></pre>
 </li>
 <li>
 <p>Two extra compilation targets. One exercise type-checks your bindings against
@@ -286,13 +302,24 @@ if needed.</p>
 <h2 id="authors"><a class="header" href="#authors">Authors</a></h2>
 <p>This course was written by <a href="https://jonaskruckenberg.de">Jonas Kruckenberg</a>,
 Engineering Consultant at <a href="https://mainmatter.com/rust-consulting/">Mainmatter</a>,
-and Artur Jakubiec.<br>Jonas Kruckenberg is a systems engineer working on operating systems and
+<a href="https://daxhuiberts.com/">Dax Huiberts</a>, Artur Jakubiec, and Magnus Markling.<br>Jonas Kruckenberg is a systems engineer working on operating systems and
 low-level infrastructure. He is the lead author of k23, an experimental
 high-reliability operating system. As a TC39 Invited Expert, he helps shape the
 future of the web by bringing non-browser perspectives to JavaScript language
-standardization.<br>Artur Jakubiec is a long-time C/C++ engineer and was one of the main developers
-of Cubasis. He is now a tech lead at a company building enterprise SaaS
-productivity software, currently migrating it from C++ to Rust.</p>
+standardization.<br>Dax Huiberts is a Rust Engineering Consultant with Mainmatter. He has 20 years
+of experience building and scaling production systems, and specializes in
+turning slow, fragile systems into fast, reliable ones, from
+performance-critical Rust to thorough PostgreSQL tuning.<br>Artur Jakubiec is a long-time C/C++ engineer and was one of the main developers
+of Cubasis. He is now a Rust Engineering Consultant with Mainmatter.<br>Magnus Markling has been building software professionally since 2006. He spent
+more than a decade on minPension.se, eventually as its lead architect. Over that
+time he evolved it from a monolith into a distributed system as it grew from
+500,000 to 3.9 million users. More recently he has worked on migrating a large C
+codebase to Rust, with a focus on FFI boundaries. He is an independent Rust
+engineer working with Mainmatter and runs workshops based on this book.</p>
+<p><a href="https://mainmatter.com/rust-consulting/">Mainmatter</a> is an engineering
+consultancy specializing in Rust. We offer engineering services, training, and
+mentorship to companies that aim to migrate from C to Rust or introduce Rust
+into an existing codebase.</p>
 <h2 id="license"><a class="header" href="#license">License</a></h2>
 <p>Copyright © 2024- Mainmatter GmbH (https://mainmatter.com), released under the
 <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm-Noncommercial-1.0.0</a>.</p>
@@ -474,6 +501,11 @@ change.</p>
 let p = &amp;x as *const i32 as *mut i32;
 // error: assigning to `&amp;T` is undefined behavior, consider using an `UnsafeCell`
 unsafe { *p = 20 };</code></pre>
+<p>That error doesn’t come from the type system or the borrow checker. It comes
+from a lint, <code>invalid_reference_casting</code>, which is set to deny by default. The
+lint looks for one pattern within a function: a <code>&amp;T</code> cast to a <code>*mut T</code> and then
+written through. It’s a heuristic for a common mistake, and it doesn’t prove
+anything about your code.</p>
 <p>It doesn’t catch the less obvious ones. This example compiles, runs, and prints
 <code>20</code>, but it is undefined behavior all the same:</p>
 <pre><code class="language-rust no_run">let mut x = 10_i32;
@@ -484,7 +516,9 @@ let r = &amp;x;
 unsafe { *p = 20 };
 println!("{r}");</code></pre>
 <p>The borrow checker only tracks references, so it has no idea <code>p</code> and <code>r</code> point
-to the same value. Miri does catch it and reports undefined behavior;
+to the same value. This time <code>p</code> comes from <code>&amp;mut x</code>, so the cast itself is
+fine. The problem is writing through <code>p</code> while <code>r</code> is alive, and that’s a
+pattern the lint can’t see. Miri does catch it and reports undefined behavior;
 <a href="#dynamic-analysis-with-miri">Dynamic analysis with Miri</a> puts it to work on a
 real port.</p>
 <p>Keep in mind that C’s <code>const</code> is a convention. A C function that takes a
@@ -668,9 +702,9 @@ field, and its size is rounded up to a multiple of that alignment, so that the
 next value in an array starts aligned too.</p>
 <p>Here is a C struct and its layout:</p>
 <pre><code class="language-c">struct sample {
-    bool flag;
-    uint32_t value;
-    uint8_t tag;
+  bool flag;
+  uint32_t value;
+  uint8_t tag;
 };
 </code></pre>
 <pre><code class="language-text">offset  0      1              4             8      9          12
@@ -734,7 +768,7 @@ hardware needs for it. <a href="#fr-1-1-1">↩</a></p>
 </li>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="chapter-2-basics"><a class="header" href="#chapter-2-basics">Chapter 2: Basics</a></h1>
+<h1 id="chapter-2-crust-interop"><a class="header" href="#chapter-2-crust-interop">Chapter 2: C/Rust interop</a></h1>
 <p>In this chapter we’ll cover the FFI foundations: what FFI is, how we use it to
 interoperate between C and Rust, and the common pitfalls.</p>
 <p>We start with the mechanics of declaring and exporting functions, then work
@@ -963,8 +997,8 @@ stored inline in the struct, exactly as in C.</li>
 <p>A C function can take or return a struct by value, or work through a pointer to
 one:</p>
 <pre><code class="language-c">struct Point {
-    double x;
-    double y;
+  double x;
+  double y;
 };
 
 struct Point midpoint(struct Point a, struct Point b);
@@ -1000,10 +1034,11 @@ but some ABIs pass a struct differently from the bare value inside it.
 <code>repr(transparent)</code> guarantees they’re passed the same way.</p>
 <h2 id="head-to-the-exercise-6"><a class="header" href="#head-to-the-exercise-6">Head to the exercise</a></h2>
 <p>The exercise gives you a C header, and you write the matching Rust types from
-scratch. <code>Point</code> is a plain struct of two <code>double</code>s. <code>Shape</code> holds an array, a
-nested <code>Point</code>, and a pointer that may be null. <code>Fd</code> wraps an <code>int</code>. The tests
-compare the size, alignment, and field offsets of each type against what the C
-compiler reports for the same header.</p>
+scratch. <code>Point</code> is a plain struct of two <code>double</code>s. <code>Shape</code> holds a one-byte
+<code>kind</code>, a fixed-size <code>name</code> array, a nested <code>Point</code>, a <code>parent</code> pointer that may
+be null, and a <code>uint32_t</code> <code>id</code>. <code>Fd</code> wraps an <code>int</code>. The tests compare the size,
+alignment, and field offsets of each type against what the C compiler reports
+for the same header.</p>
 <h2 id="exercise-8"><a class="header" href="#exercise-8">Exercise</a></h2>
 <p>The exercise for this section is located in <a href="https://github.com/mainmatter/migrating-c-to-rust/tree/main/exercises/02_basics/03_structs"><code>02_basics/03_structs</code></a></p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -1067,11 +1102,11 @@ run.</p>
 <p>C often pairs an integer tag with a union, and relies on convention to keep the
 two in sync:</p>
 <pre><code class="language-c">struct Value {
-    int kind; /* VALUE_INT or VALUE_FLOAT */
-    union {
-        int64_t i;
-        double f;
-    } data;
+  int kind; /* VALUE_INT or VALUE_FLOAT */
+  union {
+    int64_t i;
+    double f;
+  } data;
 };
 </code></pre>
 <p>Mirror that layout as it is, with a <code>repr(C)</code> struct and a <code>repr(C)</code> union, and
@@ -1545,12 +1580,13 @@ pub extern "C" fn bm_strlower(s: *mut c_char) {
 }</code></pre>
 <p>What’s still missing is a header file that tells the C compiler about the API.
 You could write it by hand, but you’d be maintaining two sources of truth.
-<strong><a href="https://github.com/LukeMathWalker/cheadergen"><code>cheadergen</code></a></strong> (the inverse of <a href="https://rust-lang.github.io/rust-bindgen/"><code>bindgen</code></a>) generates C
+<strong><a href="https://github.com/LukeMathWalker/officina/tree/main/cheadergen"><code>cheadergen</code></a></strong> (the inverse of <a href="https://rust-lang.github.io/rust-bindgen/"><code>bindgen</code></a>) generates C
 headers from Rust code.</p>
 <p><code>cheadergen</code>, created and maintained by our colleague Luca Palmieri, reads your
 Rust code and generates a C header for the relevant FFI-visible symbols.</p>
-<p>Install the CLI from the
-<a href="https://github.com/LukeMathWalker/cheadergen/releases"><code>cheadergen</code> releases page</a>.</p>
+<p>If you haven’t installed it yet, follow the
+<a href="https://cheadergen.com/getting-started/install.html"><code>cheadergen</code> install guide</a>,
+or the steps in the course requirements.</p>
 <p>Then you can run the following command in your crate root (for example, the
 current exercise crate):</p>
 <pre><code class="language-sh">cheadergen generate
@@ -1760,7 +1796,7 @@ most interesting is the
 </li>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="chapter-3-intermediate"><a class="header" href="#chapter-3-intermediate">Chapter 3: Intermediate</a></h1>
+<h1 id="chapter-3-rewriting-a-c-module"><a class="header" href="#chapter-3-rewriting-a-c-module">Chapter 3: Rewriting a C module</a></h1>
 <p>From now on we will be porting a “real” C application: the <code>bm</code> bookmark manager
 CLI. We will learn how to approach real-world codebases, structure our approach,
 and debug our code when it breaks.</p>
@@ -1778,6 +1814,36 @@ undefined behavior with Miri, and benchmark the port against the C baseline.</p>
 generated bindings, FFI-safe types, and how to design a boundary that acts as a
 firewall. Now we’ll put them to work on a real codebase. Meet <code>bm</code>, a small
 bookmark manager CLI written in C.</p>
+<h2 id="take-bm-for-a-spin"><a class="header" href="#take-bm-for-a-spin">Take <code>bm</code> for a spin</a></h2>
+<p>Before porting any of it, build <code>bm</code> and use it for a minute. It’s easier to
+reason about a module once you’ve seen what the program does with it:</p>
+<pre><code class="language-sh">cd exercises/_bm
+make
+./bm
+</code></pre>
+<p>Without arguments, <code>bm</code> prints its usage. Add a couple of bookmarks, then look
+them up again:</p>
+<pre><code class="language-sh">./bm add https://www.rust-lang.org/ --tag rust --tag lang
+./bm add https://en.cppreference.com/w/c --tag c --tag reference
+./bm find rust
+./bm list
+</code></pre>
+<p><code>find</code> prints matching bookmarks, one per line, and <code>list</code> prints how many
+bookmarks carry each tag. Your bookmarks live in <code>bookmarks.bm</code> in the current
+directory. The <code>BM_DB</code> environment variable points <code>bm</code> at a different database.
+<code>fixtures/sample.bm</code> has about 50 entries to explore:</p>
+<pre><code class="language-sh">BM_DB=fixtures/sample.bm ./bm find blog
+BM_DB=fixtures/sample.bm ./bm list
+</code></pre>
+<p><code>fixtures/corrupt.bm</code> shows the error path instead. Its fourth line is the first
+URL again with a different case, so loading stops at a duplicate and <code>bm</code>
+refuses to open the database:</p>
+<pre><code class="language-sh">BM_DB=fixtures/corrupt.bm ./bm list
+</code></pre>
+<p>Stick to <code>find</code> and <code>list</code> on the fixtures: <code>add</code>, <code>del</code>, and <code>tag</code> rewrite the
+database they’re pointed at. <code>make clean</code> removes the binary and your own
+<code>bookmarks.bm</code>.</p>
+<h2 id="the-source-code"><a class="header" href="#the-source-code">The source code</a></h2>
 <p>Here is an overview of the C source code:</p>
 <pre><code class="language-text">exercises/_bm/src/
 ├── bookmark.c    the Bookmark type
@@ -2008,13 +2074,6 @@ different allocation system while still using standard owning types such as
 <code>Box</code> and <code>Vec</code>.</p>
 </li>
 </ol>
-<h2 id="spotting-allocator-mismatches"><a class="header" href="#spotting-allocator-mismatches">Spotting allocator mismatches</a></h2>
-<p>Tools like Valgrind give every allocation a birth certificate: run the test
-binary under <code>valgrind --leak-check=full</code> and it will tell you not just that a
-block leaked, but which call stack allocated it.</p>
-<p>Valgrind has no Apple Silicon support, so on an M-series Mac reach for <code>leaks</code>,
-for AddressSanitizer via <code>-Zsanitizer=address</code>, or, for the Rust side of the
-boundary, for Miri, which we cover in a later section.</p>
 <h2 id="head-to-the-exercise-16"><a class="header" href="#head-to-the-exercise-16">Head to the exercise</a></h2>
 <p>In <code>exercises/03_intermediate/02_allocators</code>, you’ll write a global allocator
 that wraps the system allocator and counts every allocation and deallocation.
@@ -2094,14 +2153,14 @@ open. It covers both directions in one place.</p>
 Set a breakpoint on it, run the program, and look at the stack when execution
 stops (output abbreviated):</p>
 <pre><code class="language-text">(lldb) b bm_shout
-Breakpoint 1: where = bm`bm_shout at shout.c:6
+Breakpoint 1: where = bm_lldb_gdb`bm_shout at shout.c:7
 (lldb) run
 Process 51234 stopped
 * thread #1, stop reason = breakpoint 1.1
-  * frame #0: bm`bm_shout at shout.c:6
-    frame #1: bm`bm_lldb_gdb::shout at lib.rs:17
-    frame #2: bm`bm_lldb_gdb::demo at lib.rs:30
-    frame #3: bm`main at main.rs:2
+  * frame #0: bm_lldb_gdb`bm_shout at shout.c:7
+    frame #1: bm_lldb_gdb`bm_lldb_gdb::shout at lib.rs:17
+    frame #2: bm_lldb_gdb`bm_lldb_gdb::demo at lib.rs:30
+    frame #3: bm_lldb_gdb`bm_lldb_gdb::main at main.rs:2
 </code></pre>
 <p>C frames and Rust frames are interleaved, and the numbering tells you which way
 to walk: frame #0 is where execution stopped, and every higher number is one of
@@ -2332,8 +2391,7 @@ iterator operation.</p>
 <p>Some C functions return values by writing them through pointer arguments. These
 arguments are called out-parameters. For example, this function splits a
 duration into minutes and seconds:</p>
-<pre><code class="language-c">void split_duration(uint32_t total_seconds,
-                    uint32_t *out_minutes,
+<pre><code class="language-c">void split_duration(uint32_t total_seconds, uint32_t *out_minutes,
                     uint32_t *out_seconds);
 </code></pre>
 <p><code>total_seconds</code> is an input. The function writes its two results through
@@ -2406,10 +2464,10 @@ changing its <code>void bm_page_location(...)</code> contract.</p>
 <p>C APIs commonly report the outcome of an operation with an enum, with one
 variant for success and one for each kind of failure:</p>
 <pre><code class="language-c">typedef enum {
-    BM_OK = 0,
-    BM_ERR_NOT_FOUND = 1,
-    BM_ERR_IO = 2,
-    BM_ERR_INVALID_INPUT = 3,
+  BM_OK = 0,
+  BM_ERR_NOT_FOUND = 1,
+  BM_ERR_IO = 2,
+  BM_ERR_INVALID_INPUT = 3,
 } BmStatus;
 
 BmStatus remove_bookmark(struct Store *store, const char *url);
@@ -2607,8 +2665,8 @@ into the input, so it’s valid only while that input string is alive.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="bit-flags"><a class="header" href="#bit-flags">Bit flags</a></h1>
 <p>C represents a set of independent options by assigning each option a bit:</p>
-<pre><code class="language-c">#define FIND_URLS             (1u &lt;&lt; 0)
-#define FIND_TAGS             (1u &lt;&lt; 1)
+<pre><code class="language-c">#define FIND_URLS (1u &lt;&lt; 0)
+#define FIND_TAGS (1u &lt;&lt; 1)
 #define FIND_CASE_INSENSITIVE (1u &lt;&lt; 2)
 
 size_t find_bookmarks(const struct Bookmark *bookmarks, size_t len,
@@ -2686,8 +2744,8 @@ iteration stops, and computes a result. A literal Rust port can preserve all of
 that machinery even after the data has become a safe Rust collection.</p>
 <p>Consider this loop from <code>bm</code>:</p>
 <pre><code class="language-c">for (size_t i = 0; i &lt; b-&gt;n_tags; i++) {
-    if (strstr(b-&gt;tags[i], query))
-        return 1;
+  if (strstr(b-&gt;tags[i], query))
+    return 1;
 }
 return 0;
 </code></pre>
@@ -2732,8 +2790,8 @@ should all stay the same.</p>
 reaches the NUL terminator:</p>
 <pre><code class="language-c">size_t n = 0;
 for (const char *p = s; *p; p++) {
-    if (*p == ',')
-        n++;
+  if (*p == ',')
+    n++;
 }
 </code></pre>
 <p>A literal port keeps the raw pointer, which means every read and every step is
@@ -3066,35 +3124,6 @@ functions that occupy the widest frames in the profile. Those are where the
 sampled CPU time accumulated. Then record a profile for the C implementation, or
 for the version before your change, and compare it with the new profile. This
 shows which functions now take more CPU time and explains the slower benchmark.</p>
-<p><a href="https://docs.rs/hotpath/latest/hotpath/">Hotpath</a> is useful when you want timing or allocation measurements for
-a small set of functions in an application. Its instrumentation is disabled
-unless you enable the corresponding Cargo features:</p>
-<pre><code class="language-toml"># Cargo.toml
-[dependencies]
-hotpath = "0.24"
-
-[features]
-hotpath = ["hotpath/hotpath"]
-hotpath-alloc = ["hotpath/hotpath-alloc"]
-</code></pre>
-<p>Mark the functions you want to measure and the application’s entry point:</p>
-<pre><code class="language-rust no_run">#[hotpath::measure] // time every call to this function
-fn normalize_url(raw: &amp;str) -&gt; String {
-    // ...
-}
-
-#[hotpath::main] // install the reporter, print the table on exit
-fn main() {
-    // ...
-}</code></pre>
-<pre><code class="language-bash">cargo run --release --features='hotpath,hotpath-alloc'
-</code></pre>
-<p>Hotpath can also write JSON reports for CI. Its <code>hotpath-utils</code> command compares
-reports from the pull request and the base branch, including per-function timing
-and allocation differences.<sup class="footnote-reference" id="fr-hotpath-ci-1"><a href="#footnote-hotpath-ci">3</a></sup> This is useful for watching a few
-representative application paths. Keep Divan for controlled microbenchmarks, and
-disable Hotpath while collecting the final Divan numbers because instrumentation
-changes the code being measured.</p>
 <h2 id="head-to-the-exercise-25"><a class="header" href="#head-to-the-exercise-25">Head to the exercise</a></h2>
 <p>The exercise is in <code>exercises/03_intermediate/11_benchmarking</code>. It ships with
 the C benchmark. Replace the <code>bm_normalize_url_rust</code> stub and add the matching
@@ -3117,10 +3146,6 @@ the current status of <code>#[bench]</code> and <code>test::Bencher</code>. <a h
 <p>The <code>cc</code> crate reads the optimization level from Cargo’s <code>OPT_LEVEL</code>
 environment variable. See the
 <a href="https://docs.rs/cc/latest/cc/struct.Build.html#method.opt_level"><code>cc::Build::opt_level</code> documentation</a>. <a href="#fr-cc-opt-1">↩</a></p>
-</li>
-<li id="footnote-hotpath-ci">
-<p>The <a href="https://hotpath.rs/ci_integration">Hotpath CI guide</a> shows how to produce the head
-and base JSON reports and compare them in GitHub Actions. <a href="#fr-hotpath-ci-1">↩</a></p>
 </li>
 </ol>
 

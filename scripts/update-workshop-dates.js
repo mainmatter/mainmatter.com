@@ -1,7 +1,7 @@
 import { globSync } from "glob";
 import matter from "gray-matter";
 import { readFileSync, writeFileSync } from "node:fs";
-import got from "got";
+import got, { HTTPError } from "got";
 
 const workshops = globSync("src/workshops/**/*.md");
 
@@ -14,7 +14,16 @@ const TODAY = new Date();
     const { content, data } = matter(raw);
     const { ticket_tailor_event_series_id: ticketTailorEventSeriesId } = data;
     if (ticketTailorEventSeriesId) {
-      const events = await getUpcomingEventOccurences(ticketTailorEventSeriesId);
+      const events = await getUpcomingEventOccurences(ticketTailorEventSeriesId).catch(error => {
+        if (error instanceof HTTPError && error.response.statusCode === 404) {
+          console.warn(
+            `Ticket Tailor event series ${ticketTailorEventSeriesId} not found. Clearing dates for ${workshop}.`
+          );
+          return [];
+        }
+
+        throw error;
+      });
 
       data.upcomingDates = events.map(e => {
         return {

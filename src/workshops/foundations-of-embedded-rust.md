@@ -1,5 +1,8 @@
 ---
 title: "Foundations of embedded Rust"
+level: Advanced
+catalogTopic: Embedded Rust
+cardSummary: "Build bare-metal applications in Rust. For embedded developers with C or C++ experience."
 tags: "rust"
 format: "3 days"
 subtext: "Bookable for teams – on-site or remote"
