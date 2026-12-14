@@ -20,7 +20,7 @@
   margin: 0 0 0.5rem;
 }
 
-.footer__brand svg {
+.footer__logo svg {
   width: 13.5rem;
 }
 
@@ -114,7 +114,7 @@
   .footer__logo {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     flex: 0 0 auto;
     margin: 0 rem-calc(56) 0 0;
   }

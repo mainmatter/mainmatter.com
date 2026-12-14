@@ -21,8 +21,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  --color-link-primary: var(--color-purple);
-  --color-link-primary-hover: var(--color-white);
+
+  .btn-primary {
+    cursor: pointer;
+  }
 }
 
 .newsletter-signup__input {
@@ -86,9 +88,5 @@
 @media (min-width: $breakpoint-l) {
   .newsletter-banner__content {
     padding: 8rem 0;
-  }
-
-  .footer:not(.footer--minimal) .footer__logo {
-    justify-content: flex-start;
   }
 }
