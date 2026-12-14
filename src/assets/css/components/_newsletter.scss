@@ -3,6 +3,10 @@
 .newsletter-banner {
   color: var(--color-black);
 
+  .newsletter-signup__input::placeholder {
+    font-size: clamp(1rem, 0.875rem + 0.5vw, 1.25rem);
+  }
+
   .btn-primary {
     background-color: var(--color-black);
     color: var(--color-white);
