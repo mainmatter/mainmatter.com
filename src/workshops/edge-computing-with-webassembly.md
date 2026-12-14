@@ -14,6 +14,7 @@ hero:
   imageAlt: "A dense, abstract network of thin black lines and nodes forming geometric, web-like connections against a light background."
 og:
   image: /assets/images/workshops/edge-computing-with-webassembly/og-image.webp
+ticket_tailor_event_series_id: es_2584678
 topics:
   - title: Getting started with WebAssembly
     text: >
