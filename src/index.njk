@@ -13,6 +13,7 @@ eleventyImport:
 {% from "quote.njk" import quote %}
 {% from "image-aspect-ratio.njk" import imageAspectRatio %}
 {% from "contact-form-LP.njk" import contactFormLP %}
+{% from "newsletter-banner.njk" import newsletterBanner %}
 {%
   set 'tech_1' = {
   "logo": "rust",
@@ -114,6 +115,8 @@ eleventyImport:
 {{ imageList(images) }}
 
 {{ contactFormLP(null) }}
+
+{{ newsletterBanner() }}
 
 <section>
   {%
