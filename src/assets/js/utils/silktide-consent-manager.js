@@ -29,6 +29,8 @@ class SilktideConsentManager {
     this.preferences = null;
     this.icon = null;
     this.backdrop = null;
+    this.preferencesTrigger = null;
+    this.inertBackground = [];
     this.localStorageAvailable = this._checkLocalStorageAvailable();
     this._needsReload = false;
 
@@ -153,6 +155,8 @@ class SilktideConsentManager {
    * Clean up and remove all consent manager elements from the DOM
    */
   destroy() {
+    this.toggleModal(false);
+
     // Remove all consent manager elements from the DOM
     if (this.wrapper && this.wrapper.parentNode) {
       this.wrapper.parentNode.removeChild(this.wrapper);
@@ -1015,17 +1019,13 @@ class SilktideConsentManager {
       this.config.text?.preferences?.description ||
       "<p>We respect your right to privacy. You can choose not to allow some types of cookies. Your cookie preferences will apply across our website.</p>";
 
-    // Preferences button
-    const preferencesButtonLabel = this.config.text?.prompt?.preferencesButtonAccessibleLabel;
-
-    const closeModalButton = `<button class="stcm-modal-close"${preferencesButtonLabel ? ` aria-label="${preferencesButtonLabel}"` : ""}>
+    const closeModalButton = `<button class="stcm-modal-close" aria-label="Close cookie preferences">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M19.4081 3.41559C20.189 2.6347 20.189 1.36655 19.4081 0.585663C18.6272 -0.195221 17.3591 -0.195221 16.5782 0.585663L10 7.17008L3.41559 0.59191C2.6347 -0.188974 1.36655 -0.188974 0.585663 0.59191C-0.195221 1.37279 -0.195221 2.64095 0.585663 3.42183L7.17008 10L0.59191 16.5844C-0.188974 17.3653 -0.188974 18.6335 0.59191 19.4143C1.37279 20.1952 2.64095 20.1952 3.42183 19.4143L10 12.8299L16.5844 19.4081C17.3653 20.189 18.6335 20.189 19.4143 19.4081C20.1952 18.6272 20.1952 17.3591 19.4143 16.5782L12.8299 10L19.4081 3.41559Z"/>
       </svg>
     </button>`;
 
     const consentTypes = this.config.consentTypes || [];
-    const acceptedConsentMap = this.getAcceptedConsents();
 
     // Save button
     const saveButtonText = this.config.text?.preferences?.saveButtonText || "Save and close";
@@ -1050,24 +1050,26 @@ class SilktideConsentManager {
 
     // Credit link
     const creditLinkText =
-      this.config.text?.preferences?.creditLinkText || "Get this consent manager for free";
+      this.config.text?.preferences?.creditLinkText ?? "Get this consent manager for free";
     const creditLinkAccessibleLabel = this.config.text?.preferences?.creditLinkAccessibleLabel;
-    const creditLink = `<a class="stcm-credit-link" href="https://silktide.com/consent-manager" target="_blank" rel="noreferrer"${
-      creditLinkAccessibleLabel && creditLinkAccessibleLabel !== creditLinkText
-        ? ` aria-label="${creditLinkAccessibleLabel}"`
-        : ""
-    }>${creditLinkText}</a>`;
+    const creditLink = creditLinkText.trim()
+      ? `<a class="stcm-credit-link" href="https://silktide.com/consent-manager" target="_blank" rel="noreferrer"${
+          creditLinkAccessibleLabel && creditLinkAccessibleLabel !== creditLinkText
+            ? ` aria-label="${creditLinkAccessibleLabel}"`
+            : ""
+        }>${creditLinkText}</a>`
+      : "";
 
     const modalContent = `
       <header>
-        <h1>${preferencesTitle}</h1>
+        <h1 id="stcm-modal-title">${preferencesTitle}</h1>
         ${closeModalButton}
       </header>
       ${preferencesDescription}
       <section id="stcm-form">
         ${consentTypes
           .map(type => {
-            const accepted = acceptedConsentMap[type.id];
+            const accepted = this.getConsentChoice(type.id);
             let isChecked = false;
 
             // if it's accepted then show as checked
@@ -1082,11 +1084,11 @@ class SilktideConsentManager {
 
             return `
             <fieldset>
-              <legend>${type.label}</legend>
+              <legend id="stcm-label-${type.id}">${type.label}</legend>
               <div class="stcm-consent-row">
-                <div class="stcm-consent-description">${type.description}</div>
+                <div class="stcm-consent-description" id="stcm-description-${type.id}">${type.description}</div>
                 <label class="stcm-toggle" for="consent-${type.id}">
-                  <input type="checkbox" id="consent-${type.id}" ${
+                  <input type="checkbox" id="consent-${type.id}" aria-labelledby="stcm-label-${type.id}" aria-describedby="stcm-description-${type.id}" ${
                     type.required ? "checked disabled" : isChecked ? "checked" : ""
                   } />
                   <span class="stcm-toggle-track" aria-hidden="true"></span>
@@ -1113,17 +1115,28 @@ class SilktideConsentManager {
   createModal() {
     // Create preferences element
     this.preferences = this.createWrapperChild(this.getModalContent(), "stcm-modal");
+    this.preferences.setAttribute("role", "dialog");
+    this.preferences.setAttribute("aria-modal", "true");
+    this.preferences.setAttribute("aria-labelledby", "stcm-modal-title");
   }
 
-  toggleModal(show) {
+  toggleModal(show, trigger = document.activeElement) {
     if (!this.preferences) return;
+    if (show === (this.preferences.style.display === "flex")) return;
 
     this.preferences.style.display = show ? "flex" : "none";
 
     if (show) {
+      this.preferencesTrigger = trigger;
       this.showBackdrop();
       this.hideCookieIcon();
-      this.removeBanner();
+      if (this.prompt) this.prompt.style.display = "none";
+      this.inertBackground = Array.from(document.body.children).filter(
+        element => element instanceof HTMLElement && element !== this.wrapper && !element.inert
+      );
+      this.inertBackground.forEach(element => {
+        element.inert = true;
+      });
       this.preventBodyScroll();
 
       // Focus the close button
@@ -1141,6 +1154,27 @@ class SilktideConsentManager {
       this.hideBackdrop();
       this.showCookieIcon();
       this.allowBodyScroll();
+      this.inertBackground.forEach(element => {
+        element.inert = false;
+      });
+      this.inertBackground = [];
+      if (this.prompt) this.prompt.style.display = "";
+
+      const focusTarget = this.preferencesTrigger?.isConnected
+        ? this.preferencesTrigger
+        : this.config.preferencesFocusFallback;
+      focusTarget?.focus();
+      if (document.activeElement === document.body) {
+        const main = document.querySelector("main");
+        if (main) {
+          if (!main.hasAttribute("tabindex")) {
+            main.tabIndex = -1;
+            main.addEventListener("blur", () => main.removeAttribute("tabindex"), { once: true });
+          }
+          main.focus();
+        }
+      }
+      this.preferencesTrigger = null;
 
       // Trigger optional onPreferencesClose callback
       if (typeof this.config.onPreferencesClose === "function") {
@@ -1274,8 +1308,7 @@ class SilktideConsentManager {
       acceptButton?.addEventListener("click", () => this.handleConsentChoice(true));
       rejectButton?.addEventListener("click", () => this.handleConsentChoice(false));
       preferencesButton?.addEventListener("click", () => {
-        this.showBackdrop();
-        this.toggleModal(true);
+        this.toggleModal(true, preferencesButton);
       });
 
       // Focus Trap
@@ -1308,13 +1341,7 @@ class SilktideConsentManager {
       const rejectAllButton = this.preferences.querySelector(".stcm-modal-reject-all");
 
       // Close button - only closes modal, doesn't save or fire events
-      closeButton?.addEventListener("click", () => {
-        this.toggleModal(false);
-        this.hideBackdrop();
-
-        // If user hasn't made initial choice, show prompt again next time
-        // Otherwise, just close without doing anything
-      });
+      closeButton?.addEventListener("click", () => this.toggleModal(false));
 
       // Save button - reads checkbox states and batch updates
       saveButton?.addEventListener("click", () => {
@@ -1334,11 +1361,8 @@ class SilktideConsentManager {
         // Use batch update to set all consents at once (only fires if changes detected)
         this.batchUpdateConsents(consentStates);
 
-        // Close modal and show icon
-        this.toggleModal(false);
-        this.hideBackdrop();
         this.removeBanner();
-        this.showCookieIcon();
+        this.toggleModal(false);
       });
 
       // Reject All button - sets required to true, all others to false, then batch updates
@@ -1368,20 +1392,21 @@ class SilktideConsentManager {
         // Use batch update to set all consents at once
         this.batchUpdateConsents(consentStates);
 
-        // Close modal and show icon
-        this.toggleModal(false);
-        this.hideBackdrop();
         this.removeBanner();
-        this.showCookieIcon();
+        this.toggleModal(false);
       });
 
       // Preferences Focus Trap
-      const focusableElements = this.getFocusableElements(this.preferences);
-      const firstFocusableEl = focusableElements[0];
-      const lastFocusableEl = focusableElements[focusableElements.length - 1];
-
       this.preferences.addEventListener("keydown", e => {
         if (e.key === "Tab") {
+          const focusableElements = Array.from(this.getFocusableElements(this.preferences)).filter(
+            element =>
+              element.tabIndex >= 0 &&
+              !element.matches(":disabled") &&
+              element.getClientRects().length
+          );
+          const firstFocusableEl = focusableElements[0];
+          const lastFocusableEl = focusableElements[focusableElements.length - 1];
           if (e.shiftKey) {
             if (document.activeElement === firstFocusableEl) {
               lastFocusableEl.focus();
@@ -1395,11 +1420,10 @@ class SilktideConsentManager {
           }
         }
         if (e.key === "Escape") {
+          e.preventDefault();
           this.toggleModal(false);
         }
       });
-
-      closeButton?.focus();
 
       // Note: Checkboxes no longer trigger immediate consent updates
       // Users can toggle them freely, and consent is only updated when clicking "Save and Close"

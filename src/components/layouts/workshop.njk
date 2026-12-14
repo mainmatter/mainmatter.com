@@ -36,7 +36,7 @@ layout: "base"
           {% set workshopEndDate = date.endDate or date.end %}
           <li>
             {% if date.url %}
-              <a href="{{ date.url }}">
+              <a href="{{ date.url }}" data-workshop-ticket="{{ workshopDate }}">
                 <span>{{ workshopDate | dateRange(workshopEndDate) }}</span>
                 {% include 'svg/arrow.njk' %}
               </a>
@@ -151,7 +151,11 @@ layout: "base"
   %}
   {{ colorHero('purple', hero) }}
 
-  <div class="workshop-detail">
+  <div
+    class="workshop-detail"
+    data-workshop-analytics="{{ page.fileSlug }}"
+    data-workshop-category="{{ tags | first }}"
+  >
     <section class="container container--lg my-10" id="about">
       <div class="workshop-detail__richtext">
         <h2 class="mb-4">About this workshop</h2>
@@ -400,6 +404,8 @@ layout: "base"
           <h4 class="mt-2">Send us a message</h4>
           <form
             data-contact-form
+            data-workshop-analytics="{{ page.fileSlug }}"
+            data-workshop-category="{{ tags | first }}"
             class="contact-form__form"
             data-status="initial"
             data-action="https://hooks.mainmatter.com/hooks/catch/4837956/ur7jr6p/"

@@ -1,3 +1,5 @@
+import { captureWorkshopEvent } from "./posthog.js";
+
 const filterSlug = value => value.toLowerCase().replaceAll(" ", "-");
 
 const optionFromUrl = (select, slug) =>
@@ -11,6 +13,11 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
   const topicSummary = topicMenu.querySelector("summary");
   const topicInputs = [...topicMenu.querySelectorAll("[data-workshop-topic]")];
   const ticketsCheckbox = filters.querySelector("[data-workshop-tickets-only]");
+  const filterNames = new Map([
+    [levelSelect, "level"],
+    ...topicInputs.map(input => [input, "topic"]),
+    [ticketsCheckbox, "ticket_availability"],
+  ]);
   const count = filters.querySelector("[data-workshop-count]");
   const empty = catalog.querySelector("[data-workshop-empty]");
   const cards = [...catalog.querySelectorAll("[data-workshop-card]")];
@@ -46,7 +53,7 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url);
   }
 
-  function updateResults(animate = true) {
+  function updateResults(animate = true, changedFilter) {
     const previousPositions = new Map();
     const shouldAnimate =
       animate && !reducedMotion.matches && typeof catalog.animate === "function";
@@ -81,6 +88,15 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     const visibleCount = visibleCards.length;
     count.textContent = `${visibleCount} ${visibleCount === 1 ? "workshop" : "workshops"}`;
     empty.hidden = visibleCount !== 0;
+    if (changedFilter) {
+      captureWorkshopEvent("workshop_filter_changed", {
+        filter: changedFilter,
+        level: filterSlug(level) || "all",
+        topic: activeTopics.map(filterSlug).join(",") || "all",
+        tickets_only: individualsOnly,
+        result_count: visibleCount,
+      });
+    }
 
     if (!shouldAnimate) return;
 
@@ -119,7 +135,7 @@ for (const catalog of document.querySelectorAll("[data-workshop-catalog]")) {
     }
     if (topicInputs.includes(target) && target.checked) levelSelect.value = "";
     writeFiltersToUrl();
-    updateResults();
+    updateResults(true, filterNames.get(target));
   });
 
   document.addEventListener("click", ({ target }) => {

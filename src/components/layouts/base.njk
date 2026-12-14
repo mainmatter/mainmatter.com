@@ -164,7 +164,7 @@ meta:
       title="Mainmatter blog Atom"
     />
   </head>
-  <body data-js-enabled="false">
+  <body data-js-enabled="false" {% if posthogProduction %}data-posthog-production{% endif %}>
     <a class="skip-link" href="#main"> Skip to main content </a>
     {% if not hideNav %}
       {% include "global/nav.njk" %}
