@@ -10,9 +10,7 @@
           <span class="screenreader">Mainmatter</span>
         </a>
       </div>
-    {% endif %}
-    <div class="footer__main">
-      {% if not minimalFooter %}
+      <div class="footer__main">
         <nav class="footer__nav" aria-label="Footer">
           {% for menu in footerNavigation.menus %}
             <div class="footer__menu footer-menu">
@@ -27,9 +25,9 @@
             </div>
           {% endfor %}
         </nav>
-      {% endif %}
-      <div class="footer__newsletter">{{ newsletterSignup('footer-newsletter', footer=true) }}</div>
-    </div>
+        <div class="footer__newsletter">{{ newsletterSignup('footer-newsletter') }}</div>
+      </div>
+    {% endif %}
     <div class="footer__secondary">
       <span class="footer__copyright">© 2014 - {% copyrightYear %} Mainmatter GmbH</span>
       <a class="footer__inline-link" href="/imprint/">Imprint</a>

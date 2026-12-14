@@ -89,7 +89,7 @@
     margin: 0 0 3.25rem;
   }
 
-  .footer:not(.footer--minimal) .footer__main {
+  .footer__main {
     display: grid;
     column-gap: 5%;
     grid-auto-flow: column;
@@ -137,7 +137,7 @@
     margin: 0 rem-calc(56) 0 0;
   }
 
-  .footer:not(.footer--minimal) .footer__main {
+  .footer__main {
     column-gap: rem-calc(56);
   }
 

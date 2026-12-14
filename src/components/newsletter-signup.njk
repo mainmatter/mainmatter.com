@@ -1,8 +1,6 @@
-{% macro newsletterSignup(id, footer=false) %}
-  <h2 id="{{ id }}-title" {% if footer %}class="footer-menu__heading"{% endif %}>
-    Stay up to date
-  </h2>
-  <p class="{{ 'footer__newsletter-text' if footer else 'medium' }}">
+{% macro newsletterSignup(id) %}
+  <h2 id="{{ id }}-title">Stay up to date</h2>
+  <p class="medium">
     Subscribe to the Mainmatter newsletter for Rust and frontend content, upcoming events,
     workshops, and more.
   </p>
