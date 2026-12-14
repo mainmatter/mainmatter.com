@@ -10,26 +10,28 @@
           <span class="screenreader">Mainmatter</span>
         </a>
       </div>
-      <nav class="footer__nav" aria-label="Footer">
-        {% for menu in footerNavigation.menus %}
-          <div class="footer__menu footer-menu">
-            <h2 class="footer-menu__heading">{{ menu.heading }}</h2>
-            <ul class="footer-menu__list">
-              {% for item in menu.links %}
-                <li class="footer-menu__item">
-                  <a class="footer-menu__link" href="{{ item.link }}"> {{ item.text }} </a>
-                </li>
-              {% endfor %}
-            </ul>
-            {% if menu.heading == 'Connect' %}
-              <div class="footer__newsletter">
-                {{ newsletterSignup('footer-newsletter', footer=true) }}
-              </div>
-            {% endif %}
-          </div>
-        {% endfor %}
-      </nav>
     {% endif %}
+    <div class="footer__main">
+      {% if not minimalFooter %}
+        <nav class="footer__nav" aria-label="Footer">
+          {% for menu in footerNavigation.menus %}
+            <div class="footer__menu footer-menu">
+              <h2 class="footer-menu__heading">{{ menu.heading }}</h2>
+              <ul class="footer-menu__list">
+                {% for item in menu.links %}
+                  <li class="footer-menu__item">
+                    <a class="footer-menu__link" href="{{ item.link }}"> {{ item.text }} </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+        </nav>
+      {% endif %}
+      <div class="footer__newsletter">
+        {{ newsletterSignup('footer-newsletter', footer=true) }}
+      </div>
+    </div>
     <div class="footer__secondary">
       <span class="footer__copyright">© 2014 - {% copyrightYear %} Mainmatter GmbH</span>
       <a class="footer__inline-link" href="/imprint/">Imprint</a>
