@@ -2,11 +2,17 @@
 title: "Async Rust: concurrency you can reason about"
 level: Advanced
 catalogTopic: Backend development
-cardSummary: "Build an async service with Tokio and handle cancellation, backpressure, and shutdown."
-tags: "rust"
-format: "2 days"
-subtext: "Bookable for teams – on-site or remote"
-description: A 2-day workshop for Rust developers who want to stop guessing about async, covering Tokio, state ownership, cancellation, backpressure, graceful shutdown, and durability.
+cardSummary: >-
+  Build an async service with Tokio and handle cancellation, backpressure, and shutdown.
+
+
+tags: rust
+format: 2 days
+subtext: Bookable for teams – on-site or remote
+description: >-
+  A 2-day workshop for Rust developers who want to stop guessing about async, covering Tokio, state ownership, cancellation, backpressure, graceful shutdown, and durability.
+
+
 introduction: >
   <p>You are comfortable with Rust: ownership, traits, <code>Arc</code>, and what <code>Send</code> means. Async is the part you are less sure of, whether you have written an <code>async fn</code> and left it there or watched a Tokio service in production do something other than what you expected. This workshop answers the async questions that come after the syntax: who owns your state, what happens when a future is dropped halfway through, and what your server does when it is asked for more than it can deliver.</p><p>You will turn the example <code>minidb</code>, a small in-memory key-value store, into a networked service. By the end of the workshop, you will have added a length-prefixed protocol over TCP, handling several requests in flight per connection, an architecture where one task owns the data and everything else asks it, durability pluggable behind a trait, and tests that run the whole server on a simulated network. With that setup, a slow client cannot starve a fast one, an overloaded server says so instead of falling over, and a restart picks up where the last one left off.</p><p>The workshop is designed for developers who are comfortable writing Rust and want to stop guessing when it comes to async. If you are new to Rust instead, start with <a href="/training/learn-rust-starting-from-scratch/">Learn Rust, starting from scratch</a>.</p>
 
@@ -14,8 +20,8 @@ introduction: >
 ticket_tailor_event_series_id: es_2584680
 hero:
   color: purple
-  image: "/assets/images/workshops/async-rust/hero-image.webp"
-  imageAlt: "Aerial view of a multilayer highway interchange."
+  image: /assets/images/workshops/async-rust/hero-image.webp
+  imageAlt: Aerial view of a multilayer highway interchange.
 og:
   image: /assets/images/workshops/async-rust/og-image.webp
 topics:
@@ -74,7 +80,7 @@ topics:
       You will replace the hand-rolled line loop with a length-prefixed frame, implementing <code>Decoder</code> and <code>Encoder</code> and driving them with <code>Framed</code>. The same codec then carries the write-ahead log, and a restriction the old framing forced on values disappears. This also closes the loop on cancel safety: a partial frame lives in the codec's buffer, not on a dropped future's stack.
 
 
-  - title: Streams, sinks, and pipelining
+  - title: "Streams, sinks, and pipelining"
     text: >
       We will cover the <code>Stream</code> and <code>Sink</code> traits and splitting a connection into independently owned halves. You will then let one connection have several requests in flight at once, choosing the in-flight bound and keeping the responses in order deliberately rather than by accident.
 
@@ -99,6 +105,21 @@ leads:
   - handle: JonasKruckenberg
   - handle: hdoordt
   - handle: marcoow
+upcomingDates:
+  - date: "2027-03-23"
+    endDate: "2027-03-26"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678399/chk/848431bf733cc12aaf5f92a19cdf3a73/
+
+
+    price: 80000
+  - date: "2027-06-21"
+    endDate: "2027-06-24"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678400/chk/2bde1cdb2bbad64624eca2d07456e7e2/
+
+
+    price: 80000
 ---
 
 <!--break-->

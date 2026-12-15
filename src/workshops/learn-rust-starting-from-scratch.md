@@ -84,5 +84,19 @@ quotes:
 
 
     source: Onsite attendee
-upcomingDates: []
+upcomingDates:
+  - date: "2027-03-09"
+    endDate: "2027-03-19"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678384/chk/5f4705bc3f21501b85510abf0366a65a/
+
+
+    price: 160000
+  - date: "2027-06-08"
+    endDate: "2027-06-17"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678397/chk/e859a1fd4ef428af090ef8ff7d120be4/
+
+
+    price: 160000
 ---
