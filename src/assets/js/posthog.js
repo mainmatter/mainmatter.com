@@ -1,4 +1,4 @@
-export const postHogConsentId = "analytics-posthog";
+export const postHogConsentId = "analytics-posthog-replay";
 export const postHogAvailable =
   window.location.hostname === "mainmatter.com" &&
   document.body.hasAttribute("data-posthog-production");
@@ -17,6 +17,7 @@ export function syncPostHogConsent() {
   queueMicrotask(async () => {
     if (!analyticsAllowed()) {
       sdk?.opt_out_capturing();
+      sdk?.stopSessionRecording();
       return;
     }
 
@@ -35,8 +36,16 @@ export function syncPostHogConsent() {
             person_profiles: "never",
             opt_out_capturing_by_default: true,
             opt_out_persistence_by_default: true,
-            advanced_disable_flags: true,
+            advanced_disable_feature_flags: true,
             disable_session_recording: true,
+            enable_recording_console_log: false,
+            session_recording: {
+              maskAllInputs: true,
+              blockSelector: "form",
+              recordHeaders: false,
+              recordBody: false,
+              maskCapturedNetworkRequestFn: request => ({ ...request, name: pageUrl }),
+            },
             capture_exceptions: false,
             capture_performance: false,
             capture_dead_clicks: false,
@@ -68,6 +77,7 @@ export function syncPostHogConsent() {
           });
       }
       sdk.opt_in_capturing({ captureEventName: false });
+      sdk.startSessionRecording();
     } catch {
       // Analytics can be blocked by the browser.
     }

@@ -42,9 +42,7 @@ window.silktideConsentManager.init({
   },
   text: {
     prompt: {
-      description: postHogAvailable
-        ? '<p>We use cookies and similar technologies, including PostHog for analytics. <a href="/privacy/">Privacy policy</a>.</p>'
-        : "<p>We use cookies.</p>",
+      description: "<p>We use cookies and similar technologies.</p>",
       acceptAllButtonText: "Accept all",
       acceptAllButtonAccessibleLabel: "Accept all cookies",
       rejectNonEssentialButtonText: "Reject non-essential",
@@ -66,7 +64,7 @@ window.silktideConsentManager.init({
           {
             id: postHogConsentId,
             label: "Analytics",
-            description: "We use PostHog to measure visits and interactions across the site.",
+            description: "Help us understand how visitors use the site.",
             defaultValue: false,
             onAccept: syncPostHogConsent,
             onReject: syncPostHogConsent,
