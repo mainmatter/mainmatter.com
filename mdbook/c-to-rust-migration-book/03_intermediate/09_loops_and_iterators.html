@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -181,7 +181,8 @@
 <p>A C loop often does several jobs at once: it traverses memory, controls when
 iteration stops, and computes a result. A literal Rust port can preserve all of
 that machinery even after the data has become a safe Rust collection.</p>
-<p>Consider this loop from <code>bm</code>:</p>
+<p>Consider this loop, which checks whether any of a bookmark’s tags contains a
+query:</p>
 <pre><code class="language-c">for (size_t i = 0; i &lt; b-&gt;n_tags; i++) {
   if (strstr(b-&gt;tags[i], query))
     return 1;

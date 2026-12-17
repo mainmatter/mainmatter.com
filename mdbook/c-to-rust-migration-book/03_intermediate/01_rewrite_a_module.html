@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -180,56 +180,8 @@
                         <h1 id="how-to-rewrite-a-module"><a class="header" href="#how-to-rewrite-a-module">How to rewrite a module</a></h1>
 <p>In the previous chapter you learned the FFI building blocks: <code>extern</code> blocks,
 generated bindings, FFI-safe types, and how to design a boundary that acts as a
-firewall. Now we’ll put them to work on a real codebase. Meet <code>bm</code>, a small
-bookmark manager CLI written in C.</p>
-<h2 id="take-bm-for-a-spin"><a class="header" href="#take-bm-for-a-spin">Take <code>bm</code> for a spin</a></h2>
-<p>Before porting any of it, build <code>bm</code> and use it for a minute. It’s easier to
-reason about a module once you’ve seen what the program does with it:</p>
-<pre><code class="language-sh">cd exercises/_bm
-make
-./bm
-</code></pre>
-<p>Without arguments, <code>bm</code> prints its usage. Add a couple of bookmarks, then look
-them up again:</p>
-<pre><code class="language-sh">./bm add https://www.rust-lang.org/ --tag rust --tag lang
-./bm add https://en.cppreference.com/w/c --tag c --tag reference
-./bm find rust
-./bm list
-</code></pre>
-<p><code>find</code> prints matching bookmarks, one per line, and <code>list</code> prints how many
-bookmarks carry each tag. Your bookmarks live in <code>bookmarks.bm</code> in the current
-directory. The <code>BM_DB</code> environment variable points <code>bm</code> at a different database.
-<code>fixtures/sample.bm</code> has about 50 entries to explore:</p>
-<pre><code class="language-sh">BM_DB=fixtures/sample.bm ./bm find blog
-BM_DB=fixtures/sample.bm ./bm list
-</code></pre>
-<p><code>fixtures/corrupt.bm</code> shows the error path instead. Its fourth line is the first
-URL again with a different case, so loading stops at a duplicate and <code>bm</code>
-refuses to open the database:</p>
-<pre><code class="language-sh">BM_DB=fixtures/corrupt.bm ./bm list
-</code></pre>
-<p>Stick to <code>find</code> and <code>list</code> on the fixtures: <code>add</code>, <code>del</code>, and <code>tag</code> rewrite the
-database they’re pointed at. <code>make clean</code> removes the binary and your own
-<code>bookmarks.bm</code>.</p>
-<h2 id="the-source-code"><a class="header" href="#the-source-code">The source code</a></h2>
-<p>Here is an overview of the C source code:</p>
-<pre><code class="language-text">exercises/_bm/src/
-├── bookmark.c    the Bookmark type
-├── bookmark.h
-├── cli.c         entry point, argument parsing
-├── index.c       in-memory bookmark index
-├── index.h
-├── internal.h    definitions shared by index.c and storage.c
-├── normalize.c   URL and tag normalization
-├── normalize.h
-├── result.h      shared result codes and error-string helper
-├── storage.c     on-disk persistence of .bm files
-├── storage.h
-├── tag.c         tag parsing and matching
-├── tag.h
-├── util.c        string helpers
-└── util.h
-</code></pre>
+firewall. Now we’ll put them to work on the first step of a migration: replacing
+one C module with Rust while the rest of the program stays in C.</p>
 <h2 id="picking-the-first-module"><a class="header" href="#picking-the-first-module">Picking the first module</a></h2>
 <p>There is no universally best place to start. A leaf module is often a good
 choice because it has few dependencies. The program’s entry point can also work
@@ -244,6 +196,26 @@ extracting a small module before porting it.</p>
 <li>Choose code with useful tests, so you can compare behavior before and after.</li>
 <li>Keep the change small enough to review and, if necessary, revert.</li>
 </ul>
+<p>To see these guidelines at work, take a small command-line bookmark manager
+written in C. Its source code looks like this:</p>
+<pre><code class="language-text">src/
+├── bookmark.c    the Bookmark type
+├── bookmark.h
+├── cli.c         entry point, argument parsing
+├── index.c       in-memory bookmark index
+├── index.h
+├── internal.h    definitions shared by index.c and storage.c
+├── normalize.c   URL and tag normalization
+├── normalize.h
+├── result.h      shared result codes and error-string helper
+├── storage.c     on-disk persistence of the bookmark database
+├── storage.h
+├── tag.c         tag parsing and matching
+├── tag.h
+├── util.c        string helpers
+└── util.h
+</code></pre>
+<p>Following the <code>#include</code> lines gives the dependencies between its modules:</p>
 <pre><code class="language-text">cli       → bookmark, index, normalize, result, tag, util
 index     → bookmark, internal, normalize, storage, tag, util
 storage   → bookmark, index, internal, normalize, util
@@ -252,15 +224,14 @@ bookmark  → util
 normalize → (no project dependencies)
 util      → (no project dependencies)
 </code></pre>
-<p>Two things are worth noting. <code>normalize</code> and <code>util</code> are the only real leaves:
-every other module pulls in at least one of its siblings. And <code>index</code> and
-<code>storage</code> include each other, so this is not the clean tree the file names
-suggest. Tangles like that are normal in code that has been maintained for a
-while, and they are exactly what you want to know before choosing where to
-start.</p>
-<p>The exercise uses an even smaller boundary than these production modules: a
-one-function <code>bm_version</code> module. Its behavior is intentionally trivial so that
-the work is limited to replacing a C object file with a Rust static library.</p>
+<p>Two things stand out. <code>normalize</code> and <code>util</code> are the only real leaves: every
+other module pulls in at least one of its siblings. And <code>index</code> and <code>storage</code>
+include each other, so this is not the clean tree the file names suggest.
+Tangles like that are normal in code that has been maintained for a while, and
+they are exactly what you want to know before choosing where to start.</p>
+<p>The exercise uses an even smaller boundary than these modules: a one-function
+<code>bm_version</code> module. Its behavior is intentionally trivial so that the work is
+limited to replacing a C object file with a Rust static library.</p>
 <h2 id="preserve-the-existing-contract"><a class="header" href="#preserve-the-existing-contract">Preserve the existing contract</a></h2>
 <p>When possible, an incremental migration replaces the module’s <em>object file</em>
 without changing the interface used by the remaining C code. The existing C

@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -178,9 +178,12 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="chapter-3-rewriting-a-c-module"><a class="header" href="#chapter-3-rewriting-a-c-module">Chapter 3: Rewriting a C module</a></h1>
-<p>From now on we will be porting a “real” C application: the <code>bm</code> bookmark manager
-CLI. We will learn how to approach real-world codebases, structure our approach,
-and debug our code when it breaks.</p>
+<p>This chapter moves from the FFI building blocks to rewriting C code in Rust. We
+will learn how to approach real-world codebases, structure our approach, and
+debug our code when it breaks.</p>
+<p>Each section has its own small exercise. Most of them borrow names from the same
+imaginary program, a bookmark manager written in C, but each exercise stands on
+its own.</p>
 <p>In this chapter we’ll pick our first module to rewrite, learn how C and Rust
 allocators (don’t) mix, debug across the language boundary with <code>lldb</code>/<code>gdb</code>,
 harden our <code>unsafe</code> code with Clippy lints, replace C-isms with Rust-isms, catch

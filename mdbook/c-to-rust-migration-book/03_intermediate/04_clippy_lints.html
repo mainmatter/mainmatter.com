@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -305,7 +305,7 @@ let raw = unsafe { CStr::from_ptr(raw) };</code></pre>
 <p>That comment carries no information. The next reader still has to establish
 whether <code>raw</code> is non-null, initialized, and terminated. Write the reasoning
 down.</p>
-<p>It’s the same discipline as the <code># Safety</code> documentation from Chapter 2. The
+<p>It’s the same discipline as the <code># Safety</code> documentation from Chapter 1. The
 function’s <code># Safety</code> section describes what its caller must guarantee. The
 local <code>// SAFETY:</code> comment describes why one operation can rely on those
 guarantees at this exact point in the implementation.</p>

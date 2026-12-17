@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -179,11 +179,11 @@
                     <main>
                         <h1 id="allocation-allocators-and-mixing-them"><a class="header" href="#allocation-allocators-and-mixing-them">Allocation, allocators, and mixing them</a></h1>
 <p>In the previous section you saw how to replace a whole C module with Rust while
-keeping the interface identical. But <code>bm</code> passes more than integers and borrowed
-strings across the boundary: it passes <em>ownership</em>. <code>bookmark_new</code> allocates a
-<code>Bookmark</code> that someone else will free later. Who frees it, and with what? This
-is where mixed-language codebases hide some of their nastiest bugs and most
-difficult design challenges.</p>
+keeping the interface identical. But most C code passes more than integers and
+borrowed strings across the boundary: it passes <em>ownership</em>. A function like
+<code>bookmark_new</code> allocates a <code>Bookmark</code> that someone else will free later. Who
+frees it, and with what? This is where mixed-language codebases hide some of
+their nastiest bugs and most difficult design challenges.</p>
 <h2 id="the-golden-rule"><a class="header" href="#the-golden-rule">The golden rule</a></h2>
 <p>Every allocation must be released through its corresponding deallocation API.</p>
 <p>That’s the whole rule. C’s <code>malloc</code>/<code>free</code><sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup> and Rust’s global allocator are

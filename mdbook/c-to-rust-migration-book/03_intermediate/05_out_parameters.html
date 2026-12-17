@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -217,7 +217,8 @@ writes its two results through the pointers:</p>
 </span><span class="boring">}
 </span>/// # Safety
 ///
-/// `out_minutes` and `out_seconds` must be valid, writable pointers.
+/// `out_minutes` and `out_seconds` must each be non-null, aligned, and valid
+/// for writes.
 #[unsafe(export_name = "split_duration")]
 pub unsafe extern "C" fn split_duration_ffi(
     total_seconds: u32,
@@ -239,7 +240,7 @@ that output. In that case, the adapter checks each pointer before writing
 through it.</p>
 <h2 id="recognize-values-split-across-channels"><a class="header" href="#recognize-values-split-across-channels">Recognize values split across channels</a></h2>
 <p>An out-parameter can combine with the ordinary return value to describe one
-logical result. <code>bm</code> contains this example:</p>
+logical result. Here is an example:</p>
 <pre><code class="language-c">size_t bm_cursor_tags(BmCursor *cursor, const char ***out_tags);
 </code></pre>
 <p>The return value is the number of tags, and <code>out_tags</code> receives a pointer to the
