@@ -936,8 +936,9 @@ noindex: true
       With your consent, we use PostHog EU Cloud to understand how visitors use the website. We
       measure page visits, scroll depth, interactions with workshop pages, ticket link clicks and
       whether a workshop enquiry was submitted successfully. On workshop listings, we also use
-      pointer and click positions to build heatmaps. We do not send contact form contents or record
-      sessions.
+      pointer and click positions to build heatmaps. To replay visits across the site, we record
+      page content, clicks, pointer movements, and scrolling. We exclude forms from recordings, mask
+      input values, and keep recordings for 30 days.
     </p>
     <p>
       PostHog stores a random browser identifier and session information in your browser's local
@@ -950,11 +951,11 @@ noindex: true
     </p>
     <p>
       The legal basis is your consent under Art. 6(1)(a) GDPR and § 25(1) TDDDG. You can withdraw
-      consent at any time using Cookie settings in the footer and turning off Analytics. Withdrawal
-      stops new event collection and removes PostHog's main analytics storage. The tab identifier
-      can remain in session storage. Requests already in flight and events queued before withdrawal
-      may still be delivered or retried. We retain the consent choice in local storage so we can
-      respect it.
+      consent at any time using Cookie settings in the footer and turning off Analytics. This stops
+      recordings and event collection. It also removes PostHog's main analytics storage. The tab
+      identifier can remain in session storage. Requests already in flight and events queued before
+      withdrawal may still be delivered or retried. We retain the consent choice in local storage so
+      we can respect it.
     </p>
 
     <h2>20. Legal basis for the processing</h2>

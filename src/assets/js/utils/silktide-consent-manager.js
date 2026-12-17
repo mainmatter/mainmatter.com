@@ -999,7 +999,10 @@ class SilktideConsentManager {
     if (this.config.autoShow === false) {
       return false;
     }
-    return !this.getHasConsented();
+    return (
+      !this.getHasConsented() ||
+      this.config.consentTypes.some(type => this.getConsentChoice(type.id) === null)
+    );
   }
 
   // ----------------------------------------------------------------
