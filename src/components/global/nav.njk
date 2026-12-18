@@ -20,6 +20,8 @@
     '/rust-consulting/': 'Bring experienced Rust engineers onto your team.',
     '/rust/c-to-rust-migrations/': 'Move C and C++ to Rust in verified steps.',
     '/training/rust/': 'Hands-on workshops for teams and individuals.',
+    '/services/ai-accelerated-frontend-engineering/': 'Release AI-generated code reliably.',
+    '/work/': 'What we delivered with clients.',
     '/services/strategic-advice/': 'Assess your systems and plan what to improve.',
     '/training/': 'Hands-on workshops in Rust, Svelte, Ember, and AI.',
     '/ember-consulting/': 'Upgrade Ember applications and migrate to Vite.',
@@ -54,16 +56,6 @@
   </div>
 {%- endmacro %}
 
-{% macro mobileNavGroup(title, items, rightColumn='') -%}
-  <details class="nav__nested nav__mobile-group">
-    <summary class="nav__nested-summary">
-      <span>{{ title }}</span>
-      {% include 'svg/caret.njk' %}
-    </summary>
-    {{ navPopoverGroups(items, rightColumn) }}
-  </details>
-{%- endmacro %}
-
 {% if page.url == '/playbook/' %}
   {% set ctaColor = 'purple' %}
 {% else %}
@@ -88,7 +80,7 @@
         <span class="screenreader">Close menu</span>
       </button>
 
-      {% macro navListItem(entry, isDropdown=true) -%}
+      {% macro navListItem(entry) -%}
         <li class="nav__item">
           {% if entry.url == '/work/' %}
             {% set parentChildCompare = '/cases/' %}
@@ -105,7 +97,7 @@
             {% else %}
               {{ navItemIcon(navItemIcons[entry.url] or 'link') }}
             {% endif %}
-            {{ navItemText(entry.title, navItemDescriptions[entry.url] if isDropdown) }}
+            {{ navItemText(entry.title, navItemDescriptions[entry.url]) }}
           </a>
         </li>
       {%- endmacro %}
@@ -153,10 +145,16 @@
                   <h2>Rust</h2>
                   {{ navPopoverGroups(rustLinks) }}
                 </div>
-                {{ mobileNavGroup('Rust', rustLinks) }}
+                <div class="nav__mobile-group">
+                  <h2 class="nav__mobile-heading">Rust</h2>
+                  {{ navPopoverGroups(rustLinks) }}
+                </div>
+              </li>
+              <li class="nav__item nav__mobile-group">
+                <h2 class="nav__mobile-heading">Explore Mainmatter</h2>
               </li>
             {% else %}
-              {{ navListItem(entry, false) }}
+              {{ navListItem(entry) }}
             {% endif %}
           {%- endif -%}
         {%- endfor -%}
@@ -201,7 +199,9 @@
             {% endset %}
             {{ navPopoverGroups(moreLinks, moreRightColumn) }}
           </div>
-          {{ mobileNavGroup('More', moreLinks, moreRightColumn) }}
+          <div class="nav__mobile-group nav__mobile-group--overflow">
+            {{ navPopoverGroups(moreLinks, moreRightColumn) }}
+          </div>
         </li>
       </ul>
 
