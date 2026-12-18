@@ -1,5 +1,3 @@
-import { resetDetails } from "./accordion.js";
-
 // Scrolling event listener for the sticky nav bar.
 
 const nav = document.querySelector(".nav");
@@ -16,9 +14,15 @@ const handleScroll = () => {
 };
 
 const dropdowns = nav.querySelectorAll(".nav-popover");
+const mobileMenu = nav.querySelector("#nav-menu");
+const mobileMenuTrigger = nav.querySelector(
+  '[popovertarget="nav-menu"][popovertargetaction="show"]'
+);
+
+const getDropdownTrigger = dropdown => nav.querySelector(`[popovertarget="${dropdown.id}"]`);
 
 const positionDropdown = dropdown => {
-  const trigger = nav.querySelector(`[popovertarget="${dropdown.id}"]`);
+  const trigger = getDropdownTrigger(dropdown);
   const left = Math.max(
     16,
     Math.min(trigger.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 16)
@@ -30,16 +34,53 @@ dropdowns.forEach(dropdown => {
   dropdown.addEventListener("toggle", ({ newState }) => {
     if (newState === "open") {
       positionDropdown(dropdown);
-      return;
     }
+  });
 
-    dropdown.querySelectorAll(".nav__nested[open]").forEach(resetDetails);
+  const trigger = getDropdownTrigger(dropdown);
+  const item = trigger.parentElement;
+  let openedOnHover = false;
+  let closeTimeout;
+
+  trigger.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse" || dropdown.matches(":popover-open")) return;
+
+    dropdown.showPopover({ source: trigger });
+    openedOnHover = true;
+  });
+
+  item.addEventListener("pointerenter", () => window.clearTimeout(closeTimeout));
+  item.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse" || !openedOnHover) return;
+
+    // Give the pointer time to cross the gap between the trigger and panel.
+    closeTimeout = window.setTimeout(() => {
+      if (dropdown.matches(":popover-open") && !dropdown.contains(document.activeElement)) {
+        dropdown.hidePopover();
+      }
+    }, 220);
+  });
+
+  dropdown.addEventListener("beforetoggle", ({ newState }) => {
+    if (newState === "closed") {
+      window.clearTimeout(closeTimeout);
+      openedOnHover = false;
+    }
   });
 });
 
 window.addEventListener("resize", () => {
+  if (mobileMenu.matches(":popover-open") && !mobileMenuTrigger.getClientRects().length) {
+    mobileMenu.hidePopover();
+  }
+
   dropdowns.forEach(dropdown => {
-    if (dropdown.matches(":popover-open")) positionDropdown(dropdown);
+    if (!dropdown.matches(":popover-open")) return;
+    if (!getDropdownTrigger(dropdown).getClientRects().length) {
+      dropdown.hidePopover();
+    } else {
+      positionDropdown(dropdown);
+    }
   });
 });
 
