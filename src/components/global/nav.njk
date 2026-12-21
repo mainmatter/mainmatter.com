@@ -50,7 +50,7 @@
 {%- endmacro %}
 
 {% macro navPopoverGroups(firstItems, rightColumn='') -%}
-  <div class="nav__popover-columns{% if rightColumn %}nav__popover-columns--split{% endif %}">
+  <div class="nav__popover-columns">
     <ul class="nav__list nav__list--overflow nav__popover-group">
       {{ firstItems | safe }}
     </ul>

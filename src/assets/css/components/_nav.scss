@@ -262,7 +262,7 @@
       --nav-popover-width: 21rem;
     }
 
-    .nav__popover-columns--split {
+    #nav-overflow .nav__popover-columns {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
