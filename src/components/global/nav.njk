@@ -49,11 +49,21 @@
   {% endif %}
 {%- endmacro %}
 
-{% macro navPopoverGroups(firstItems, rightColumn='') -%}
+{% macro navPopoverGroups(firstItems, rightColumn='', heading='') -%}
   <div class="nav__popover-columns">
-    <ul class="nav__list nav__list--overflow nav__popover-group">
-      {{ firstItems | safe }}
-    </ul>
+    {% set firstGroup %}
+      <ul class="nav__list nav__list--overflow nav__popover-group">
+        {{ firstItems | safe }}
+      </ul>
+    {% endset %}
+    {% if heading %}
+      <section class="nav__popover-section" aria-label="{{ heading }}">
+        <h3>{{ heading }}</h3>
+        {{ firstGroup | safe }}
+      </section>
+    {% else %}
+      {{ firstGroup | safe }}
+    {% endif %}
     {{ rightColumn | safe }}
   </div>
 {%- endmacro %}
@@ -77,6 +87,7 @@
     </button>
 
     <div id="nav-menu" popover>
+      <h2 class="nav__mobile-heading">Rust</h2>
       <button type="button" popovertarget="nav-menu" popovertargetaction="hide" class="nav-button">
         {% include 'svg/close.njk' %}
         <span class="screenreader">Close menu</span>
@@ -148,7 +159,6 @@
                   {{ navPopoverGroups(rustLinks) }}
                 </div>
                 <div class="nav__mobile-group">
-                  <h2 class="nav__mobile-heading">Rust</h2>
                   {{ navPopoverGroups(rustLinks) }}
                 </div>
               </li>
@@ -199,9 +209,9 @@
                 </section>
               </div>
             {% endset %}
-            {{ navPopoverGroups(moreLinks, moreRightColumn) }}
+            {{ navPopoverGroups(moreLinks, moreRightColumn, 'Explore Mainmatter') }}
           </div>
-          <div class="nav__mobile-group nav__mobile-group--overflow">
+          <div class="nav__mobile-group">
             {{ navPopoverGroups(moreLinks, moreRightColumn) }}
           </div>
         </li>
