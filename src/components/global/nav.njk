@@ -23,7 +23,7 @@
     '/services/ai-accelerated-frontend-engineering/': 'Release AI-generated code reliably.',
     '/work/': 'See what we built and improved with clients.',
     '/services/strategic-advice/': 'Assess your systems and plan what to improve.',
-    '/training/': 'Hands-on workshops in Rust, Svelte, Ember, and AI.',
+    '/training/': 'Hands-on Rust, frontend, and AI workshops.',
     '/ember-consulting/': 'Upgrade Ember applications and migrate to Vite.',
     '/svelte-consulting/': 'Upgrade to Svelte 5 with experienced engineers.',
     '/blog/': 'Articles on engineering, design, and product.',
@@ -33,7 +33,9 @@
 %}
 
 {% macro navItemIcon(name) -%}
-  <span class="nav__menu-icon" aria-hidden="true">{% svg '/icons/nav-sharp/' + name + '.svg' %}</span>
+  <span class="nav__menu-icon" aria-hidden="true"
+    >{% svg '/icons/nav-sharp/' + name + '.svg' %}</span
+  >
 {%- endmacro %}
 
 {% macro navItemText(title, description) -%}
@@ -48,7 +50,7 @@
 {%- endmacro %}
 
 {% macro navPopoverGroups(firstItems, rightColumn='') -%}
-  <div class="nav__popover-columns{% if rightColumn %} nav__popover-columns--split{% endif %}">
+  <div class="nav__popover-columns{% if rightColumn %}nav__popover-columns--split{% endif %}">
     <ul class="nav__list nav__list--overflow nav__popover-group">
       {{ firstItems | safe }}
     </ul>
