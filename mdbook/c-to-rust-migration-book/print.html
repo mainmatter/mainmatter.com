@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-2cb79be5.js"></script>
@@ -1694,11 +1694,10 @@ pub enum BmReadStatus { Ok, Eof, IoError }
 
 pub extern "C" fn bm_read(/* … */, out_bytes: Option&lt;NonNull&lt;usize&gt;&gt;) -&gt; BmReadStatus;</code></pre>
 <h2 id="head-to-the-exercise-13"><a class="header" href="#head-to-the-exercise-13">Head to the exercise</a></h2>
-<p>We’ll continue the porting work by looking at <code>bm_normalize_url</code>, in
-<code>exercises/_bm/src/normalize.c</code>. It will normalize a given URL by lowercasing it
-and writing the normalized string into the provided buffer. The exercise already
-contains our <em>“first draft”</em> Rust translation: a naive transliteration from C to
-Rust that has a number of issues.</p>
+<p>We’ll continue the porting work with <code>bm_normalize_url</code>, a C function that
+normalizes a given URL by lowercasing it and writing the normalized string into
+the provided buffer. The exercise already contains our <em>“first draft”</em> Rust
+translation: a naive transliteration from C to Rust that has a number of issues.</p>
 <p>Let’s apply what we learned above and fix the implementation.</p>
 <p>Hint: check the exercise’s tests for the expected behavior of
 <code>bm_normalize_url</code>.</p>
@@ -1797,9 +1796,12 @@ most interesting is the
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="chapter-3-rewriting-a-c-module"><a class="header" href="#chapter-3-rewriting-a-c-module">Chapter 3: Rewriting a C module</a></h1>
-<p>From now on we will be porting a “real” C application: the <code>bm</code> bookmark manager
-CLI. We will learn how to approach real-world codebases, structure our approach,
-and debug our code when it breaks.</p>
+<p>This chapter moves from the FFI building blocks to rewriting C code in Rust. We
+will learn how to approach real-world codebases, structure our approach, and
+debug our code when it breaks.</p>
+<p>Each section has its own small exercise. Most of them borrow names from the same
+imaginary program, a bookmark manager written in C, but each exercise stands on
+its own.</p>
 <p>In this chapter we’ll pick our first module to rewrite, learn how C and Rust
 allocators (don’t) mix, debug across the language boundary with <code>lldb</code>/<code>gdb</code>,
 harden our <code>unsafe</code> code with Clippy lints, replace C-isms with Rust-isms, catch
@@ -1812,56 +1814,8 @@ undefined behavior with Miri, and benchmark the port against the C baseline.</p>
 <h1 id="how-to-rewrite-a-module"><a class="header" href="#how-to-rewrite-a-module">How to rewrite a module</a></h1>
 <p>In the previous chapter you learned the FFI building blocks: <code>extern</code> blocks,
 generated bindings, FFI-safe types, and how to design a boundary that acts as a
-firewall. Now we’ll put them to work on a real codebase. Meet <code>bm</code>, a small
-bookmark manager CLI written in C.</p>
-<h2 id="take-bm-for-a-spin"><a class="header" href="#take-bm-for-a-spin">Take <code>bm</code> for a spin</a></h2>
-<p>Before porting any of it, build <code>bm</code> and use it for a minute. It’s easier to
-reason about a module once you’ve seen what the program does with it:</p>
-<pre><code class="language-sh">cd exercises/_bm
-make
-./bm
-</code></pre>
-<p>Without arguments, <code>bm</code> prints its usage. Add a couple of bookmarks, then look
-them up again:</p>
-<pre><code class="language-sh">./bm add https://www.rust-lang.org/ --tag rust --tag lang
-./bm add https://en.cppreference.com/w/c --tag c --tag reference
-./bm find rust
-./bm list
-</code></pre>
-<p><code>find</code> prints matching bookmarks, one per line, and <code>list</code> prints how many
-bookmarks carry each tag. Your bookmarks live in <code>bookmarks.bm</code> in the current
-directory. The <code>BM_DB</code> environment variable points <code>bm</code> at a different database.
-<code>fixtures/sample.bm</code> has about 50 entries to explore:</p>
-<pre><code class="language-sh">BM_DB=fixtures/sample.bm ./bm find blog
-BM_DB=fixtures/sample.bm ./bm list
-</code></pre>
-<p><code>fixtures/corrupt.bm</code> shows the error path instead. Its fourth line is the first
-URL again with a different case, so loading stops at a duplicate and <code>bm</code>
-refuses to open the database:</p>
-<pre><code class="language-sh">BM_DB=fixtures/corrupt.bm ./bm list
-</code></pre>
-<p>Stick to <code>find</code> and <code>list</code> on the fixtures: <code>add</code>, <code>del</code>, and <code>tag</code> rewrite the
-database they’re pointed at. <code>make clean</code> removes the binary and your own
-<code>bookmarks.bm</code>.</p>
-<h2 id="the-source-code"><a class="header" href="#the-source-code">The source code</a></h2>
-<p>Here is an overview of the C source code:</p>
-<pre><code class="language-text">exercises/_bm/src/
-├── bookmark.c    the Bookmark type
-├── bookmark.h
-├── cli.c         entry point, argument parsing
-├── index.c       in-memory bookmark index
-├── index.h
-├── internal.h    definitions shared by index.c and storage.c
-├── normalize.c   URL and tag normalization
-├── normalize.h
-├── result.h      shared result codes and error-string helper
-├── storage.c     on-disk persistence of .bm files
-├── storage.h
-├── tag.c         tag parsing and matching
-├── tag.h
-├── util.c        string helpers
-└── util.h
-</code></pre>
+firewall. Now we’ll put them to work on the first step of a migration: replacing
+one C module with Rust while the rest of the program stays in C.</p>
 <h2 id="picking-the-first-module"><a class="header" href="#picking-the-first-module">Picking the first module</a></h2>
 <p>There is no universally best place to start. A leaf module is often a good
 choice because it has few dependencies. The program’s entry point can also work
@@ -1876,6 +1830,26 @@ extracting a small module before porting it.</p>
 <li>Choose code with useful tests, so you can compare behavior before and after.</li>
 <li>Keep the change small enough to review and, if necessary, revert.</li>
 </ul>
+<p>To see these guidelines at work, take a small command-line bookmark manager
+written in C. Its source code looks like this:</p>
+<pre><code class="language-text">src/
+├── bookmark.c    the Bookmark type
+├── bookmark.h
+├── cli.c         entry point, argument parsing
+├── index.c       in-memory bookmark index
+├── index.h
+├── internal.h    definitions shared by index.c and storage.c
+├── normalize.c   URL and tag normalization
+├── normalize.h
+├── result.h      shared result codes and error-string helper
+├── storage.c     on-disk persistence of the bookmark database
+├── storage.h
+├── tag.c         tag parsing and matching
+├── tag.h
+├── util.c        string helpers
+└── util.h
+</code></pre>
+<p>Following the <code>#include</code> lines gives the dependencies between its modules:</p>
 <pre><code class="language-text">cli       → bookmark, index, normalize, result, tag, util
 index     → bookmark, internal, normalize, storage, tag, util
 storage   → bookmark, index, internal, normalize, util
@@ -1884,15 +1858,14 @@ bookmark  → util
 normalize → (no project dependencies)
 util      → (no project dependencies)
 </code></pre>
-<p>Two things are worth noting. <code>normalize</code> and <code>util</code> are the only real leaves:
-every other module pulls in at least one of its siblings. And <code>index</code> and
-<code>storage</code> include each other, so this is not the clean tree the file names
-suggest. Tangles like that are normal in code that has been maintained for a
-while, and they are exactly what you want to know before choosing where to
-start.</p>
-<p>The exercise uses an even smaller boundary than these production modules: a
-one-function <code>bm_version</code> module. Its behavior is intentionally trivial so that
-the work is limited to replacing a C object file with a Rust static library.</p>
+<p>Two things stand out. <code>normalize</code> and <code>util</code> are the only real leaves: every
+other module pulls in at least one of its siblings. And <code>index</code> and <code>storage</code>
+include each other, so this is not the clean tree the file names suggest.
+Tangles like that are normal in code that has been maintained for a while, and
+they are exactly what you want to know before choosing where to start.</p>
+<p>The exercise uses an even smaller boundary than these modules: a one-function
+<code>bm_version</code> module. Its behavior is intentionally trivial so that the work is
+limited to replacing a C object file with a Rust static library.</p>
 <h2 id="preserve-the-existing-contract"><a class="header" href="#preserve-the-existing-contract">Preserve the existing contract</a></h2>
 <p>When possible, an incremental migration replaces the module’s <em>object file</em>
 without changing the interface used by the remaining C code. The existing C
@@ -1966,11 +1939,11 @@ artifact, ABI, symbol name, and link step.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="allocation-allocators-and-mixing-them"><a class="header" href="#allocation-allocators-and-mixing-them">Allocation, allocators, and mixing them</a></h1>
 <p>In the previous section you saw how to replace a whole C module with Rust while
-keeping the interface identical. But <code>bm</code> passes more than integers and borrowed
-strings across the boundary: it passes <em>ownership</em>. <code>bookmark_new</code> allocates a
-<code>Bookmark</code> that someone else will free later. Who frees it, and with what? This
-is where mixed-language codebases hide some of their nastiest bugs and most
-difficult design challenges.</p>
+keeping the interface identical. But most C code passes more than integers and
+borrowed strings across the boundary: it passes <em>ownership</em>. A function like
+<code>bookmark_new</code> allocates a <code>Bookmark</code> that someone else will free later. Who
+frees it, and with what? This is where mixed-language codebases hide some of
+their nastiest bugs and most difficult design challenges.</p>
 <h2 id="the-golden-rule"><a class="header" href="#the-golden-rule">The golden rule</a></h2>
 <p>Every allocation must be released through its corresponding deallocation API.</p>
 <p>That’s the whole rule. C’s <code>malloc</code>/<code>free</code><sup class="footnote-reference" id="fr-1-1-6"><a href="#footnote-1-6">1</a></sup> and Rust’s global allocator are
@@ -2346,7 +2319,7 @@ let raw = unsafe { CStr::from_ptr(raw) };</code></pre>
 <p>That comment carries no information. The next reader still has to establish
 whether <code>raw</code> is non-null, initialized, and terminated. Write the reasoning
 down.</p>
-<p>It’s the same discipline as the <code># Safety</code> documentation from Chapter 2. The
+<p>It’s the same discipline as the <code># Safety</code> documentation from Chapter 1. The
 function’s <code># Safety</code> section describes what its caller must guarantee. The
 local <code>// SAFETY:</code> comment describes why one operation can rely on those
 guarantees at this exact point in the implementation.</p>
@@ -2419,7 +2392,8 @@ writes its two results through the pointers:</p>
 </span><span class="boring">}
 </span>/// # Safety
 ///
-/// `out_minutes` and `out_seconds` must be valid, writable pointers.
+/// `out_minutes` and `out_seconds` must each be non-null, aligned, and valid
+/// for writes.
 #[unsafe(export_name = "split_duration")]
 pub unsafe extern "C" fn split_duration_ffi(
     total_seconds: u32,
@@ -2441,7 +2415,7 @@ that output. In that case, the adapter checks each pointer before writing
 through it.</p>
 <h2 id="recognize-values-split-across-channels"><a class="header" href="#recognize-values-split-across-channels">Recognize values split across channels</a></h2>
 <p>An out-parameter can combine with the ordinary return value to describe one
-logical result. <code>bm</code> contains this example:</p>
+logical result. Here is an example:</p>
 <pre><code class="language-c">size_t bm_cursor_tags(BmCursor *cursor, const char ***out_tags);
 </code></pre>
 <p>The return value is the number of tags, and <code>out_tags</code> receives a pointer to the
@@ -2541,11 +2515,10 @@ variants. The Rust error enum doesn’t need a C representation: its layout stay
 private because it never crosses the boundary. Conversely, if a raw numeric
 status arrives from C, match its known values explicitly. Constructing a Rust
 enum from an arbitrary integer can create an invalid value.</p>
-<p><code>bm</code>’s <code>BmResult</code> follows this pattern. Its storage layer also shows that not
-every C failure code is a Rust error: <code>ENOENT</code> means a missing file, which may
-be an empty database, while a read failure or corrupt file remains an error. The
-domain decides which outcomes are ordinary; the fact that C reported them as
-integers doesn’t.</p>
+<p>Not every C failure code is a Rust error. When a program loads its database from
+a file, <code>ENOENT</code> means a missing file, which may be an empty database, while a
+read failure or corrupt file remains an error. The domain decides which outcomes
+are ordinary; the fact that C reported them as integers doesn’t.</p>
 <h2 id="head-to-the-exercise-20"><a class="header" href="#head-to-the-exercise-20">Head to the exercise</a></h2>
 <p>In <code>exercises/03_intermediate/06_error_codes</code>, implement <code>change_bookmark_id</code> so
 that it reports its failures as a <code>Result&lt;(), ChangeIdError&gt;</code> instead of C
@@ -2587,7 +2560,9 @@ unsafe extern "C" fn tag_byte_len(tag: *const c_char) -&gt; usize {
 }</code></pre>
 <p><code>from_ptr</code> is <code>unsafe</code> because Rust can’t determine how much memory is readable
 or whether a NUL terminator will be found. The resulting <code>&amp;CStr</code> borrows the
-original allocation and can’t outlive it.</p>
+original allocation, but the compiler doesn’t tie its lifetime to that
+allocation. It’s up to the caller to make sure that the <code>&amp;CStr</code> isn’t used after
+the allocation is freed.</p>
 <p><code>count_bytes()</code> reports the number of bytes before the terminator. Nothing so
 far has checked or assumed that those bytes are UTF-8. <code>to_bytes()</code> exposes
 those bytes when the API defines the value as arbitrary data. If the value is
@@ -2628,12 +2603,13 @@ and writes its byte length through the out-parameter:</p>
 
 /// # Safety
 ///
-/// `out_len` must be a valid, writable pointer.
+/// `out_len` must be non-null, aligned, and valid for writes.
 #[unsafe(export_name = "bm_category_label")]
 unsafe extern "C" fn category_label_ffi(category: u32, out_len: *mut usize) -&gt; *const u8 {
     let label = category_label(category);
 
-    // SAFETY: The caller must provide a writable output pointer.
+    // SAFETY: The caller guarantees that `out_len` is non-null, aligned, and
+    // valid for writes.
     unsafe { out_len.write(label.len()) };
     label.as_ptr()
 }</code></pre>
@@ -2742,7 +2718,8 @@ return the resulting raw bits.</p>
 <p>A C loop often does several jobs at once: it traverses memory, controls when
 iteration stops, and computes a result. A literal Rust port can preserve all of
 that machinery even after the data has become a safe Rust collection.</p>
-<p>Consider this loop from <code>bm</code>:</p>
+<p>Consider this loop, which checks whether any of a bookmark’s tags contains a
+query:</p>
 <pre><code class="language-c">for (size_t i = 0; i &lt; b-&gt;n_tags; i++) {
   if (strstr(b-&gt;tags[i], query))
     return 1;
@@ -2903,19 +2880,26 @@ length. One neat side effect is that “stubbing out a C function” forces you 
 confront the details of a function that we gloss over when we simply call it.
 That usually leads to a much better understanding of the code, which makes it a
 worthwhile exercise in itself.</p>
-<p>You would usually have something like this:</p>
-<pre><code class="language-rust no_run">#[cfg(miri)]
+<p>In this section’s exercise, the Rust code calls <code>tag_normalize</code> from <code>tag.c</code>.
+The stub for it looks like this:</p>
+<pre><code class="language-rust ignore">#[cfg(miri)]
 mod stubs {
+    use super::*;
+
     #[unsafe(no_mangle)]
-    unsafe extern "C" fn SomeCFunction() {
-        // ... some stub here ...
+    unsafe extern "C" fn tag_normalize(
+        raw: *const c_char,
+        out: *mut c_char,
+        out_len: usize,
+    ) -&gt; BmResult {
+        // ... a Rust stand-in that honors the contract in `tag.h` ...
     }
 }</code></pre>
-<p>In a regular build we would link against the <code>.so</code> library and get the
-<code>SomeCFunction</code> symbol that way. Under Miri we stub out the symbol, pointing it
-at a simple pure-Rust function. The stubs live in their own module because Rust
-won’t let a definition and the <code>extern</code> declaration of <code>SomeCFunction</code> share a
-name.</p>
+<p>In a regular build, the build script compiles <code>tag.c</code> into a static library and
+links it in, which gives us the <code>tag_normalize</code> symbol. Under Miri we stub out
+the symbol, pointing it at a simple pure-Rust function. The stubs live in their
+own module because Rust won’t let a definition and the <code>extern</code> declaration of
+<code>tag_normalize</code> share a name.</p>
 <p>One word of caution, though: Miri passing with Rust stubs does not mean your
 codebase with the full C functions is correct. These stubs, written correctly,
 can give you confidence that the final product will also be correct, but they
@@ -2923,7 +2907,7 @@ are not a substitute for full-program tests. It is easy to accidentally test
 your stubs’ behavior more than the actual C code’s.</p>
 <h2 id="future-features"><a class="header" href="#future-features">Future features</a></h2>
 <p>Miri has gained support for running code directly from native libraries:
-<code>MIRIFLAGS="-Zmiri-native-lib=path/to/libbm.so"</code> loads the .so and directly
+<code>MIRIFLAGS="-Zmiri-native-lib=path/to/libtag.so"</code> loads the .so and directly
 calls the symbols in it. This is a promising direction, but for now it is
 limited. It does not support Windows, supports only integer and pointer
 arguments and returns (no structs by value), and by design cannot check most

@@ -67,5 +67,19 @@ leads:
   - handle: JonasKruckenberg
   - handle: hdoordt
   - handle: marcoow
-upcomingDates: []
+upcomingDates:
+  - date: "2027-03-17"
+    endDate: "2027-03-24"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678362/chk/cf6f4d681ff0b520d0450b6f7edcabc0/
+
+
+    price: 120000
+  - date: "2027-06-23"
+    endDate: "2027-06-30"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678377/chk/9abe3f12a9f54e309b8c7688a58274fa/
+
+
+    price: 120000
 ---

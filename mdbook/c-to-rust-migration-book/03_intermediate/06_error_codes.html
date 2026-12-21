@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -258,11 +258,10 @@ variants. The Rust error enum doesn’t need a C representation: its layout stay
 private because it never crosses the boundary. Conversely, if a raw numeric
 status arrives from C, match its known values explicitly. Constructing a Rust
 enum from an arbitrary integer can create an invalid value.</p>
-<p><code>bm</code>’s <code>BmResult</code> follows this pattern. Its storage layer also shows that not
-every C failure code is a Rust error: <code>ENOENT</code> means a missing file, which may
-be an empty database, while a read failure or corrupt file remains an error. The
-domain decides which outcomes are ordinary; the fact that C reported them as
-integers doesn’t.</p>
+<p>Not every C failure code is a Rust error. When a program loads its database from
+a file, <code>ENOENT</code> means a missing file, which may be an empty database, while a
+read failure or corrupt file remains an error. The domain decides which outcomes
+are ordinary; the fact that C reported them as integers doesn’t.</p>
 <h2 id="head-to-the-exercise"><a class="header" href="#head-to-the-exercise">Head to the exercise</a></h2>
 <p>In <code>exercises/03_intermediate/06_error_codes</code>, implement <code>change_bookmark_id</code> so
 that it reports its failures as a <code>Result&lt;(), ChangeIdError&gt;</code> instead of C

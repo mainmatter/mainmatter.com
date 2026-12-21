@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb6cd48f.js";
+            window.path_to_searchindex_js = "../searchindex-7316f8c5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-2cb79be5.js"></script>
@@ -210,7 +210,9 @@ unsafe extern "C" fn tag_byte_len(tag: *const c_char) -&gt; usize {
 }</code></pre>
 <p><code>from_ptr</code> is <code>unsafe</code> because Rust can’t determine how much memory is readable
 or whether a NUL terminator will be found. The resulting <code>&amp;CStr</code> borrows the
-original allocation and can’t outlive it.</p>
+original allocation, but the compiler doesn’t tie its lifetime to that
+allocation. It’s up to the caller to make sure that the <code>&amp;CStr</code> isn’t used after
+the allocation is freed.</p>
 <p><code>count_bytes()</code> reports the number of bytes before the terminator. Nothing so
 far has checked or assumed that those bytes are UTF-8. <code>to_bytes()</code> exposes
 those bytes when the API defines the value as arbitrary data. If the value is
@@ -251,12 +253,13 @@ and writes its byte length through the out-parameter:</p>
 
 /// # Safety
 ///
-/// `out_len` must be a valid, writable pointer.
+/// `out_len` must be non-null, aligned, and valid for writes.
 #[unsafe(export_name = "bm_category_label")]
 unsafe extern "C" fn category_label_ffi(category: u32, out_len: *mut usize) -&gt; *const u8 {
     let label = category_label(category);
 
-    // SAFETY: The caller must provide a writable output pointer.
+    // SAFETY: The caller guarantees that `out_len` is non-null, aligned, and
+    // valid for writes.
     unsafe { out_len.write(label.len()) };
     label.as_ptr()
 }</code></pre>

@@ -1,0 +1,95 @@
+@use "../base/breakpoints" as *;
+
+.newsletter-banner {
+  color: var(--color-black);
+
+  .newsletter-signup__input::placeholder {
+    font-size: clamp(1rem, 0.875rem + 0.5vw, 1.25rem);
+  }
+
+  .btn-primary {
+    background-color: var(--color-black);
+    color: var(--color-white);
+  }
+}
+
+.newsletter-banner__content {
+  padding: 6rem 0;
+
+  p {
+    margin: 1rem 0 1.25rem;
+  }
+}
+
+.newsletter-signup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .btn-primary {
+    cursor: pointer;
+  }
+}
+
+.newsletter-signup__input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font: inherit;
+
+  &:focus-visible {
+    border: none;
+    outline: 2px solid var(--color-purple);
+    outline-offset: -3px;
+  }
+}
+
+.footer__newsletter {
+  width: 24rem;
+  max-width: 100%;
+  margin-top: 1.5rem;
+
+  h2 {
+    margin: 0 1rem 0.75rem 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.875rem;
+  }
+
+  .newsletter-signup {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .newsletter-signup__input {
+    flex: 1 1 0;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .btn-primary {
+    background-color: var(--color-aqua);
+    color: var(--color-black);
+    flex: 0 0 auto;
+    width: auto;
+    font-size: inherit;
+    white-space: nowrap;
+    --icon-arrow-size: 0.875rem;
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+@media (min-width: $breakpoint-l) {
+  .newsletter-banner__content {
+    padding: 8rem 0;
+  }
+}

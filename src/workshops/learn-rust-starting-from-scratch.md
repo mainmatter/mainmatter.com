@@ -2,7 +2,7 @@
 title: "Learn Rust, starting from scratch"
 level: Beginner
 catalogTopic: Rust language
-cardSummary: "Learn Rust from the ground up. No prior Rust experience needed."
+cardSummary: Learn Rust from the ground up. No prior Rust experience needed.
 tags: rust
 format: 4 days
 subtext: Bookable for teams – on-site or remote
@@ -10,7 +10,7 @@ description: >-
   This 4-days workshop helps you get started with Rust, assuming no prior knowledge of the language. The workshop starts from the absolute basics and gradually builds up to more advanced topics.
 
 
-ticket_tailor_event_series_id: es_2298521
+ticket_tailor_event_series_id: es_2584673
 introduction: >
   <p>Rust is a general-purpose programming languages that's been growing in popularity over the past few years.
     It's known for its strong type system, its focus on safety and performance, and its modern tooling.</p>
@@ -84,5 +84,19 @@ quotes:
 
 
     source: Onsite attendee
-upcomingDates: []
+upcomingDates:
+  - date: "2027-03-09"
+    endDate: "2027-03-19"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678384/chk/5f4705bc3f21501b85510abf0366a65a/
+
+
+    price: 160000
+  - date: "2027-06-08"
+    endDate: "2027-06-17"
+    url: >-
+      https://www.tickettailor.com/checkout/view-event/id/9678397/chk/e859a1fd4ef428af090ef8ff7d120be4/
+
+
+    price: 160000
 ---

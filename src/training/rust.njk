@@ -153,15 +153,29 @@ eleventyImport:
             <option value="Beginner">Beginner</option>
             <option value="Advanced">Advanced</option>
           </select>
-          <select
-            class="rust-workshop-catalog__select"
-            aria-label="Topic"
-            aria-controls="rust-workshop-grid"
-            data-workshop-topic
-          >
-            <option value="">All topics</option>
-          </select>
-          <label class="rust-workshop-catalog__ticket-checkbox">
+          <details class="rust-workshop-catalog__topics" data-workshop-topics>
+            <summary class="rust-workshop-catalog__select">All topics</summary>
+            <div
+              class="rust-workshop-catalog__topic-options"
+              role="group"
+              aria-label="Workshop topics"
+            >
+              {% for topic, workshops in rustWorkshops | groupby("data.catalogTopic") | dictsort %}
+                {% if workshops[0].data.catalogTopic %}
+                  <label class="rust-workshop-catalog__filter-checkbox">
+                    <input
+                      type="checkbox"
+                      value="{{ topic }}"
+                      aria-controls="rust-workshop-grid"
+                      data-workshop-topic
+                    />
+                    {{ topic }}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </details>
+          <label class="rust-workshop-catalog__filter-checkbox">
             <input type="checkbox" aria-controls="rust-workshop-grid" data-workshop-tickets-only />
             Individual tickets available
           </label>

@@ -13,6 +13,7 @@ eleventyImport:
 {% from "quote.njk" import quote %}
 {% from "image-aspect-ratio.njk" import imageAspectRatio %}
 {% from "contact-form-LP.njk" import contactFormLP %}
+{% from "newsletter-banner.njk" import newsletterBanner %}
 {%
   set 'tech_1' = {
   "logo": "rust",
@@ -31,15 +32,14 @@ eleventyImport:
 %}
 {%
   set 'content' = {
-    "class": "homepage-hero",
-    "title": "Together we go further!",
-    "text": "We know the tools and practices required for successful&nbsp;development. <br/>
-  We partner with you to solve your toughest tech challenges as&nbsp;teammates.",
-    "image": "/assets/images/hero/homepage.webp",
-    "alt": "Abstract black and white light trails",
-    "loading": "eager",
-    "technologies": [tech_1, tech_2]
-    }
+  "class": "homepage-hero",
+  "title": "You never grow alone",
+  "text": "Mainmatter works at the leading edge of tech. We bring our clients there, too.",
+  "image": "/assets/images/hero/homepage.webp",
+  "alt": "Abstract black and white light trails",
+  "loading": "eager",
+  "technologies": [tech_1, tech_2]
+  }
 %}
 {{ colorHero('purple', content) }}
 
@@ -114,6 +114,8 @@ eleventyImport:
 {{ imageList(images) }}
 
 {{ contactFormLP(null) }}
+
+{{ newsletterBanner() }}
 
 <section>
   {%
