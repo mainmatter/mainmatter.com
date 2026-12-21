@@ -1,43 +1,31 @@
-// Scrolling event listener for the sticky nav bar.
+const setupMenu = trigger => {
+  const dropdown = trigger.popoverTargetElement;
+  if (!dropdown) return;
 
-const nav = document.querySelector(".nav");
-const scrollEnterThreshold = 24;
-const scrollExitThreshold = 4;
-let isScrollFramePending = false;
+  const isMobileMenu = dropdown.id === "nav-menu";
+  const positionDropdown = () => {
+    const left = Math.max(
+      16,
+      Math.min(trigger.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 16)
+    );
+    dropdown.style.setProperty("--nav-popover-left", `${left}px`);
+  };
 
-const handleScroll = () => {
-  if (window.scrollY > scrollEnterThreshold) {
-    nav.classList.add("nav__scrolled");
-  } else if (window.scrollY <= scrollExitThreshold) {
-    nav.classList.remove("nav__scrolled");
-  }
-};
-
-const dropdowns = nav.querySelectorAll(".nav-popover");
-const mobileMenu = nav.querySelector("#nav-menu");
-const mobileMenuTrigger = nav.querySelector(
-  '[popovertarget="nav-menu"][popovertargetaction="show"]'
-);
-
-const getDropdownTrigger = dropdown => nav.querySelector(`[popovertarget="${dropdown.id}"]`);
-
-const positionDropdown = dropdown => {
-  const trigger = getDropdownTrigger(dropdown);
-  const left = Math.max(
-    16,
-    Math.min(trigger.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 16)
-  );
-  dropdown.style.setProperty("--nav-popover-left", `${left}px`);
-};
-
-dropdowns.forEach(dropdown => {
-  dropdown.addEventListener("toggle", ({ newState }) => {
-    if (newState === "open") {
-      positionDropdown(dropdown);
+  window.addEventListener("resize", () => {
+    if (!dropdown.matches(":popover-open")) return;
+    if (!trigger.getClientRects().length) {
+      dropdown.hidePopover();
+    } else if (!isMobileMenu) {
+      positionDropdown();
     }
   });
 
-  const trigger = getDropdownTrigger(dropdown);
+  if (isMobileMenu) return;
+
+  dropdown.addEventListener("toggle", ({ newState }) => {
+    if (newState === "open") positionDropdown();
+  });
+
   const item = trigger.parentElement;
   let openedOnHover = false;
   let closeTimeout;
@@ -67,38 +55,34 @@ dropdowns.forEach(dropdown => {
       openedOnHover = false;
     }
   });
-});
+};
 
-window.addEventListener("resize", () => {
-  if (mobileMenu.matches(":popover-open") && !mobileMenuTrigger.getClientRects().length) {
-    mobileMenu.hidePopover();
-  }
+const nav = document.querySelector(".nav");
+if (nav) {
+  nav.querySelectorAll('[popovertarget]:not([popovertargetaction="hide"])').forEach(setupMenu);
 
-  dropdowns.forEach(dropdown => {
-    if (!dropdown.matches(":popover-open")) return;
-    if (!getDropdownTrigger(dropdown).getClientRects().length) {
-      dropdown.hidePopover();
-    } else {
-      positionDropdown(dropdown);
+  // Separate thresholds prevent flicker near the top of the page.
+  const handleScroll = () => {
+    if (window.scrollY > 24) {
+      nav.classList.add("nav__scrolled");
+    } else if (window.scrollY <= 4) {
+      nav.classList.remove("nav__scrolled");
     }
-  });
-});
+  };
 
-// Run once immediately to handle reloads mid-page
-handleScroll();
+  handleScroll();
+  let isScrollFramePending = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (isScrollFramePending) return;
 
-window.addEventListener(
-  "scroll",
-  () => {
-    if (isScrollFramePending) {
-      return;
-    }
-
-    isScrollFramePending = true;
-    window.requestAnimationFrame(() => {
-      handleScroll();
-      isScrollFramePending = false;
-    });
-  },
-  { passive: true }
-);
+      isScrollFramePending = true;
+      window.requestAnimationFrame(() => {
+        handleScroll();
+        isScrollFramePending = false;
+      });
+    },
+    { passive: true }
+  );
+}

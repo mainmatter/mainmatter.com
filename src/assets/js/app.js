@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/browser";
 import "wicg-inert";
 import "./nav.js";
+import "./accordion.js";
 import "./workshop-card.js";
 import "./workshop-filters.js";
 import { ContactForm } from "./contact-form";
