@@ -1,4 +1,4 @@
-export const postHogConsentId = "analytics-posthog";
+export const postHogConsentId = "analytics-posthog-replay";
 export const postHogAvailable =
   window.location.hostname === "mainmatter.com" &&
   document.body.hasAttribute("data-posthog-production");
@@ -17,6 +17,7 @@ export function syncPostHogConsent() {
   queueMicrotask(async () => {
     if (!analyticsAllowed()) {
       sdk?.opt_out_capturing();
+      sdk?.stopSessionRecording();
       return;
     }
 
@@ -35,10 +36,22 @@ export function syncPostHogConsent() {
             person_profiles: "never",
             opt_out_capturing_by_default: true,
             opt_out_persistence_by_default: true,
-            advanced_disable_flags: true,
+            advanced_disable_feature_flags: true,
             disable_session_recording: true,
+            enable_recording_console_log: false,
+            session_recording: {
+              maskAllInputs: true,
+              blockSelector: "form",
+              recordHeaders: false,
+              recordBody: false,
+              maskCapturedNetworkRequestFn: request => ({ ...request, name: pageUrl }),
+            },
             capture_exceptions: false,
-            capture_performance: false,
+            capture_performance: {
+              web_vitals: true,
+              web_vitals_attribution: false,
+              network_timing: false,
+            },
             capture_dead_clicks: false,
             autocapture: false,
             capture_pageview: true,
@@ -54,9 +67,14 @@ export function syncPostHogConsent() {
               const { properties } = event;
               properties.environment = "production";
               properties.$current_url = pageUrl;
-              // Session attribution is populated even with save_referrer disabled.
               for (const key of Object.keys(properties)) {
+                // Session attribution is populated even with save_referrer disabled.
                 if (key.startsWith("$session_entry_")) delete properties[key];
+                if (key.startsWith("$web_vitals_") && key.endsWith("_event")) {
+                  const metric = properties[key];
+                  metric.$current_url = pageUrl;
+                  if (metric.navigationURL) metric.navigationURL = pageUrl;
+                }
               }
               if (properties.$heatmap_data) {
                 properties.$heatmap_data = {
@@ -68,6 +86,7 @@ export function syncPostHogConsent() {
           });
       }
       sdk.opt_in_capturing({ captureEventName: false });
+      sdk.startSessionRecording();
     } catch {
       // Analytics can be blocked by the browser.
     }
@@ -80,7 +99,9 @@ if (postHogAvailable) {
       syncPostHogConsent();
     }
   });
-  window.addEventListener("pageshow", syncPostHogConsent);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) syncPostHogConsent();
+  });
 }
 
 export function captureWorkshopEvent(event, properties, options) {
