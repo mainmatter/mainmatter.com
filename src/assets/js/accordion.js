@@ -66,15 +66,6 @@ const closeDetails = details => {
   });
 };
 
-export const resetDetails = details => {
-  const content = details.querySelector("[data-accordion-content]");
-
-  details.open = false;
-  delete details.dataset.collapsed;
-  clearDetailsAnimation(details);
-  content?.style.removeProperty("max-height");
-};
-
 const animateDetails = details => {
   if (!details || details.dataset.animating === "true") return;
 
