@@ -204,7 +204,7 @@
     }
 
     > .nav__mobile-heading {
-      align-self: center;
+      align-self: end;
     }
 
     > .nav__cta {
@@ -245,9 +245,10 @@
     }
 
     :is(.nav__mobile-heading, h3) {
+      align-content: end;
       margin: 0.375rem 0 0;
       border-block-start: 1px solid var(--color-light-gray);
-      padding: 0.5rem 0.5rem 0.25rem;
+      padding: 0.5rem 0.5rem 0.375rem;
     }
   }
 }
