@@ -1,6 +1,7 @@
 ---
 title: Svelte & SvelteKit
 tags: svelte
+technology: svelte
 format: 2-3 days
 subtext: Bookable for teams – on-site or remote
 description: >-

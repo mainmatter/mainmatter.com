@@ -1,6 +1,7 @@
 ---
 title: Testing Svelte & SvelteKit applications
 tags: svelte
+technology: svelte
 format: 1 day
 subtext: Bookable for teams – on-site or remote
 description: >-

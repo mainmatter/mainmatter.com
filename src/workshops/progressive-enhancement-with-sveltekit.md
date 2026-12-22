@@ -1,6 +1,7 @@
 ---
 title: "Progressive enhancement with SvelteKit"
 tags: "svelte"
+technology: svelte
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: This 1-day workshop gives a comprehensive introduction to building progressive enhanced applications with SvelteKit, covering the theory, as well as guiding participants through implementing real examples.

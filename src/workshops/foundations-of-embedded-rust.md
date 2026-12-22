@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Embedded Rust
 cardSummary: "Build bare-metal applications in Rust. For embedded developers with C or C++ experience."
 tags: "rust"
+technology: rust
 format: "3 days"
 subtext: "Bookable for teams – on-site or remote"
 shortDescription: "Apply your embedded engineering skills to Rust using real hardware. Learn the embedded ecosystem, tooling, device drivers, async applications, IoT communication, Zephyr integration, and safety-critical considerations."

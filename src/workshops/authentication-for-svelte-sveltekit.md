@@ -1,6 +1,7 @@
 ---
 title: "Authentication for Svelte & SvelteKit"
 tags: "svelte"
+technology: svelte
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: In this 1-day workshop, we cover everything one needs to know to implement authentication in Svelte and SvelteKit so that it's functional, secure, and maintainable.

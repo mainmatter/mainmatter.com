@@ -1,6 +1,7 @@
 ---
 title: Agentic engineering with Svelte
 tags: ai
+technology: ai
 format: "Workshop: 3 days"
 subtext: Bookable for teams - on-site or remote
 description: >-
