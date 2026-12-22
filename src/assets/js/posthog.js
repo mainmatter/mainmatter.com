@@ -47,7 +47,11 @@ export function syncPostHogConsent() {
               maskCapturedNetworkRequestFn: request => ({ ...request, name: pageUrl }),
             },
             capture_exceptions: false,
-            capture_performance: false,
+            capture_performance: {
+              web_vitals: true,
+              web_vitals_attribution: false,
+              network_timing: false,
+            },
             capture_dead_clicks: false,
             autocapture: false,
             capture_pageview: true,
@@ -63,9 +67,14 @@ export function syncPostHogConsent() {
               const { properties } = event;
               properties.environment = "production";
               properties.$current_url = pageUrl;
-              // Session attribution is populated even with save_referrer disabled.
               for (const key of Object.keys(properties)) {
+                // Session attribution is populated even with save_referrer disabled.
                 if (key.startsWith("$session_entry_")) delete properties[key];
+                if (key.startsWith("$web_vitals_") && key.endsWith("_event")) {
+                  const metric = properties[key];
+                  metric.$current_url = pageUrl;
+                  if (metric.navigationURL) metric.navigationURL = pageUrl;
+                }
               }
               if (properties.$heatmap_data) {
                 properties.$heatmap_data = {
@@ -90,7 +99,9 @@ if (postHogAvailable) {
       syncPostHogConsent();
     }
   });
-  window.addEventListener("pageshow", syncPostHogConsent);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) syncPostHogConsent();
+  });
 }
 
 export function captureWorkshopEvent(event, properties, options) {
