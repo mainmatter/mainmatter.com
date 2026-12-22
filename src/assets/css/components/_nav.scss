@@ -313,21 +313,27 @@
 
     > :is(.nav__link, .nav__expandable) {
       white-space: nowrap;
-      text-decoration: underline transparent;
+      text-decoration: none;
       text-decoration-thickness: 0.125rem;
       text-underline-offset: 0.55rem;
+
+      &:focus-visible,
+      &:has(+ :popover-open) {
+        color: var(--nav-hover);
+        text-decoration-line: underline;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--nav-hover);
+          text-decoration-line: underline;
+        }
+      }
     }
 
     > .nav__link--active,
     &:has(> #nav-rust [aria-current]) > .nav__expandable {
-      text-decoration-color: currentColor;
-    }
-
-    > a:is(:hover, :focus),
-    > .nav__expandable:hover,
-    > .nav__expandable:has(+ :popover-open) {
-      color: var(--nav-hover);
-      text-decoration-color: currentColor;
+      text-decoration-line: underline;
     }
   }
 
@@ -336,17 +342,21 @@
     --icon-caret-margin: 0;
 
     &:has(+ :popover-open) {
+      anchor-name: --nav-trigger;
       --icon-caret-duration: 0.24s;
       --icon-caret-transform: rotate(-180deg) translate3d(0, -0.25rem, 0);
     }
   }
 
   .nav-popover {
+    --panel-width: 38rem;
+    --fallback-left: 50%;
     position: fixed;
-    position-anchor: none;
-    inset: 3.85rem auto auto var(--nav-popover-left, 1rem);
+    position-anchor: --nav-trigger;
+    inset: 3.85rem auto auto;
+    left: clamp(1rem, var(--panel-left, var(--fallback-left)), 100% - var(--panel-width) - 1rem);
     margin: 0;
-    width: min(38rem, calc(100vw - 2rem));
+    width: min(var(--panel-width), 100% - 2rem);
     max-height: calc(100dvh - 6rem);
     overflow: auto;
     padding: 1.5rem;
@@ -355,13 +365,18 @@
     user-select: none;
     -webkit-user-select: none;
 
+    @supports (left: anchor(left)) {
+      --panel-left: anchor(left, var(--fallback-left));
+    }
+
     @media (min-width: $breakpoint-xl) {
       top: 4rem;
     }
   }
 
   #nav-rust {
-    width: min(21rem, calc(100vw - 2rem));
+    --panel-width: 21rem;
+    --fallback-left: calc(50% - var(--panel-width));
   }
 
   #nav-overflow:popover-open {

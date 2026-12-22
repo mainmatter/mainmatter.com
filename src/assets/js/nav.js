@@ -84,32 +84,19 @@ if (nav) {
   setupMobileMenu(menu, menuTrigger);
   nav.querySelectorAll(".nav__expandable").forEach(setupDropdown);
 
-  const updateOpenMenu = event => {
-    if (
-      event.type === "resize" &&
-      menu.hasAttribute("data-animated") &&
-      !menuTrigger.getClientRects().length
-    ) {
-      menu.removeAttribute("data-animated");
-    }
+  window.addEventListener("resize", () => {
+    const mobile = menuTrigger.getClientRects().length > 0;
+    if (!mobile) menu.removeAttribute("data-animated");
 
     const panel = nav.querySelector(":popover-open");
     if (!panel) return;
 
-    const trigger = nav.querySelector(`[popovertarget="${panel.id}"]`);
-    if (!trigger.getClientRects().length) {
+    if (mobile !== (panel === menu)) {
       panel.hidePopover();
-    } else if (panel === menu) {
-      if (event.type === "resize") alignMenuToggle(menu, trigger);
-    } else {
-      const maxLeft = document.documentElement.clientWidth - panel.offsetWidth - 16;
-      const left = Math.max(16, Math.min(trigger.getBoundingClientRect().left, maxLeft));
-      panel.style.setProperty("--nav-popover-left", `${left}px`);
+    } else if (mobile) {
+      alignMenuToggle(menu, menuTrigger);
     }
-  };
-
-  nav.addEventListener("toggle", updateOpenMenu, true);
-  window.addEventListener("resize", updateOpenMenu);
+  });
 
   let scrollPending = false;
   const updateScrollState = () => {
