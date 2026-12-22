@@ -12,7 +12,6 @@
 
 .nav__wrapper {
   display: grid;
-  transition: margin 0.4s ease;
 }
 
 .nav__logo {
@@ -90,6 +89,10 @@
 @media (width < $breakpoint-m) {
   $slide-duration: 130ms;
   $rotate-duration: 150ms;
+
+  html:has(#nav-menu) {
+    scrollbar-gutter: stable;
+  }
 
   html:has(#nav-menu:popover-open) {
     overflow: hidden;
@@ -183,10 +186,13 @@
       max(1rem, env(safe-area-inset-bottom));
     overflow: hidden;
     opacity: 0;
-    transition-property: opacity, display, overlay;
-    transition-duration: $slide-duration + $rotate-duration;
-    transition-timing-function: ease-in-out;
-    transition-behavior: allow-discrete;
+
+    &:where([data-animated]) {
+      transition-property: opacity, display, overlay;
+      transition-duration: $slide-duration + $rotate-duration;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
 
     &:popover-open {
       display: grid;
@@ -265,6 +271,7 @@
     grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr);
     column-gap: 1.5rem;
     margin-block: 0.575rem;
+    transition: margin-block 0.4s ease;
   }
 
   .nav__logo {

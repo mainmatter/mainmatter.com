@@ -9,7 +9,11 @@ const setupMobileMenu = (menu, trigger) => {
   let background = [];
 
   menu.addEventListener("beforetoggle", ({ newState }) => {
-    if (newState === "open") return alignMenuToggle(menu, trigger);
+    if (newState === "open") {
+      alignMenuToggle(menu, trigger);
+      menu.setAttribute("data-animated", "");
+      return;
+    }
 
     for (const element of background) element.inert = false;
     background = [];
@@ -76,10 +80,19 @@ const setupDropdown = trigger => {
 const nav = document.querySelector(".nav");
 if (nav) {
   const menu = nav.querySelector("#nav-menu");
-  setupMobileMenu(menu, nav.querySelector('[popovertargetaction="show"]'));
+  const menuTrigger = nav.querySelector('[popovertargetaction="show"]');
+  setupMobileMenu(menu, menuTrigger);
   nav.querySelectorAll(".nav__expandable").forEach(setupDropdown);
 
   const updateOpenMenu = event => {
+    if (
+      event.type === "resize" &&
+      menu.hasAttribute("data-animated") &&
+      !menuTrigger.getClientRects().length
+    ) {
+      menu.removeAttribute("data-animated");
+    }
+
     const panel = nav.querySelector(":popover-open");
     if (!panel) return;
 
