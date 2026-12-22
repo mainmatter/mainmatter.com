@@ -408,12 +408,13 @@ layout: "base"
             data-workshop-category="{{ tags | first }}"
             class="contact-form__form"
             data-status="initial"
-            data-action="https://hooks.mainmatter.com/hooks/catch/4837956/ur7jr6p/"
+            data-action="https://selly.mainmatter.dev/api/webhooks/website/workshop/"
             data-method="POST"
             data-goal="Workshop+Contact"
           >
             <fieldset data-form-content tabindex="-1" disabled>
               <input type="hidden" name="workshop" value="{{ title }}" />
+              <input type="hidden" name="technology" value="{{ technology }}" />
               <div data-form-content class="contact-form__field cta__input mb-2 mt-2">
                 <input
                   class="contact-form__input"
