@@ -1,30 +1,39 @@
-const setupMenu = trigger => {
+const alignMenuToggle = (menu, trigger) => {
+  const { left, top } = trigger.getBoundingClientRect();
+  menu.style.setProperty("--toggle-left", `${left}px`);
+  menu.style.setProperty("--toggle-top", `${top}px`);
+};
+
+const setupMobileMenu = (menu, trigger) => {
+  let background = [];
+
+  menu.addEventListener("beforetoggle", ({ newState }) => {
+    if (newState === "open") {
+      // Measure before scroll locking changes the viewport width.
+      alignMenuToggle(menu, trigger);
+      return;
+    }
+
+    // Re-enable the opener before the browser restores focus.
+    for (const element of background) element.inert = false;
+    background = [];
+  });
+
+  menu.addEventListener("toggle", ({ newState }) => {
+    if (newState !== "open") return;
+
+    menu.querySelector(".nav__list").scrollTop = 0;
+
+    background = document.querySelectorAll(
+      "body > :not(.nav, script, [inert]), .nav__wrapper > :not(#nav-menu, [inert])"
+    );
+    for (const element of background) element.inert = true;
+  });
+};
+
+const setupDropdown = trigger => {
   const dropdown = trigger.popoverTargetElement;
   if (!dropdown) return;
-
-  const isMobileMenu = dropdown.id === "nav-menu";
-  const positionDropdown = () => {
-    const left = Math.max(
-      16,
-      Math.min(trigger.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 16)
-    );
-    dropdown.style.setProperty("--nav-popover-left", `${left}px`);
-  };
-
-  window.addEventListener("resize", () => {
-    if (!dropdown.matches(":popover-open")) return;
-    if (!trigger.getClientRects().length) {
-      dropdown.hidePopover();
-    } else if (!isMobileMenu) {
-      positionDropdown();
-    }
-  });
-
-  if (isMobileMenu) return;
-
-  dropdown.addEventListener("toggle", ({ newState }) => {
-    if (newState === "open") positionDropdown();
-  });
 
   const item = trigger.parentElement;
   let openedOnHover = false;
@@ -37,16 +46,29 @@ const setupMenu = trigger => {
     openedOnHover = true;
   });
 
+  trigger.addEventListener("click", event => {
+    if (!openedOnHover) return;
+
+    // The first click keeps a hovered panel open. Subsequent clicks toggle it natively.
+    event.preventDefault();
+    openedOnHover = false;
+    window.clearTimeout(closeTimeout);
+  });
+
   item.addEventListener("pointerenter", () => window.clearTimeout(closeTimeout));
   item.addEventListener("pointerleave", event => {
     if (event.pointerType !== "mouse" || !openedOnHover) return;
 
     // Give the pointer time to cross the gap between the trigger and panel.
     closeTimeout = window.setTimeout(() => {
-      if (dropdown.matches(":popover-open") && !dropdown.contains(document.activeElement)) {
-        dropdown.hidePopover();
-      }
+      if (!dropdown.contains(document.activeElement)) dropdown.hidePopover();
     }, 220);
+  });
+
+  item.addEventListener("focusout", ({ relatedTarget }) => {
+    if (relatedTarget && !item.contains(relatedTarget) && dropdown.matches(":popover-open")) {
+      dropdown.hidePopover();
+    }
   });
 
   dropdown.addEventListener("beforetoggle", ({ newState }) => {
@@ -59,7 +81,28 @@ const setupMenu = trigger => {
 
 const nav = document.querySelector(".nav");
 if (nav) {
-  nav.querySelectorAll('[popovertarget]:not([popovertargetaction="hide"])').forEach(setupMenu);
+  const menu = nav.querySelector("#nav-menu");
+  setupMobileMenu(menu, nav.querySelector('[popovertargetaction="show"]'));
+  nav.querySelectorAll(".nav__expandable").forEach(setupDropdown);
+
+  const updateOpenMenu = event => {
+    const panel = nav.querySelector(":popover-open");
+    if (!panel) return;
+
+    const trigger = nav.querySelector(`[popovertarget="${panel.id}"]`);
+    if (!trigger.getClientRects().length) {
+      panel.hidePopover();
+    } else if (panel === menu) {
+      if (event.type === "resize") alignMenuToggle(menu, trigger);
+    } else {
+      const maxLeft = document.documentElement.clientWidth - panel.offsetWidth - 16;
+      const left = Math.max(16, Math.min(trigger.getBoundingClientRect().left, maxLeft));
+      panel.style.setProperty("--nav-popover-left", `${left}px`);
+    }
+  };
+
+  nav.addEventListener("toggle", updateOpenMenu, true);
+  window.addEventListener("resize", updateOpenMenu);
 
   // Separate thresholds prevent flicker near the top of the page.
   const handleScroll = () => {

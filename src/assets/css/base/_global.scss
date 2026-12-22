@@ -160,12 +160,6 @@ html {
 body {
   font-size: 1rem;
   line-height: 1.6;
-
-  &.menu-open {
-    overflow: hidden;
-    position: fixed;
-    width: 100%;
-  }
 }
 
 picture,

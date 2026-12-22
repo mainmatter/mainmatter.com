@@ -1,6 +1,7 @@
 {% from "btn-primary.njk" import btnPrimary %}
 {% set navPages = collections.all | eleventyNavigation %}
 {% set otherTechnologyUrls = ['/ember-consulting/', '/svelte-consulting/'] %}
+{% set exploreTitle = 'Explore Mainmatter' %}
 
 {% macro navListItem(entry) -%}
   {% set parentUrl = '/cases/' if entry.url == '/work/' else entry.url %}
@@ -8,7 +9,7 @@
   <li class="nav__item">
     <a
       href="{{ entry.url }}"
-      class="nav__link-text {{ 'nav__link-text--active' if current or (page.url and parentUrl in page.url) }}"
+      class="nav__link {{ 'nav__link--active' if current or (page.url and parentUrl in page.url) }}"
       {% if current %}aria-current="page"{% endif %}
       {% if entry.newTab %}target="_blank" rel="noopener"{% endif %}
     >
@@ -17,43 +18,14 @@
   </li>
 {%- endmacro %}
 
-{% macro navSection(title, links) -%}
+{% macro navSection(title) -%}
   <section class="nav__section" aria-label="{{ title }}">
     <h3>{{ title }}</h3>
     <ul class="nav__group">
-      {{ links | safe }}
+      {{ caller() }}
     </ul>
   </section>
 {%- endmacro %}
-
-
-{% set rustLinks %}
-  {{ navListItem({ url: '/rust-consulting/', title: 'Rust consulting' }) }}
-  {{ navListItem({ url: '/rust/c-to-rust-migrations/', title: 'C to Rust migrations' }) }}
-  {{ navListItem({ url: '/training/rust/', title: 'Rust training' }) }}
-{% endset %}
-{% set moreLinks %}
-  {% for entry in navPages %}
-    {% if not entry.pinned and entry.url not in otherTechnologyUrls %}
-      {{ navListItem(entry) }}
-    {% endif %}
-  {% endfor %}
-{% endset %}
-{% set trainingLinks %}
-  {{ navListItem({ url: '/c-to-rust-migration-book/', title: 'C to Rust Migration Book', newTab: true }) }}
-  {{ navListItem({ url: 'https://rust-exercises.com/', title: 'Rust exercises' }) }}
-{% endset %}
-{% set technologyLinks %}
-  {% for entry in navPages %}
-    {% if entry.url in otherTechnologyUrls %}
-      {{ navListItem(entry) }}
-    {% endif %}
-  {% endfor %}
-{% endset %}
-{% set moreSections %}
-  {{ navSection('Training material', trainingLinks) }}
-  {{ navSection('Other technologies', technologyLinks) }}
-{% endset %}
 
 <nav class="nav" id="nav">
   <div class="nav__wrapper container container--xl">
@@ -69,34 +41,33 @@
 
     <div id="nav-menu" popover>
       <h2 class="nav__mobile-heading">Rust</h2>
-      <button type="button" popovertarget="nav-menu" popovertargetaction="hide" class="nav-button">
-        {% include 'svg/close.njk' %}
+      <button
+        type="button"
+        popovertarget="nav-menu"
+        popovertargetaction="hide"
+        class="nav-button"
+        autofocus
+      >
+        {% include 'svg/menu.njk' %}
         <span class="screenreader">Close menu</span>
       </button>
 
-      <ul class="nav__list--pinned">
+      <ul class="nav__list">
         {% for entry in navPages %}
           {% if entry.pinned %}
             {% if entry.key == 'rust' %}
               <li class="nav__item">
-                <button
-                  type="button"
-                  popovertarget="nav-rust"
-                  class="nav-button nav__expandable {% if page.url in ['/rust-consulting/', '/rust/c-to-rust-migrations/', '/training/rust/'] %}nav__link-text--active{% endif %}"
-                >
+                <button type="button" popovertarget="nav-rust" class="nav-button nav__expandable">
                   Rust {% include 'svg/caret.njk' %}
                 </button>
                 <div id="nav-rust" class="nav-popover" popover>
                   <ul class="nav__group">
-                    {{ rustLinks | safe }}
+                    {{ navListItem({ url: entry.url, title: 'Rust consulting' }) }}
+                    {{ navListItem({ url: '/rust/c-to-rust-migrations/', title: 'C to Rust migrations' }) }}
+                    {{ navListItem({ url: '/training/rust/', title: 'Rust training' }) }}
                   </ul>
                 </div>
-                <div class="nav__mobile-group">
-                  <ul class="nav__group">
-                    {{ rustLinks | safe }}
-                  </ul>
-                  <h2 class="nav__mobile-heading">Explore Mainmatter</h2>
-                </div>
+                <h2 class="nav__mobile-heading">{{ exploreTitle }}</h2>
               </li>
             {% else %}
               {{ navListItem(entry) }}
@@ -109,14 +80,26 @@
             More {% include 'svg/caret.njk' %}
           </button>
           <div id="nav-overflow" class="nav-popover" popover>
-            {{ navSection('Explore Mainmatter', moreLinks) }}
-            <div class="nav__sections">{{ moreSections | safe }}</div>
-          </div>
-          <div class="nav__mobile-group">
-            <ul class="nav__group">
-              {{ moreLinks | safe }}
-            </ul>
-            {{ moreSections | safe }}
+            {% call navSection(exploreTitle) %}
+              {% for entry in navPages %}
+                {% if not entry.pinned and entry.url not in otherTechnologyUrls %}
+                  {{ navListItem(entry) }}
+                {% endif %}
+              {% endfor %}
+            {% endcall %}
+            <div class="nav__sections">
+              {% call navSection('Training material') %}
+                {{ navListItem({ url: '/c-to-rust-migration-book/', title: 'C to Rust Migration Book', newTab: true }) }}
+                {{ navListItem({ url: 'https://rust-exercises.com/', title: 'Rust exercises' }) }}
+              {% endcall %}
+              {% call navSection('Other technologies') %}
+                {% for entry in navPages %}
+                  {% if entry.url in otherTechnologyUrls %}
+                    {{ navListItem(entry) }}
+                  {% endif %}
+                {% endfor %}
+              {% endcall %}
+            </div>
           </div>
         </li>
       </ul>

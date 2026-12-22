@@ -12,7 +12,6 @@
 
 .nav__wrapper {
   display: grid;
-  align-items: stretch;
   transition: margin 0.4s ease;
 }
 
@@ -44,7 +43,6 @@
 
 .nav .nav__cta {
   border: 2px solid currentColor;
-  --icon-arrow-color: currentColor;
   transition:
     color 0.5s ease,
     line-height 0.4s ease,
@@ -52,7 +50,7 @@
     padding 0.4s ease;
 }
 
-.nav__link-text,
+.nav__link,
 .nav__expandable {
   display: flex;
   align-items: center;
@@ -71,8 +69,7 @@
 }
 
 // Dropdown links and the mobile menu share the same square markers.
-.nav__group a,
-#nav-menu:popover-open .nav__item a {
+@mixin menu-link {
   font-size: 1rem;
   line-height: 1.25;
   color: var(--color-black);
@@ -92,10 +89,18 @@
   }
 }
 
-@media (max-width: calc($breakpoint-m - 1px)) {
+@media (width < $breakpoint-m) {
+  $slide-duration: 130ms;
+  $rotate-duration: 150ms;
+
+  html:has(#nav-menu:popover-open) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   .nav__wrapper {
     grid-template-columns: auto max-content;
-    margin: 5%;
+    margin: max(5%, env(safe-area-inset-top)) 5% 5%;
   }
 
   .nav__logo {
@@ -103,30 +108,98 @@
   }
 
   .nav__expandable,
-  .nav-popover {
+  #nav-overflow > .nav__section > h3 {
     display: none;
   }
 
-  .nav__wrapper > .nav-button {
+  .nav-button[popovertarget="nav-menu"] {
+    align-self: start;
     padding: 0.75rem;
+  }
+
+  .nav__wrapper > .nav-button {
     background-color: var(--color-aqua);
     color: var(--color-white);
   }
 
-  .nav-button svg {
+  .icon-menu {
     display: block;
+
+    rect {
+      transform-origin: center;
+      translate: 0 var(--line-offset, 0);
+      transition:
+        rotate $rotate-duration ease-in,
+        translate $slide-duration ease-out $rotate-duration,
+        opacity 100ms ease-out $rotate-duration;
+    }
+
+    rect:first-child {
+      --line-offset: -8px;
+      --line-angle: 45deg;
+    }
+
+    rect:last-child {
+      --line-offset: 8px;
+      --line-angle: -45deg;
+    }
   }
 
-  #nav-menu:popover-open {
+  // Both buttons share the open state so the animation reverses on dismissal.
+  .nav__wrapper:has(> :popover-open) .icon-menu {
+    color: var(--color-black);
+
+    rect {
+      translate: 0 0;
+      rotate: var(--line-angle, 0deg);
+      transition:
+        translate $slide-duration ease-in,
+        opacity 100ms ease-in,
+        rotate $rotate-duration ease-out $slide-duration;
+
+      @starting-style {
+        translate: 0 var(--line-offset, 0);
+        rotate: 0deg;
+      }
+    }
+
+    rect:nth-child(2) {
+      opacity: 0;
+
+      @starting-style {
+        opacity: 1;
+      }
+    }
+  }
+
+  #nav-menu {
     --nav-square-size: 0.455rem;
-    display: grid;
-    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+    --toggle-inset: 5dvw;
+    --toggle-left: calc(100dvw - var(--toggle-inset) - 3rem);
+    --toggle-top: var(--toggle-inset);
+    grid-template: auto minmax(0, 1fr) auto / calc(var(--toggle-left) - 1rem) minmax(0, 1fr);
     width: 100%;
+    max-width: 100dvw;
+    margin: 0;
     background-color: var(--color-white);
     height: 100dvh;
-    max-height: 100dvh;
-    padding: env(safe-area-inset-top) 1rem max(1rem, env(safe-area-inset-bottom));
+    padding: max(env(safe-area-inset-top), var(--toggle-top)) 1rem
+      max(1rem, env(safe-area-inset-bottom));
     overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: $slide-duration + $rotate-duration;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+
+    &:popover-open {
+      display: grid;
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
 
     > .nav__mobile-heading {
       align-self: center;
@@ -140,34 +213,31 @@
     }
 
     > .nav-button {
-      justify-self: end;
-      min-width: 2.75rem;
-      min-height: 2.75rem;
-      padding: 0.625rem;
+      justify-self: start;
       color: var(--color-black);
-
-      svg {
-        width: 1.25rem;
-        height: 1.25rem;
-      }
     }
 
-    .nav__item a {
+    .nav__link {
       height: 100%;
       min-height: 2.25rem;
       padding: 0.375rem 0.5rem;
+      overflow-wrap: anywhere;
+      @include menu-link;
     }
   }
 
-  .nav__list--pinned {
+  .nav__list {
     display: grid;
     grid-column: 1 / -1;
-    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    overflow: hidden auto;
     overscroll-behavior: contain;
 
-    // Distribute all links in one grid between the fixed heading and CTA.
-    .nav__item:has(> .nav__mobile-group),
-    .nav__mobile-group,
+    // Flatten the desktop dropdowns into one scrollable list.
+    > .nav__item:has(> .nav-popover),
+    .nav-popover,
+    .nav__sections,
     .nav__group,
     .nav__section {
       display: contents;
@@ -187,7 +257,6 @@
     --nav-hover: var(--color-aqua);
   }
 
-  .nav__mobile-group,
   .nav__mobile-heading,
   button[popovertarget="nav-menu"] {
     display: none;
@@ -211,13 +280,13 @@
     }
   }
 
-  .nav__list--pinned {
+  .nav__list {
     display: flex;
     align-items: center;
     column-gap: 1.75rem;
   }
 
-  .nav__list--pinned > .nav__item,
+  .nav__list > .nav__item,
   .nav .nav__cta {
     color: var(--color-white);
     font-size: 0.85rem;
@@ -236,10 +305,10 @@
     --icon-arrow-size: 0.9375rem;
   }
 
-  .nav__list--pinned > .nav__item {
+  .nav__list > .nav__item {
     transition: line-height 0.4s ease;
 
-    > .nav__link-text,
+    > .nav__link,
     > .nav__expandable {
       white-space: nowrap;
       text-decoration: underline;
@@ -248,8 +317,9 @@
       text-decoration-color: transparent;
     }
 
-    > .nav__link-text--active {
-      text-decoration-color: var(--color-accent);
+    > .nav__link--active,
+    &:has(> #nav-rust [aria-current]) > .nav__expandable {
+      text-decoration-color: currentColor;
     }
 
     > a:is(:hover, :focus),
@@ -312,6 +382,7 @@
     a {
       gap: 0.75rem;
       padding: 0.5rem;
+      @include menu-link;
     }
   }
 
@@ -333,7 +404,7 @@
       height: 1.5rem;
     }
 
-    .nav__list--pinned > .nav__item {
+    .nav__list > .nav__item {
       color: var(--color-black);
       line-height: 1.5rem;
     }
@@ -348,8 +419,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nav-popover:popover-open,
-  #nav-menu:popover-open {
+  .nav-popover:popover-open {
     animation: nav-reveal 260ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
   }
 
@@ -381,13 +451,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav,
-  .nav__wrapper,
-  .nav__logo svg,
-  .nav__list--pinned > .nav__item,
-  .nav__link-text,
-  .nav__expandable,
-  .nav .nav__cta {
-    transition-duration: 0.01ms;
+  #nav,
+  #nav * {
+    transition: none;
   }
 }
