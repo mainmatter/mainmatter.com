@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Backend development
 cardSummary: "Put your Rust skills to work building backend APIs with Axum."
 tags: "rust"
+technology: rust
 format: "3 days"
 description: This 3-day workshop is designed for developers who know the basics of Rust and want to learn more about backend development using Rust. Having written Rust in a production environment is not a requirement.
 introduction:

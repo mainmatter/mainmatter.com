@@ -1,6 +1,7 @@
 ---
 title: "Learn Rust, starting from scratch"
 level: Beginner
+technology: rust
 catalogTopic: Rust language
 cardSummary: Learn Rust from the ground up. No prior Rust experience needed.
 tags: rust

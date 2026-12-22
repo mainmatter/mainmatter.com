@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Backend development
 cardSummary: "Instrument Rust APIs and diagnose issues in production."
 tags: "rust"
+technology: rust
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: "This 1-day workshop will introduce you to a comprehensive toolkit to detect, troubleshoot and resolve issues in your Rust APIs. The workshop is designed for developers who are operating Rust services in production-like environments, or are preparing to do so."

@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Testing
 cardSummary: "Go beyond Rust's built-in testing tools to test real-world applications. Rust basics assumed."
 tags: "rust"
+technology: rust
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: A 1-day workshop designed for software developers who have a good understanding of Rust's basic concepts and want to move beyond the built-in testing toolkit.

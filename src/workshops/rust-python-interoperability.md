@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Migration and interoperability
 cardSummary: "Build Python extensions in Rust with PyO3 and maturin."
 tags: "rust"
+technology: rust
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: >-

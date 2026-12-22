@@ -1,6 +1,7 @@
 ---
 title: "Svelte without Svelte"
 tags: "svelte"
+technology: svelte
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: Can't wait to use Svelte in your day-to-day job but stuck with a legacy React codebase? Worry not! This 1-day workshop will teach you everything you need to know to start using Svelte today!

@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Migration and interoperability
 cardSummary: "Migrate real C code to Rust using FFI, safe abstractions, and tests."
 tags: rust
+technology: rust
 format: 3 days
 subtext: Bookable for teams – on-site or remote
 ticket_tailor_event_series_id: es_2299344

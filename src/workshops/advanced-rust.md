@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Rust language
 cardSummary: "Use Rust's type system to make APIs harder to misuse."
 tags: "rust"
+technology: rust
 format: "2 days"
 subtext: "Bookable for teams – on-site or remote"
 description: A 2-day workshop for experienced Rust developers on using the type system to make misuse of an API a compile error rather than a production incident.

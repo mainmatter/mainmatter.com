@@ -7,6 +7,7 @@ cardSummary: >-
 
 
 tags: rust
+technology: rust
 format: 2 days
 subtext: Bookable for teams – on-site or remote
 description: >-

@@ -4,6 +4,7 @@ level: Advanced
 catalogTopic: Rust language
 cardSummary: "Write and test procedural macros using tools like syn and quote."
 tags: "rust"
+technology: rust
 format: "1 day"
 subtext: "Bookable for teams – on-site or remote"
 description: This 1-day workshop will make you comfortable writing procedural macros in Rust. We cover all relevant topics from advantages and disadvantages of Rust, the kinds of procedural macros, tools like syn and quote, as well as error handling and testing.
