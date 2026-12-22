@@ -5,16 +5,12 @@ const alignMenuToggle = (menu, trigger) => {
 };
 
 const setupMobileMenu = (menu, trigger) => {
+  const list = menu.querySelector(".nav__list");
   let background = [];
 
   menu.addEventListener("beforetoggle", ({ newState }) => {
-    if (newState === "open") {
-      // Measure before scroll locking changes the viewport width.
-      alignMenuToggle(menu, trigger);
-      return;
-    }
+    if (newState === "open") return alignMenuToggle(menu, trigger);
 
-    // Re-enable the opener before the browser restores focus.
     for (const element of background) element.inert = false;
     background = [];
   });
@@ -22,8 +18,7 @@ const setupMobileMenu = (menu, trigger) => {
   menu.addEventListener("toggle", ({ newState }) => {
     if (newState !== "open") return;
 
-    menu.querySelector(".nav__list").scrollTop = 0;
-
+    list.scrollTop = 0;
     background = document.querySelectorAll(
       "body > :not(.nav, script, [inert]), .nav__wrapper > :not(#nav-menu, [inert])"
     );
@@ -39,6 +34,11 @@ const setupDropdown = trigger => {
   let openedOnHover = false;
   let closeTimeout;
 
+  const clearHover = () => {
+    openedOnHover = false;
+    window.clearTimeout(closeTimeout);
+  };
+
   trigger.addEventListener("pointerenter", event => {
     if (event.pointerType !== "mouse" || dropdown.matches(":popover-open")) return;
 
@@ -49,17 +49,14 @@ const setupDropdown = trigger => {
   trigger.addEventListener("click", event => {
     if (!openedOnHover) return;
 
-    // The first click keeps a hovered panel open. Subsequent clicks toggle it natively.
     event.preventDefault();
-    openedOnHover = false;
-    window.clearTimeout(closeTimeout);
+    clearHover();
   });
 
   item.addEventListener("pointerenter", () => window.clearTimeout(closeTimeout));
   item.addEventListener("pointerleave", event => {
     if (event.pointerType !== "mouse" || !openedOnHover) return;
 
-    // Give the pointer time to cross the gap between the trigger and panel.
     closeTimeout = window.setTimeout(() => {
       if (!dropdown.contains(document.activeElement)) dropdown.hidePopover();
     }, 220);
@@ -72,10 +69,7 @@ const setupDropdown = trigger => {
   });
 
   dropdown.addEventListener("beforetoggle", ({ newState }) => {
-    if (newState === "closed") {
-      window.clearTimeout(closeTimeout);
-      openedOnHover = false;
-    }
+    if (newState === "closed") clearHover();
   });
 };
 
@@ -104,28 +98,19 @@ if (nav) {
   nav.addEventListener("toggle", updateOpenMenu, true);
   window.addEventListener("resize", updateOpenMenu);
 
-  // Separate thresholds prevent flicker near the top of the page.
-  const handleScroll = () => {
-    if (window.scrollY > 24) {
-      nav.classList.add("nav__scrolled");
-    } else if (window.scrollY <= 4) {
-      nav.classList.remove("nav__scrolled");
-    }
+  let scrollPending = false;
+  const updateScrollState = () => {
+    scrollPending = false;
+    if (window.scrollY > 24) nav.classList.add("nav__scrolled");
+    else if (window.scrollY <= 4) nav.classList.remove("nav__scrolled");
   };
 
-  handleScroll();
-  let isScrollFramePending = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (isScrollFramePending) return;
+  const handleScroll = () => {
+    if (scrollPending) return;
+    scrollPending = true;
+    window.requestAnimationFrame(updateScrollState);
+  };
 
-      isScrollFramePending = true;
-      window.requestAnimationFrame(() => {
-        handleScroll();
-        isScrollFramePending = false;
-      });
-    },
-    { passive: true }
-  );
+  updateScrollState();
+  window.addEventListener("scroll", handleScroll, { passive: true });
 }

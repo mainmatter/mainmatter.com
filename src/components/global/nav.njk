@@ -6,7 +6,7 @@
 {% macro navListItem(entry) -%}
   {% set parentUrl = '/cases/' if entry.url == '/work/' else entry.url %}
   {% set current = entry.url == page.url %}
-  <li class="nav__item">
+  <li>
     <a
       href="{{ entry.url }}"
       class="nav__link {{ 'nav__link--active' if current or (page.url and parentUrl in page.url) }}"
@@ -53,29 +53,27 @@
       </button>
 
       <ul class="nav__list">
-        {% for entry in navPages %}
-          {% if entry.pinned %}
-            {% if entry.key == 'rust' %}
-              <li class="nav__item">
-                <button type="button" popovertarget="nav-rust" class="nav-button nav__expandable">
-                  Rust {% include 'svg/caret.njk' %}
-                </button>
-                <div id="nav-rust" class="nav-popover" popover>
-                  <ul class="nav__group">
-                    {{ navListItem({ url: entry.url, title: 'Rust consulting' }) }}
-                    {{ navListItem({ url: '/rust/c-to-rust-migrations/', title: 'C to Rust migrations' }) }}
-                    {{ navListItem({ url: '/training/rust/', title: 'Rust training' }) }}
-                  </ul>
-                </div>
-                <h2 class="nav__mobile-heading">{{ exploreTitle }}</h2>
-              </li>
-            {% else %}
-              {{ navListItem(entry) }}
-            {% endif %}
+        {% for entry in navPages | selectattr('pinned') %}
+          {% if entry.key == 'rust' %}
+            <li>
+              <button type="button" popovertarget="nav-rust" class="nav-button nav__expandable">
+                Rust {% include 'svg/caret.njk' %}
+              </button>
+              <div id="nav-rust" class="nav-popover" popover>
+                <ul class="nav__group">
+                  {{ navListItem({ url: entry.url, title: 'Rust consulting' }) }}
+                  {{ navListItem({ url: '/rust/c-to-rust-migrations/', title: 'C to Rust migrations' }) }}
+                  {{ navListItem({ url: '/training/rust/', title: 'Rust training' }) }}
+                </ul>
+              </div>
+              <h2 class="nav__mobile-heading">{{ exploreTitle }}</h2>
+            </li>
+          {% else %}
+            {{ navListItem(entry) }}
           {% endif %}
         {% endfor %}
 
-        <li class="nav__item">
+        <li>
           <button type="button" popovertarget="nav-overflow" class="nav-button nav__expandable">
             More {% include 'svg/caret.njk' %}
           </button>
