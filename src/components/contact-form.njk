@@ -16,7 +16,7 @@
         id="contact-form"
         data-contact-form
         data-status="initial"
-        data-action="https://hooks.mainmatter.com/hooks/catch/4837956/ur7n2ox/"
+        data-action="https://selly.mainmatter.dev/api/webhooks/website/contact/"
         data-method="POST"
         data-goal="Contact"
       >
@@ -74,10 +74,12 @@
               type="text"
               name="referral_source"
               placeholder="How did you find us?"
+              required
             />
             <label class="contact-form__label h4" for="contact-referral-source">
               How did you find us?
             </label>
+            <span class="contact-form__label-required" aria-hidden="true">Required</span>
           </div>
           <div class="contact-form__field">
             <textarea
